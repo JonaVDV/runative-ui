@@ -10,6 +10,27 @@ catalog:
   typescript: ^7.0.2
   vite: npm:@voidzero-dev/vite-plus-core@0.2.9
   vite-plus: 0.2.9
+
+  # Svelte ecosystem, shared by packages/ui and apps/docs
+  "@sveltejs/adapter-auto": ^7.0.1
+  "@sveltejs/kit": ^2.63.0
+  "@sveltejs/package": ^2.5.8
+  "@sveltejs/vite-plugin-svelte": ^7.1.2
+  svelte: ^5.56.1
+  svelte-check: ^4.6.0
+  publint: ^0.3.21
+
+  # eslint, used only to lint `.svelte` files (oxlint can't parse them)
+  eslint: ^10.4.1
+  eslint-plugin-svelte: ^3.19.0
+  typescript-eslint: ^8.60.1
+
+catalogs:
+  # svelte2tsx (svelte-check, svelte-package) rejects TypeScript 7, so Svelte
+  # packages pin TS 6 while plain-TS packages stay on the faster TS 7 above.
+  svelte:
+    typescript: ^6.0.3
+
 overrides:
   vite: "catalog:"
 peerDependencyRules:

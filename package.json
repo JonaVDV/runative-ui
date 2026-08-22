@@ -4,10 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "ready": "vp check && vp run -r test && vp run -r build",
-    "dev": "vp run website#dev"
+    "ready": "vp check && eslint . && vp run -r build && vp run -r check && vp run -r test",
+    "dev": "vp run docs#dev",
+    "lint": "eslint ."
   },
   "devDependencies": {
+    "eslint": "catalog:",
+    "eslint-plugin-svelte": "catalog:",
+    "svelte": "catalog:",
+    "typescript": "catalog:svelte",
+    "typescript-eslint": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
