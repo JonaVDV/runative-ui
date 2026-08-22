@@ -1,0 +1,94 @@
+/*
+ * DropdownMenu theme — consumer-owned. Copy this file into your project and
+ * edit freely. The :root block below mirrors the component's built-in defaults,
+ * so importing it changes nothing until you start tweaking values.
+ *
+ * The menu and submenu are two stacked surfaces. The submenu hooks fall back to
+ * the menu hooks, so set --dropdown-menu-* to theme both at once, and reach for
+ * --dropdown-submenu-* only when you want the nested menu to differ.
+ *
+ * ════════════════════════════════════════════════════════════════════════════
+ * FULL PUBLIC API
+ * ════════════════════════════════════════════════════════════════════════════
+ *
+ *  Menu surface
+ *  --dropdown-menu-background        <color>            menu fill
+ *  --dropdown-menu-color             <color>            menu text
+ *  --dropdown-menu-border            <border>           e.g. 1px solid …; set to `none` to remove
+ *  --dropdown-menu-border-radius     <length>
+ *  --dropdown-menu-padding           <length>{1,4}      block padding only by default so full-width items reach the edges
+ *
+ *  Submenu surface (each falls back to the matching --dropdown-menu-* value)
+ *  --dropdown-submenu-background      <color>
+ *  --dropdown-submenu-color          <color>
+ *  --dropdown-submenu-border         <border>
+ *  --dropdown-submenu-border-radius  <length>
+ *  --dropdown-submenu-padding        <length>{1,4}
+ *
+ *  Items (shared by item / checkbox / radio / submenu trigger)
+ *  --dropdown-item-padding           <length>{1,4}
+ *  --dropdown-item-border-radius     <length>
+ *  --dropdown-item-background        <color>
+ *  --dropdown-item-color             <color>
+ *  --dropdown-item-font-size         <length>
+ *  --dropdown-item-gap               <length>
+ *  --dropdown-item-hover-background  <color>
+ *  --dropdown-item-hover-color       <color>
+ *
+ *  Checkbox indicator
+ *  --dropdown-checkbox-size            <length>   box width/height (1:1)
+ *  --dropdown-checkbox-color           <color>    fill when checked
+ *  --dropdown-checkbox-check-color     <color>    checkmark stroke
+ *  --dropdown-checkbox-border          <border>
+ *  --dropdown-checkbox-radius          <length>
+ *  --dropdown-checkbox-check-width     <length>   checkmark leg lengths
+ *  --dropdown-checkbox-check-height    <length>
+ *  --dropdown-checkbox-check-thickness <length>   checkmark stroke width
+ *
+ *  Radio indicator
+ *  --dropdown-radio-size               <length>   box width/height (1:1)
+ *  --dropdown-radio-color              <color>    border + dot when selected
+ *  --dropdown-radio-border             <border>
+ *  --dropdown-radio-radius             <length>   outer ring (default 50%)
+ *  --dropdown-radio-dot-size           <length>   selected dot diameter
+ */
+
+:root {
+  /* ── Menu surface ─────────────────────────────────────────── */
+  --dropdown-menu-background: #000;
+  --dropdown-menu-color: #ffffff;
+  --dropdown-menu-border: 1px solid color-mix(in oklab, var(--dropdown-menu-color) 18%, transparent);
+  --dropdown-menu-border-radius: 1rem;
+  --dropdown-menu-padding: 0.25rem 0;
+
+  /* ── Submenu surface ──────────────────────────────────────────
+	   A brighter border than the menu so the nested surface reads as
+	   separate where they overlap. */
+  --dropdown-submenu-border: 1px solid
+    color-mix(in oklab, var(--dropdown-menu-color) 35%, transparent);
+
+  /* ── Items ────────────────────────────────────────────────── */
+  --dropdown-item-padding: 0.25rem 0.5rem;
+  --dropdown-item-border-radius: 0.5rem;
+  --dropdown-item-gap: 0.5rem;
+  --dropdown-item-hover-background: oklch(from var(--dropdown-menu-color) l c h / 0.1);
+  --dropdown-item-hover-color: oklch(0.985 0 0);
+
+  /* ── Indicators (checkbox / radio) ─────────────────────────────
+	   Commented out: the component defaults already match. Uncomment
+	   to theme the check/dot independently of item text. */
+  /* --dropdown-checkbox-size: 1em; */
+  /* --dropdown-checkbox-color: currentColor; */
+  /* --dropdown-checkbox-check-color: var(--dropdown-menu-background); */
+  --dropdown-checkbox-border: 1.5px solid transparent;
+  /* --dropdown-checkbox-radius: 0.25em; */
+  /* --dropdown-checkbox-check-width: 0.55em; */
+  /* --dropdown-checkbox-check-height: 0.3em; */
+  /* --dropdown-checkbox-check-thickness: 2px; */
+
+  /* --dropdown-radio-size: 1em; */
+  /* --dropdown-radio-color: currentColor; */
+  /* --dropdown-radio-border: 1.5px solid currentColor; */
+  /* --dropdown-radio-radius: 50%; */
+  /* --dropdown-radio-dot-size: 0.45em; */
+}
