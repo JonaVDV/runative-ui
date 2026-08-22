@@ -1,3 +1,4 @@
+import { playwright } from "vite-plus/test/browser-playwright";
 import adapter from "@sveltejs/adapter-auto";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { defineConfig } from "vite-plus";
@@ -17,4 +18,34 @@ export default defineConfig({
       adapter: adapter(),
     }),
   ],
+
+  test: {
+    expect: { requireAssertions: true },
+    projects: [
+      {
+        // Components run in a real browser, not jsdom — this library leans on
+        // native platform behaviour (dialog, popover, focus, form association)
+        // that jsdom only pretends to implement.
+        extends: "./vite.config.ts",
+        test: {
+          name: "client",
+          browser: {
+            enabled: true,
+            provider: playwright(),
+            instances: [{ browser: "chromium", headless: true }],
+          },
+          include: ["src/**/*.svelte.{test,spec}.{js,ts}"],
+        },
+      },
+      {
+        extends: "./vite.config.ts",
+        test: {
+          name: "server",
+          environment: "node",
+          include: ["src/**/*.{test,spec}.{js,ts}", "tests/**/*.{test,spec}.{js,ts}"],
+          exclude: ["src/**/*.svelte.{test,spec}.{js,ts}"],
+        },
+      },
+    ],
+  },
 });
