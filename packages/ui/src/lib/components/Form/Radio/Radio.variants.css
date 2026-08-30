@@ -1,4 +1,5 @@
-/*
+@layer components {
+  /*
  * Radio theming — consumer-owned.
  * Copy this file into your project and edit freely.
  *
@@ -36,12 +37,13 @@
  * --radio-focus-outline-offset: 2px;
  */
 
-/* ════════════════════════════════════════════════════════════════════════════
+  /* ════════════════════════════════════════════════════════════════════════════
  * EXAMPLE THEME
  * ════════════════════════════════════════════════════════════════════════════ */
 
-:root {
-  --radio-border-color: var(--clr-surface-300);
-  --radio-border-hover-color: var(--clr-surface-400);
-  --radio-dot-color: var(--clr-brand-400);
+  :root {
+    --radio-border-color: var(--clr-surface-300);
+    --radio-border-hover-color: var(--clr-surface-400);
+    --radio-dot-color: var(--clr-brand-400);
+  }
 }

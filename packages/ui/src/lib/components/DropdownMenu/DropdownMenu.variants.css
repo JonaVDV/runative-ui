@@ -1,4 +1,5 @@
-/*
+@layer components {
+  /*
  * DropdownMenu theme — consumer-owned. Copy this file into your project and
  * edit freely. The :root block below mirrors the component's built-in defaults,
  * so importing it changes nothing until you start tweaking values.
@@ -53,42 +54,44 @@
  *  --dropdown-radio-dot-size           <length>   selected dot diameter
  */
 
-:root {
-  /* ── Menu surface ─────────────────────────────────────────── */
-  --dropdown-menu-background: #000;
-  --dropdown-menu-color: #ffffff;
-  --dropdown-menu-border: 1px solid color-mix(in oklab, var(--dropdown-menu-color) 18%, transparent);
-  --dropdown-menu-border-radius: 1rem;
-  --dropdown-menu-padding: 0.25rem 0;
+  :root {
+    /* ── Menu surface ─────────────────────────────────────────── */
+    --dropdown-menu-background: #000;
+    --dropdown-menu-color: #ffffff;
+    --dropdown-menu-border: 1px solid
+      color-mix(in oklab, var(--dropdown-menu-color) 18%, transparent);
+    --dropdown-menu-border-radius: 1rem;
+    --dropdown-menu-padding: 0.25rem 0;
 
-  /* ── Submenu surface ──────────────────────────────────────────
+    /* ── Submenu surface ──────────────────────────────────────────
 	   A brighter border than the menu so the nested surface reads as
 	   separate where they overlap. */
-  --dropdown-submenu-border: 1px solid
-    color-mix(in oklab, var(--dropdown-menu-color) 35%, transparent);
+    --dropdown-submenu-border: 1px solid
+      color-mix(in oklab, var(--dropdown-menu-color) 35%, transparent);
 
-  /* ── Items ────────────────────────────────────────────────── */
-  --dropdown-item-padding: 0.25rem 0.5rem;
-  --dropdown-item-border-radius: 0.5rem;
-  --dropdown-item-gap: 0.5rem;
-  --dropdown-item-hover-background: oklch(from var(--dropdown-menu-color) l c h / 0.1);
-  --dropdown-item-hover-color: oklch(0.985 0 0);
+    /* ── Items ────────────────────────────────────────────────── */
+    --dropdown-item-padding: 0.25rem 0.5rem;
+    --dropdown-item-border-radius: 0.5rem;
+    --dropdown-item-gap: 0.5rem;
+    --dropdown-item-hover-background: oklch(from var(--dropdown-menu-color) l c h / 0.1);
+    --dropdown-item-hover-color: oklch(0.985 0 0);
 
-  /* ── Indicators (checkbox / radio) ─────────────────────────────
+    /* ── Indicators (checkbox / radio) ─────────────────────────────
 	   Commented out: the component defaults already match. Uncomment
 	   to theme the check/dot independently of item text. */
-  /* --dropdown-checkbox-size: 1em; */
-  /* --dropdown-checkbox-color: currentColor; */
-  /* --dropdown-checkbox-check-color: var(--dropdown-menu-background); */
-  --dropdown-checkbox-border: 1.5px solid transparent;
-  /* --dropdown-checkbox-radius: 0.25em; */
-  /* --dropdown-checkbox-check-width: 0.55em; */
-  /* --dropdown-checkbox-check-height: 0.3em; */
-  /* --dropdown-checkbox-check-thickness: 2px; */
+    /* --dropdown-checkbox-size: 1em; */
+    /* --dropdown-checkbox-color: currentColor; */
+    /* --dropdown-checkbox-check-color: var(--dropdown-menu-background); */
+    --dropdown-checkbox-border: 1.5px solid transparent;
+    /* --dropdown-checkbox-radius: 0.25em; */
+    /* --dropdown-checkbox-check-width: 0.55em; */
+    /* --dropdown-checkbox-check-height: 0.3em; */
+    /* --dropdown-checkbox-check-thickness: 2px; */
 
-  /* --dropdown-radio-size: 1em; */
-  /* --dropdown-radio-color: currentColor; */
-  /* --dropdown-radio-border: 1.5px solid currentColor; */
-  /* --dropdown-radio-radius: 50%; */
-  /* --dropdown-radio-dot-size: 0.45em; */
+    /* --dropdown-radio-size: 1em; */
+    /* --dropdown-radio-color: currentColor; */
+    /* --dropdown-radio-border: 1.5px solid currentColor; */
+    /* --dropdown-radio-radius: 50%; */
+    /* --dropdown-radio-dot-size: 0.45em; */
+  }
 }

@@ -1,4 +1,5 @@
-/*
+@layer components {
+  /*
  * Badge variant definitions — consumer-owned.
  * Copy this file into your project and edit freely.
  *
@@ -36,31 +37,32 @@
  * }
  */
 
-/* ════════════════════════════════════════════════════════════════════════════
+  /* ════════════════════════════════════════════════════════════════════════════
  * VARIANTS
  * ════════════════════════════════════════════════════════════════════════════ */
 
-:root {
-  --badge-gap: 0.5em;
-}
+  :root {
+    --badge-gap: 0.5em;
+  }
 
-[data-variant="default"] {
-  --badge-color: var(--clr-surface-900);
-  --badge-background: var(--clr-surface-300);
-}
+  [data-variant="default"] {
+    --badge-color: var(--clr-surface-900);
+    --badge-background: var(--clr-surface-300);
+  }
 
-[data-variant="success"] {
-  --badge-color: oklch(74.423% 0.16996 156.894);
-}
+  [data-variant="success"] {
+    --badge-color: oklch(74.423% 0.16996 156.894);
+  }
 
-[data-variant="warning"] {
-  --badge-color: oklch(76.606% 0.15167 92.462);
-}
+  [data-variant="warning"] {
+    --badge-color: oklch(76.606% 0.15167 92.462);
+  }
 
-[data-variant="error"] {
-  --badge-color: oklch(55.877% 0.19836 25.19);
-}
+  [data-variant="error"] {
+    --badge-color: oklch(55.877% 0.19836 25.19);
+  }
 
-[data-variant="info"] {
-  --badge-color: oklch(51.952% 0.17374 258.215);
+  [data-variant="info"] {
+    --badge-color: oklch(51.952% 0.17374 258.215);
+  }
 }

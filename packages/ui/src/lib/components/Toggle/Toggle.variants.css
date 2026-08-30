@@ -1,4 +1,5 @@
-/*
+@layer components {
+  /*
  * Toggle variant definitions — consumer-owned.
  * Copy this file into your project and edit freely.
  *
@@ -40,16 +41,17 @@
  * }
  */
 
-/* ════════════════════════════════════════════════════════════════════════════
+  /* ════════════════════════════════════════════════════════════════════════════
  * VARIANTS
  * ════════════════════════════════════════════════════════════════════════════ */
 
-[data-variant="default"] {
-  --toggle-pressed-background: var(--clr-surface-300);
-}
+  [data-variant="default"] {
+    --toggle-pressed-background: var(--clr-surface-300);
+  }
 
-/* [data-variant='brand'] {
+  /* [data-variant='brand'] {
 	--toggle-pressed-background: var(--clr-brand-400);
 	--toggle-pressed-color: var(--clr-brand-000);
 	--toggle-border-color: var(--clr-brand-400);
 } */
+}

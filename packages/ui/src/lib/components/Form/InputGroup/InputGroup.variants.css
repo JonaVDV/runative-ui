@@ -1,4 +1,5 @@
-/*
+@layer components {
+  /*
  * InputGroup customization reference — consumer-owned.
  * Copy this file into your project, uncomment what you need, and edit freely.
  *
@@ -12,14 +13,15 @@
  * ════════════════════════════════════════════════════════════════════════════
  */
 
-:root {
-  /* -- Group-specific */
-  /* --input-group-addon-background: transparent; */
-  /* --input-group-border-color: var(--input-border-color, #ccc); */
-  /* --input-group-border-width: var(--input-border-width, 1px); */
-  /* --input-group-padding: var(--input-padding, 0.25rem 0.75rem); */
+  :root {
+    /* -- Group-specific */
+    /* --input-group-addon-background: transparent; */
+    /* --input-group-border-color: var(--input-border-color, #ccc); */
+    /* --input-group-border-width: var(--input-border-width, 1px); */
+    /* --input-group-padding: var(--input-padding, 0.25rem 0.75rem); */
 
-  /* -- Inherited from Input (see Input.variants.css for the full set) */
-  /* --input-border-radius: 0.8rem; */
-  /* --input-focus-outline-width: 1px; */
+    /* -- Inherited from Input (see Input.variants.css for the full set) */
+    /* --input-border-radius: 0.8rem; */
+    /* --input-focus-outline-width: 1px; */
+  }
 }

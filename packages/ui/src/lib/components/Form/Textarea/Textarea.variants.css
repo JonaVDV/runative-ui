@@ -1,4 +1,5 @@
-/*
+@layer components {
+  /*
  * Textarea theming — consumer-owned.
  * Copy this file into your project and edit freely.
  *
@@ -43,13 +44,14 @@
  * --textarea-min-block-size: 4lh;        (minimum height before content grows it)
  */
 
-/* ════════════════════════════════════════════════════════════════════════════
+  /* ════════════════════════════════════════════════════════════════════════════
  * EXAMPLE: textarea-specific overrides (Input.variants.css handles the rest)
  * ════════════════════════════════════════════════════════════════════════════ */
 
-/*
+  /*
 :root {
   --textarea-min-block-size: 6lh;
   --textarea-resize: none;
 }
 */
+}

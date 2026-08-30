@@ -1,4 +1,5 @@
-/*
+@layer components {
+  /*
  * Avatar theming — consumer-owned.
  * Copy this file into your project and edit freely.
  *
@@ -20,11 +21,12 @@
  * --avatar-fallback-color: oklch(0.4 0 0);
  */
 
-/* ════════════════════════════════════════════════════════════════════════════
+  /* ════════════════════════════════════════════════════════════════════════════
  * EXAMPLE THEME
  * ════════════════════════════════════════════════════════════════════════════ */
 
-:root {
-  --avatar-fallback-background: var(--clr-brand-100, oklch(0.92 0.04 264));
-  --avatar-fallback-color: var(--clr-brand-700, oklch(0.45 0.12 264));
+  :root {
+    --avatar-fallback-background: var(--clr-brand-100, oklch(0.92 0.04 264));
+    --avatar-fallback-color: var(--clr-brand-700, oklch(0.45 0.12 264));
+  }
 }

@@ -1,4 +1,5 @@
-/*
+@layer components {
+  /*
  * Item variant definitions — consumer-owned.
  * Copy this file into your project and edit freely.
  *
@@ -37,16 +38,17 @@
  * }
  */
 
-/* ════════════════════════════════════════════════════════════════════════════
+  /* ════════════════════════════════════════════════════════════════════════════
  * VARIANTS
  * ════════════════════════════════════════════════════════════════════════════ */
 
-[data-variant="default"] {
-  /* transparent base; hover/active derive from it once a consumer sets a fill */
-  --item-background: transparent;
-}
+  [data-variant="default"] {
+    /* transparent base; hover/active derive from it once a consumer sets a fill */
+    --item-background: transparent;
+  }
 
-/* [data-variant='muted'] {
+  /* [data-variant='muted'] {
 	--item-background: var(--clr-surface-100);
 	--item-border-width: 1px;
 } */
+}

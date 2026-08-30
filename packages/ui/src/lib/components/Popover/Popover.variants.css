@@ -1,4 +1,5 @@
-/*
+@layer components {
+  /*
  * Popover theme — consumer-owned. Copy this file into your project and edit
  * freely. The :root block mirrors the component's built-in defaults, so
  * importing it changes nothing until you start tweaking values.
@@ -26,14 +27,15 @@
  *  --popover-custom-fallbacks  <dashed-ident>#  overrides the position-try fallback chain
  *                                               (defaults to top → bottom → left → right)
  */
-:root {
-  --popover-background: #f8f3f3;
-  --popover-color: #000000;
-  --popover-border: none;
-  --popover-border-radius: 1rem;
-  --popover-padding: 0.5rem;
-  --popover-width: auto;
+  :root {
+    --popover-background: #f8f3f3;
+    --popover-color: #000000;
+    --popover-border: none;
+    --popover-border-radius: 1rem;
+    --popover-padding: 0.5rem;
+    --popover-width: auto;
 
-  --popover-offset: 0px;
-  /* --popover-arrow-size: 8px;  (registered via @property; uncomment to override) */
+    --popover-offset: 0px;
+    /* --popover-arrow-size: 8px;  (registered via @property; uncomment to override) */
+  }
 }
