@@ -177,8 +177,8 @@
             stroke-linejoin="round"
             aria-hidden="true"
           >
-            <path d="M18 6 6 18" />
-            <path d="m6 6 12 12" />
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
           </svg>
         </Button>
       {/if}
@@ -204,7 +204,7 @@
     /** --- Public Styling API --- */
     /** These variables can be overridden by consumers */
     --_dialog-background: var(--dialog-background, oklch(100% 0 0));
-    --_dialog-color: var(--dialog-color, inherit);
+    --_dialog-color: var(--dialog-color, var(--clr-surface-1000));
     --_dialog-padding: var(--dialog-padding, 1.5rem);
     --_dialog-border-radius: var(--dialog-border-radius, 8px);
     --_dialog-border-width: var(--dialog-border-width, 1px);
@@ -230,7 +230,7 @@
       --dialog-width,
       min(100% - var(--_dialog-viewport-margin), var(--_dialog-max-width))
     );
-    --_dialog-height: var(--dialog-height, auto);
+    --_dialog-height: var(--dialog-height, fit-content);
 
     /* Enter/exit animation. --dialog-enter-translate is the closed-state offset
 		   (0 0 = pure fade); a Sheet sets e.g. `100% 0` to slide in from the right. */
@@ -267,9 +267,6 @@
     margin: var(--_dialog-margin);
     width: var(--_dialog-width);
     height: var(--_dialog-height);
-    /* Same responsive container applied as max-* — also overrides the UA
-		   `dialog:modal` max-width/height (calc(100% - 2em - 6px)) that would
-		   otherwise clamp a full-bleed Sheet away from the edges. */
     max-width: min(100% - var(--_dialog-viewport-margin), var(--_dialog-max-width));
     max-height: min(100% - var(--_dialog-viewport-margin), var(--_dialog-max-height));
     padding: 0; /** Padding moved to sub-elements for edge-to-edge borders */
