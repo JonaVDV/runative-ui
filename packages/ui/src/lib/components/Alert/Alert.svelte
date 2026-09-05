@@ -9,16 +9,30 @@
     variant?: "default" | "success" | "error" | "warning" | "info";
   }
 
-  let { children, actions, variant = "default", ref = $bindable(null), ...rest }: Props = $props();
+  let {
+    children,
+    actions,
+    role: roleProp,
+    variant = "default",
+    ref = $bindable(null),
+    ...rest
+  }: Props = $props();
+
+  // error/warning interrupt (assertive); other variants announce politely.
+  const role = $derived(
+    roleProp ?? (variant === "error" || variant === "warning" ? "alert" : "status"),
+  );
+  const ariaLive: Props["aria-live"] = $derived(role === "alert" ? "assertive" : "polite");
 </script>
 
 <div
-  role="alert"
-  aria-live="assertive"
+  {role}
+  aria-live={ariaLive}
   aria-atomic="true"
+  {...rest}
+  class={["alert", rest.class]}
   data-variant={variant}
   bind:this={ref}
-  {...rest}
 >
   {@render children?.()}
 
@@ -28,7 +42,7 @@
 </div>
 
 <style>
-  [role="alert"] {
+  .alert {
     --_alert-background: var(--alert-background, var(--clr-surface-100, #f0f0f0));
     --_alert-border-radius: var(--alert-border-radius, 4px);
     --_alert-padding: var(--alert-padding, 16px);
@@ -48,7 +62,7 @@
     max-inline-size: var(--alert-max-width, none);
   }
 
-  [role="alert"][data-variant] {
+  .alert[data-variant] {
     --_alert-color-l: var(--alert-color-l, 5%);
     --_alert-color-c: var(--alert-color-c, 0);
     --_alert-color-h: var(--alert-color-h, 0);
