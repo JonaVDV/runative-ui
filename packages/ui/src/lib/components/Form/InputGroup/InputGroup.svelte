@@ -10,7 +10,7 @@
 </script>
 
 <!-- Inputgroup -->
-<div class={[rest.class, "input-group"]} {...rest}>
+<div {...rest} class={[rest.class, "input-group"]}>
   {@render children?.()}
 </div>
 
@@ -37,7 +37,7 @@
     /* use the private variables in order to not pollute the global namespace */
 
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: var(--input-group-wrap, nowrap);
     width: 100%;
     overflow: clip;
     border-radius: var(--_input-group-border-radius);
@@ -52,8 +52,7 @@
     outline: var(--_input-group-focus-outline-width, 1px) solid
       var(--_input-group-focus-outline-color, var(--clr-brand-400, oklch(0.511 0.246 290)));
   }
-
-  .input-group > :global(:where(input, select, textarea)) {
+  .input-group :global(:where(input, select, textarea)) {
     --_input-border-width: 0px;
     --_input-border-color: transparent;
     --_input-border-radius: 0px;

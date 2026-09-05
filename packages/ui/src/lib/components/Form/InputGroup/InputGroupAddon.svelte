@@ -18,7 +18,7 @@
   }
 </script>
 
-<div class={[rest.class, "input-group-addon"]} data-alignment={align} onclick={gotoInput} {...rest}>
+<div {...rest} class={[rest.class, "input-group-addon"]} data-alignment={align} onclick={gotoInput}>
   {@render children?.()}
 </div>
 
