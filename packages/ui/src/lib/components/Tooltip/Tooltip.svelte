@@ -1,6 +1,8 @@
 <script lang="ts">
   import Popover from "$lib/components/Popover/Popover.svelte";
+  import { interestFor, interestTarget } from "$lib/utils/interest.svelte";
   import type { ComponentProps, Snippet } from "svelte";
+  import { createAttachmentKey } from "svelte/attachments";
   import type { HTMLButtonAttributes } from "svelte/elements";
 
   interface Props extends ComponentProps<typeof Popover> {
@@ -25,68 +27,18 @@
     ...rest
   }: Props = $props();
 
-  let openTimer: ReturnType<typeof setTimeout> | undefined = undefined;
-  let closeTimer: ReturnType<typeof setTimeout> | undefined = undefined;
-  let lastCloseAt = 0;
-
-  function clearTimers() {
-    if (openTimer) clearTimeout(openTimer);
-    if (closeTimer) clearTimeout(closeTimer);
-    openTimer = undefined;
-    closeTimer = undefined;
-  }
-
-  function openPopover() {
-    clearTimers();
-    if (ref && !ref.matches(":popover-open")) {
-      ref.showPopover();
-    }
-  }
-
-  function closePopover() {
-    clearTimers();
-    if (ref && ref.matches(":popover-open")) {
-      ref.hidePopover();
-    }
-    lastCloseAt = Date.now();
-  }
-
-  function scheduleOpen() {
-    clearTimeout(closeTimer);
-
-    const elapsed = Date.now() - lastCloseAt;
-    const delay = elapsed < skipDelayDuration ? 0 : openDelay;
-
-    openTimer = setTimeout(() => {
-      openPopover();
-    }, delay);
-  }
-
-  function scheduleClose() {
-    clearTimeout(openTimer);
-    closeTimer = setTimeout(() => {
-      closePopover();
-    }, closeDelay);
-  }
+  const id = $props.id();
 </script>
 
-<Popover
-  bind:ref
-  onpointerenter={openOnHover ? scheduleOpen : undefined}
-  onpointerleave={openOnHover ? scheduleClose : undefined}
-  role="tooltip"
-  popover="hint"
-  {position}
-  {...rest}
->
+<Popover bind:ref role="tooltip" {@attach interestTarget(id)} popover="hint" {position} {...rest}>
   {#snippet trigger({ props })}
     {@render triggerProp({
       props: {
         ...props,
-        onpointerenter: openOnHover ? scheduleOpen : undefined,
-        onpointerleave: openOnHover ? scheduleClose : undefined,
-        onfocus: scheduleOpen,
-        onblur: scheduleClose,
+        [createAttachmentKey()]: interestFor({
+          id: id,
+          group: "tooltip",
+        }),
       },
     })}
   {/snippet}
