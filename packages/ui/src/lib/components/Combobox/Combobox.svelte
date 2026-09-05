@@ -129,7 +129,7 @@
   .combobox-empty,
   .combobox-status {
     padding: var(--combobox-empty-padding, 0.75rem);
-    color: var(--combobox-empty-color, var(--text-muted, currentColor));
+    color: var(--combobox-empty-color, color-mix(in oklch, currentColor 70%, transparent));
     text-align: center;
   }
 </style>

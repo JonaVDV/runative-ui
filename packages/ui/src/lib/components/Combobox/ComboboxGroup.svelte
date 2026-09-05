@@ -45,7 +45,7 @@
 
   .combobox-group-label {
     padding: var(--combobox-group-label-padding, 0 0.75rem);
-    color: var(--combobox-group-label-color, var(--text-muted, currentColor));
+    color: var(--combobox-group-label-color, color-mix(in oklch, currentColor 70%, transparent));
     font-size: var(--combobox-group-label-font-size, var(--fs-300, 0.75rem));
     font-weight: var(--combobox-group-label-font-weight, var(--fw-medium, 500));
   }

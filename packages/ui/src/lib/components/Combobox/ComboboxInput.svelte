@@ -2,8 +2,6 @@
   import * as InputGroup from "$lib/components/Form/InputGroup";
   import Button from "$lib/components/Button/Button.svelte";
   import { Input } from "$lib/components/Form/Input";
-  import UpDownIcon from "~icons/lucide/chevrons-up-down";
-  import XIcon from "~icons/lucide/x";
   import Badge from "$lib/components/Badge/Badge.svelte";
   import { ComboboxState, type Item } from "./combobox.svelte.js";
   import type { Snippet } from "svelte";
@@ -30,11 +28,6 @@
         {#each combobox.values as value (value)}
           <Badge>
             {#if chip}{@render chip(value)}{:else}{combobox.labelFor(value)}{/if}
-            <!--
-							Outside the listbox, so this button is legal here — it is the chip
-							that owns it, not an option. Backspace covers the keyboard path,
-							which is why it stays out of the tab order.
-						-->
             <button
               type="button"
               class="chip-remove"
@@ -42,7 +35,19 @@
               aria-label="Remove {combobox.labelFor(value)}"
               onclick={() => combobox.deselect(value)}
             >
-              <XIcon />
+              <svg
+                width="1em"
+                height="1em"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+              </svg>
             </button>
           </Badge>
         {/each}
@@ -70,9 +75,20 @@
     </div>
     {#if !combobox.multiple}
       <InputGroup.Addon align="inline-end" --input-group-addon-background="white">
-        <!-- `rest` carries popovertarget; adding our own toggle here would undo it -->
         <Button {...rest} type="button" tabindex={-1} aria-label="Toggle options">
-          <UpDownIcon />
+          <svg
+            width="1em"
+            height="1em"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path>
+          </svg>
         </Button>
       </InputGroup.Addon>
     {/if}

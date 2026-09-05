@@ -97,12 +97,12 @@
     --combobox-group-gap: 0.25rem;
     --combobox-group-padding: 0.25rem 0;
     --combobox-group-label-padding: 0 0.75rem;
-    --combobox-group-label-color: var(--text-muted);
+    --combobox-group-label-color: color-mix(in oklch, currentColor 70%, transparent);
     --combobox-group-label-font-size: var(--fs-300);
     --combobox-group-label-font-weight: var(--fw-medium);
 
     /* ── Empty / loading ──────────────────────────────────────── */
     --combobox-empty-padding: 0.75rem;
-    --combobox-empty-color: var(--text-muted);
+    --combobox-empty-color: color-mix(in oklch, currentColor 70%, transparent);
   }
 }
