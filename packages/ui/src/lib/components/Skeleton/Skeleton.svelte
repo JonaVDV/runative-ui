@@ -23,11 +23,11 @@
     --_skeleton-base: var(--skeleton-base, var(--clr-surface-200));
     --_skeleton-highlight: var(--skeleton-highlight, var(--clr-surface-300));
 
-    --_skeleton-base-color-stop: var(--_skeleton-base-color-stop, 0%);
-    --_skeleton-highlight-color-stop: var(--_skeleton-highlight-color-stop, 50%);
-    --_skeleton-base-color-stop-2: var(--_skeleton-base-color-stop-2, 100%);
+    --_skeleton-base-color-stop: var(--skeleton-base-color-stop, 0%);
+    --_skeleton-highlight-color-stop: var(--skeleton-highlight-color-stop, 50%);
+    --_skeleton-base-color-stop-2: var(--skeleton-base-color-stop-2, 100%);
 
-    --_skeleton-gradient-rotation: var(--_skeleton-gradient-rotation, 90deg);
+    --_skeleton-gradient-rotation: var(--skeleton-gradient-rotation, 90deg);
 
     display: block;
     width: var(--skeleton-width, 100%);
