@@ -1,7 +1,6 @@
 <script module>
   import { defineMeta } from "@storybook/addon-svelte-csf";
   import Radio from "./Radio.svelte";
-  import "./RadioGroup.variants.css";
 
   const { Story } = defineMeta({
     component: Radio,

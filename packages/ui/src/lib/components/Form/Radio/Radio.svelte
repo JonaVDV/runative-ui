@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { HTMLInputAttributes } from "svelte/elements";
-  import "./RadioGroup.variants.css";
+  import "./Radio.variants.css";
 
   interface Props extends HTMLInputAttributes {
     group?: unknown;
@@ -58,6 +58,7 @@ The dot is drawn with `::after`, so no extra markup and it works without JS.
       inline-size: 100%;
       aspect-ratio: 1;
       border-radius: inherit;
+
       background-color: var(--_radio-dot-color);
       scale: 0;
       transition: scale var(--_radio-transition);
