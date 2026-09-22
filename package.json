@@ -6,9 +6,14 @@
   "scripts": {
     "ready": "vp check && eslint . && vp run -r build && vp run -r check && vp run -r test",
     "dev": "vp run docs#dev",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "changeset:version": "changeset version && vp install --lockfile-only",
+    "changeset:publish": "changeset publish",
+    "test": "vp run -r test"
   },
   "devDependencies": {
+    "@changesets/changelog-github": "catalog:",
+    "@changesets/cli": "catalog:",
     "eslint": "catalog:",
     "eslint-plugin-svelte": "catalog:",
     "svelte": "catalog:",

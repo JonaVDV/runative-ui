@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push to a PR makes the in-flight run irrelevant.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ready:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Sets up Vite+, Node, and the package manager in one step.
+      - uses: voidzero-dev/setup-vp@v1.18.0
+        with:
+          node-version: "24"
+          cache: true
+      - run: vp install
+      - run: pnpm exec playwright install --with-deps chromium
+
+      # Split out of `vp run ready` so a failure names itself, and `always()`
+      # reports every problem in one run instead of only the first.
+      - name: Format and lint (oxfmt, oxlint)
+        run: vp check
+      - name: Lint (eslint)
+        if: always()
+        run: vp run lint
+      - name: Build
+        if: always()
+        run: vp run -r build
+      - name: Type check
+        if: always()
+        run: vp run -r check
+      # Root `vp test` is intentionally empty (see vite.config.ts) — each
+      # package must run under its own config.
+      - name: Test
+        if: always()
+        run: vp run -r test
