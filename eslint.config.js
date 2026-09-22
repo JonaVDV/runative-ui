@@ -1,3 +1,5 @@
+// For more info, see https://github.com/storybookjs/eslint-plugin-storybook#configuration-flat-config-format
+
 import path from "node:path";
 import { defineConfig, includeIgnoreFile } from "eslint/config";
 import svelte from "eslint-plugin-svelte";
@@ -10,7 +12,12 @@ const gitignorePath = path.resolve(import.meta.dirname, ".gitignore");
 
 export default defineConfig(
   includeIgnoreFile(gitignorePath),
-  { ignores: ["**/*.js", "**/*.ts", "**/*.mjs", "**/*.cjs"] },
+  // Hand plain JS/TS to oxlint, but keep `.svelte.ts` / `.svelte.js` rune
+  // modules here — the negation matters: `**/*.ts` alone also swallows
+  // `*.svelte.ts`, leaving those files linted by neither tool.
+  {
+    ignores: ["**/*.{js,cjs,mjs,ts,cts,mts}", "!**/*.svelte.{js,ts}", "**/storybook-static/**"],
+  },
   svelte.configs.recommended,
   {
     files: ["**/*.svelte", "**/*.svelte.ts", "**/*.svelte.js"],

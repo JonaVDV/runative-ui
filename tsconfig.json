@@ -5,5 +5,7 @@
     "moduleResolution": "nodenext",
     "allowImportingTsExtensions": true,
     "esModuleInterop": true
-  }
+  },
+  "include": ["*.ts", "*.js"],
+  "exclude": ["**/node_modules", "**/dist", "**/.svelte-kit", "**/storybook-static"]
 }
