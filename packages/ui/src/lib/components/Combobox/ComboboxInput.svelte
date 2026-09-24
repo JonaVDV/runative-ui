@@ -115,8 +115,8 @@
   /* the chip row fills the group and wraps; the input is the flexible tail */
   .chips {
     /* inherited by the badges */
-    --badge-background: var(--combobox-chip-background, var(--clr-surface-200));
-    --badge-color: var(--combobox-chip-color, var(--clr-surface-900));
+    --badge-background: var(--combobox-chip-background, var(--color-surface-muted));
+    --badge-color: var(--combobox-chip-color, var(--color-text));
     --badge-border-radius: var(--combobox-chip-border-radius, 4px);
     --badge-padding: var(--combobox-chip-padding, 0.15em 0.4em);
     --badge-font-size: var(--combobox-chip-font-size, var(--fs-300));

@@ -29,8 +29,8 @@
     text-transform: var(--badge-text-transform, uppercase);
     border: var(--badge-border-width, 0) var(--badge-border-style, solid)
       var(--_badge-border-color, currentColor);
-    color: var(--badge-color, var(--clr-surface-900));
-    background-color: var(--badge-background, var(--clr-surface-300));
+    color: var(--badge-color, var(--color-text));
+    background-color: var(--badge-background, var(--color-border));
     border-radius: var(--badge-border-radius, 100vw);
     line-height: 1;
     grid-auto-flow: column;

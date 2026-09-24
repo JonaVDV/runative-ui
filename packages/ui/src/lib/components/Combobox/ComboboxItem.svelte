@@ -87,8 +87,11 @@
     }
 
     &[data-highlighted] {
-      background-color: var(--combobox-item-highlighted-background, var(--clr-surface-200));
-      color: var(--combobox-item-highlighted-color, var(--clr-surface-1000));
+      background-color: var(--combobox-item-highlighted-background, var(--color-surface-muted));
+      color: var(
+        --combobox-item-highlighted-color,
+        oklch(from var(--color-text) calc(l - 0.04) c h)
+      );
     }
 
     &[aria-disabled] {

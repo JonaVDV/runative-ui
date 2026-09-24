@@ -48,11 +48,12 @@
 
 <style>
   .dropdown-menu-content :global(:where(svg)) {
-    --popover-background: var(--dropdown-menu-background, #000);
-    --popover-color: var(--dropdown-menu-color, #fff);
+    --popover-background: var(--dropdown-menu-background, var(--color-surface));
+    --popover-color: var(--dropdown-menu-color, var(--color-text));
     --popover-border: var(
       --dropdown-menu-border,
-      1px solid color-mix(in oklab, var(--dropdown-menu-color, #fff) 18%, transparent)
+      1px solid
+        color-mix(in oklab, var(--dropdown-menu-color, var(--color-surface)) 18%, transparent)
     );
     --popover-border-radius: var(--dropdown-menu-border-radius, 1rem);
     --popover-padding: var(--dropdown-menu-padding, 0px);

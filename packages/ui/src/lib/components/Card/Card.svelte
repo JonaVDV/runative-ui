@@ -71,7 +71,7 @@
     --_card-gap: var(--card-gap, 1rem);
     --_card-border: var(
       --card-border,
-      var(--card-border-width, 1px) solid var(--card-border-color, var(--clr-surface-300, #e0e0e0))
+      var(--card-border-width, 1px) solid var(--card-border-color, var(--color-border))
     );
     /* --card-padding is a single length that seeds both axes; override an axis
 		   with --card-padding-inline / --card-padding-block. */

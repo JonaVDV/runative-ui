@@ -58,7 +58,7 @@
   }
 
   input[type="checkbox"] {
-    --_checkbox-border-color: var(--checkbox-border-color, #ccc);
+    --_checkbox-border-color: var(--checkbox-border-color, var(--color-border));
     --_checkbox-border-width: var(--checkbox-border-width, 1px);
     width: var(--checkbox-size, 1.25rem);
     aspect-ratio: 1 / 1;
@@ -68,14 +68,14 @@
     border-radius: var(--checkbox-border-radius, 0.25rem);
 
     &:hover {
-      --_checkbox-border-color: var(--checkbox-border-hover-color, #ccc);
+      --_checkbox-border-color: var(--checkbox-border-hover-color, var(--color-border));
     }
     &:focus-visible {
-      --_checkbox-border-color: var(--checkbox-border-focus-color, #ccc);
+      --_checkbox-border-color: var(--checkbox-border-focus-color, var(--color-border));
       outline: 0;
     }
     &:is(:checked, :indeterminate) {
-      --_checkbox-border-color: var(--checkbox-border-checked-color, #ccc);
+      --_checkbox-border-color: var(--checkbox-border-checked-color, var(--color-border));
       background-color: var(--checkbox-checked-background, transparent);
     }
   }

@@ -20,8 +20,8 @@
 
 <style>
   .skeleton {
-    --_skeleton-base: var(--skeleton-base, var(--clr-surface-200));
-    --_skeleton-highlight: var(--skeleton-highlight, var(--clr-surface-300));
+    --_skeleton-base: var(--skeleton-base, var(--color-surface-muted));
+    --_skeleton-highlight: var(--skeleton-highlight, var(--color-border));
 
     --_skeleton-base-color-stop: var(--skeleton-base-color-stop, 0%);
     --_skeleton-highlight-color-stop: var(--skeleton-highlight-color-stop, 50%);

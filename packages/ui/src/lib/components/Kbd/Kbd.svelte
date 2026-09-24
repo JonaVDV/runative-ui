@@ -20,8 +20,8 @@
 <style>
   kbd {
     --_kbd-padding: var(--kbd-padding, 0.25rem 0.5rem);
-    --_kbd-background: var(--kbd-background, oklch(0.269 0 0));
-    --_kbd-color: var(--kbd-color, oklch(1 0 0 / 0.4));
+    --_kbd-background: var(--kbd-background, var(--color-text));
+    --_kbd-color: var(--kbd-color, color-mix(in oklch, var(--color-surface) 40%, transparent));
     --_kbd-border-radius: var(--kbd-border-radius, 0.375rem);
     --_kbd-border: var(--kbd-border, 0);
     --_kbd-font-size: var(--kbd-font-size, 0.75em);

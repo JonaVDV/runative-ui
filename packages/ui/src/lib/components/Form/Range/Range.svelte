@@ -13,20 +13,23 @@
 <style>
   input[type="range"] {
     /* track */
-    --_range-track-color: var(--range-track-color, var(--clr-surface-300, oklch(0.75 0.01 264)));
+    --_range-track-color: var(--range-track-color, var(--color-border));
     --_range-track-height: var(--range-track-height, 0.375rem);
     --_range-track-radius: var(--range-track-radius, 100vw);
 
     /* progress */
-    --_range-progress-color: var(--range-progress-color, var(--clr-brand-500, oklch(0.5 0.22 290)));
+    --_range-progress-color: var(
+      --range-progress-color,
+      oklch(from var(--color-primary) calc(l - 0.08) c h)
+    );
 
     /* thumb */
-    --_range-thumb-color: var(--range-thumb-color, var(--clr-brand-400, oklch(0.511 0.246 290)));
+    --_range-thumb-color: var(--range-thumb-color, var(--color-primary));
     --_range-thumb-size: var(--range-thumb-size, 1.125rem);
     --_range-thumb-radius: var(--range-thumb-radius, 50%);
 
     /* focus ring */
-    --_range-focus-color: var(--range-focus-color, var(--clr-brand-400, oklch(0.511 0.246 290)));
+    --_range-focus-color: var(--range-focus-color, var(--color-primary));
     --_range-focus-width: var(--range-focus-width, 3px);
     --_range-focus-offset: var(--range-focus-offset, 2px);
 
@@ -94,15 +97,18 @@
     &:hover:not(:disabled) {
       --_range-track-color: var(
         --range-track-hover-color,
-        oklch(from var(--range-track-color, oklch(0.75 0.01 264)) calc(l - 0.05) c h)
+        oklch(from var(--range-track-color, var(--color-border)) calc(l - 0.05) c h)
       );
       --_range-thumb-color: var(
         --range-thumb-hover-color,
-        oklch(from var(--range-thumb-color, oklch(0.511 0.246 290)) calc(l - 0.06) c h)
+        oklch(from var(--range-thumb-color, var(--color-primary)) calc(l - 0.06) c h)
       );
       --_range-progress-color: var(
         --range-progress-hover-color,
-        oklch(from var(--range-progress-color, oklch(0.5 0.22 290)) calc(l - 0.05) c h)
+        oklch(
+          from var(--range-progress-color, oklch(from var(--color-primary) calc(l - 0.08) c h))
+            calc(l - 0.05) c h
+        )
       );
     }
 
@@ -117,9 +123,9 @@
     /* ── Out-of-range ─────────────────────────────────────────────── */
 
     &:out-of-range {
-      --_range-track-color: var(--range-out-of-range-color, oklch(0.55 0.22 25));
-      --_range-thumb-color: var(--range-out-of-range-thumb-color, oklch(0.55 0.22 25));
-      --_range-progress-color: var(--range-out-of-range-progress-color, oklch(0.55 0.22 25));
+      --_range-track-color: var(--range-out-of-range-color, var(--color-danger));
+      --_range-thumb-color: var(--range-out-of-range-thumb-color, var(--color-danger));
+      --_range-progress-color: var(--range-out-of-range-progress-color, var(--color-danger));
     }
 
     /* ── Disabled ─────────────────────────────────────────────────── */

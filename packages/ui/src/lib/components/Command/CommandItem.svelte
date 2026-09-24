@@ -80,7 +80,7 @@
     }
 
     &[data-selected] {
-      background-color: var(--command-item-selected-background, oklch(93% 0.01 250));
+      background-color: var(--command-item-selected-background, var(--color-surface-muted));
     }
   }
 

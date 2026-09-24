@@ -73,9 +73,9 @@
     hasArrow={false}
     {...rest}
     --popover-offset="0px"
-    --popover-background="var(--dropdown-submenu-background, var(--dropdown-menu-background, #000))"
-    --popover-color="var(--dropdown-submenu-color, var(--dropdown-menu-color, #fff))"
-    --popover-border="var(--dropdown-submenu-border, var(--dropdown-menu-border, 1px solid color-mix(in oklab, var(--dropdown-menu-color, #fff) 35%, transparent)))"
+    --popover-background="var(--dropdown-submenu-background, var(--dropdown-menu-background, var(--color-text)))"
+    --popover-color="var(--dropdown-submenu-color, var(--dropdown-menu-color, var(--color-surface)))"
+    --popover-border="var(--dropdown-submenu-border, var(--dropdown-menu-border, 1px solid color-mix(in oklab, var(--dropdown-menu-color, var(--color-surface)) 35%, transparent)))"
     --popover-border-radius="var(--dropdown-submenu-border-radius, var(--dropdown-menu-border-radius, 1rem))"
     --popover-padding="var(--dropdown-submenu-padding, var(--dropdown-menu-padding, 0.5rem))"
   >
@@ -132,8 +132,8 @@
     --_dropdown-item-color: var(--dropdown-item-color, inherit);
     --_dropdown-item-font-size: var(--dropdown-item-font-size, 0.875rem);
 
-    --_dropdown-item-hover-background: var(--dropdown-item-hover-background, oklch(0.269 0 0));
-    --_dropdown-item-hover-color: var(--dropdown-item-hover-color, oklch(0.985 0 0));
+    --_dropdown-item-hover-background: var(--dropdown-item-hover-background, var(--color-text));
+    --_dropdown-item-hover-color: var(--dropdown-item-hover-color, var(--color-surface));
 
     --_flex-container-width: 100%;
 

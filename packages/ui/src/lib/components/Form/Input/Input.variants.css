@@ -14,26 +14,26 @@
  * ════════════════════════════════════════════════════════════════════════════
  *
  * -- Background
- * --input-background: var(--clr-surface-000, #fff);
+ * --input-background: var(--color-surface);
  * --input-background-hover: oklch(from <background> calc(l - 0.02) c h);  (derived)
  * --input-background-disabled: oklch(from <background> calc(l - 0.03) c h);  (derived)
  *
  * -- Border
- * --input-border-color: #ccc;
- * --input-border-hover-color: #999;
+ * --input-border-color: var(--color-border);
+ * --input-border-hover-color: color-mix(in oklch, var(--color-border), var(--color-text) 25%);
  * --input-border-width: 1px;
  * --input-border-radius: 4px;
  *
  * -- Focus ring
- * --input-focus-outline-color: var(--clr-brand-400);
+ * --input-focus-outline-color: var(--color-primary);
  * --input-focus-outline-width: 1px;
  *
  * -- Invalid state  (set aria-invalid="true" on the input — form libraries do this automatically)
- * --input-border-invalid-color: oklch(0.55 0.22 25);   (red)
+ * --input-border-invalid-color: var(--color-danger);   (red)
  * --input-focus-outline-invalid-color: var(--input-border-invalid-color);
  *
  * -- Valid state  (:user-valid fires only after the user has touched the field)
- * --input-border-valid-color: oklch(0.55 0.17 145);   (green)
+ * --input-border-valid-color: var(--color-success);   (green)
  *
  * -- Spacing
  * --input-padding: 0.5rem 0.75rem;       (shorthand — overrides block/inline)
@@ -41,12 +41,12 @@
  * --input-padding-inline: 0.75rem;
  *
  * -- Text
- * --input-text-color: #000;
- * --input-placeholder-color: #888;
+ * --input-text-color: var(--color-text);
+ * --input-placeholder-color: var(--color-text-muted);
  *
  * -- Disabled
- * --input-border-disabled-color: #ccc;
- * --input-text-disabled-color: #888;
+ * --input-border-disabled-color: var(--color-border);
+ * --input-text-disabled-color: var(--color-text-muted);
  *
  * -- Layout
  * --input-width: auto;
@@ -57,13 +57,13 @@
  * ════════════════════════════════════════════════════════════════════════════ */
 
   :root {
-    --input-border-color: var(--clr-surface-300);
-    --input-border-hover-color: var(--clr-surface-400);
+    --input-border-color: var(--color-border);
+    --input-border-hover-color: color-mix(in oklch, var(--color-surface), var(--color-text) 26%);
     --input-border-radius: 6px;
-    --input-focus-outline-color: var(--clr-brand-400);
-    --input-text-color: var(--clr-surface-900);
-    --input-placeholder-color: var(--clr-surface-500);
-    --input-border-disabled-color: var(--clr-surface-200);
-    --input-text-disabled-color: var(--clr-surface-400);
+    --input-focus-outline-color: var(--color-primary);
+    --input-text-color: var(--color-text);
+    --input-placeholder-color: var(--color-text-muted);
+    --input-border-disabled-color: var(--color-surface-muted);
+    --input-text-disabled-color: color-mix(in oklch, var(--color-surface), var(--color-text) 26%);
   }
 }

@@ -13,8 +13,8 @@
 <style>
   progress {
     /* 1. Define private variables with public overrides + defaults (Following STYLE.md) */
-    --_progress-color: var(--progress-color, var(--clr-brand-500));
-    --_progress-track: var(--progress-track, var(--clr-surface-200));
+    --_progress-color: var(--progress-color, oklch(from var(--color-primary) calc(l - 0.08) c h));
+    --_progress-track: var(--progress-track, var(--color-surface-muted));
     --_progress-height: var(--progress-height, 0.75rem);
     --_progress-radius: var(--progress-radius, var(--radius-pill));
     --_progress-border: var(--progress-border-width, 0) solid

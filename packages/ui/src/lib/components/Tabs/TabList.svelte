@@ -21,9 +21,10 @@ arrow keys already move focus between tabs and scroll the active one into view. 
   .tablist {
     --_tablist-gap: var(--tablist-gap, 0.25rem);
     --_tablist-padding: var(--tablist-padding, 0.125rem);
-    --_tablist-border: var(--tablist-border-width, 1px) solid var(--tablist-border-color, #ccc);
+    --_tablist-border: var(--tablist-border-width, 1px) solid
+      var(--tablist-border-color, var(--color-border));
     --_tablist-border-radius: var(--tablist-border-radius, 100vw);
-    --_tablist-background: var(--tablist-background, #dadada);
+    --_tablist-background: var(--tablist-background, var(--color-surface-muted));
     --_max-visible-tabs: var(--max-visible-tabs, 4);
     display: grid;
     grid-auto-flow: column;

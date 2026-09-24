@@ -63,8 +63,8 @@ However, this should either be used sparingly or not at all since it can have
     /* --- Private Scoped Props --- */
     --_accordion-padding: var(--accordion-padding, 1rem);
     --_accordion-border-radius: var(--accordion-border-radius, 0.5rem);
-    --_accordion-background: var(--accordion-background, var(--clr-surface-000));
-    --_accordion-border-color: var(--accordion-border-color, var(--clr-surface-200));
+    --_accordion-background: var(--accordion-background, var(--color-surface));
+    --_accordion-border-color: var(--accordion-border-color, var(--color-surface-muted));
     --_accordion-title-color: var(--accordion-title-color, inherit);
     --_accordion-transition-duration: var(--accordion-transition-duration, 300ms);
     --_accordion-transition-easing: var(--accordion-transition-easing, ease-in-out);

@@ -203,15 +203,12 @@
   dialog:modal {
     /** --- Public Styling API --- */
     /** These variables can be overridden by consumers */
-    --_dialog-background: var(--dialog-background, oklch(100% 0 0));
-    --_dialog-color: var(--dialog-color, var(--clr-surface-1000));
+    --_dialog-background: var(--dialog-background, var(--color-surface));
+    --_dialog-color: var(--dialog-color, oklch(from var(--color-text) calc(l - 0.04) c h));
     --_dialog-padding: var(--dialog-padding, 1.5rem);
     --_dialog-border-radius: var(--dialog-border-radius, 8px);
     --_dialog-border-width: var(--dialog-border-width, 1px);
-    --_dialog-border-color: var(
-      --dialog-border-color,
-      var(--clr-surface-300, oklch(83.57% 0.00308 264.751))
-    );
+    --_dialog-border-color: var(--dialog-border-color, var(--color-border));
     --_dialog-max-width: var(--dialog-max-width, 30rem);
     /* spacing is owned by section padding (same model as Card), so default to 0 */
     --_dialog-spacing: var(--dialog-spacing, 0);

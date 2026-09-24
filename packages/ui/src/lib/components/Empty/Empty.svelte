@@ -28,7 +28,7 @@
     --_empty-gap: var(--empty-gap, 0.5rem);
     --_empty-color: var(--empty-color, inherit);
     --_empty-media-size: var(--empty-media-size, 2.5rem);
-    --_empty-media-color: var(--empty-media-color, var(--clr-surface-500, currentColor));
+    --_empty-media-color: var(--empty-media-color, var(--color-text-muted));
     --_empty-border: var(--empty-border, 0px solid transparent);
     --_empty-background: var(--empty-background, transparent);
     display: flex;

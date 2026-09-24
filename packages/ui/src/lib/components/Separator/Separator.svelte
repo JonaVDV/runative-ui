@@ -1,14 +1,16 @@
 <script lang="ts">
+  import type { ClassValue } from "svelte/elements";
+
   type CssProps = "--separator-margin" | "--separator-color" | "--separator-thickness";
 
   type Props = {
     orientation?: "horizontal" | "vertical";
-    layout?: "content" | "full-width" | (string & {});
+    class?: ClassValue;
   } & {
     [K in CssProps]?: string;
   };
 
-  let { orientation = "horizontal", layout = "content" }: Props = $props();
+  let { orientation = "horizontal", class: className }: Props = $props();
 </script>
 
 <!-- 
@@ -17,14 +19,14 @@
 	A simple separator component that can be used to separate content. It can be used in both horizontal and vertical orientations. The appearance of the separator can be customized using CSS variables.
 -->
 
-<hr aria-orientation={orientation} data-orientation={orientation} class={layout} />
+<hr aria-orientation={orientation} data-orientation={orientation} class={className} />
 
 <style>
   hr {
     margin-block: var(--separator-margin);
     border: none;
     border-block-start: var(--separator-thickness, 1px) solid
-      var(--separator-color, var(--clr-surface-600));
+      var(--separator-color, var(--color-text-muted));
   }
 
   hr[data-orientation="vertical"] {

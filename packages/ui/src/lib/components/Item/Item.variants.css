@@ -26,7 +26,7 @@
  *
  *   -- Border
  *   --item-border-width: 0px;
- *   --item-border-color: oklch(73.481% 0.00008 271.152);
+ *   --item-border-color: var(--color-border);
  *   --item-border-color-hover: <color>;
  *   --item-border-color-active: <color>;
  *
@@ -48,7 +48,7 @@
   }
 
   /* [data-variant='muted'] {
-	--item-background: var(--clr-surface-100);
+	--item-background: var(--color-surface-raised);
 	--item-border-width: 1px;
 } */
 }

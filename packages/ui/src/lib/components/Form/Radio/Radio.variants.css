@@ -16,18 +16,18 @@
  * --radio-border-radius: 50%;             (square-ish radios: 0.25rem)
  *
  * -- Background (falls back to --input-* equivalents)
- * --radio-background: var(--input-background, #fff);
+ * --radio-background: var(--input-background, var(--color-surface));
  * --radio-background-disabled: var(--input-background-disabled, oklch(from <bg> calc(l - 0.03) c h));
  *
  * -- Border (falls back to --input-* equivalents)
- * --radio-border-color: var(--input-border-color, #ccc);
- * --radio-border-hover-color: var(--input-border-hover-color, #999);
+ * --radio-border-color: var(--input-border-color, var(--color-border));
+ * --radio-border-hover-color: var(--input-border-hover-color, color-mix(in oklch, var(--color-border), var(--color-text) 25%));
  * --radio-border-checked-color: <dot color>;
  * --radio-border-invalid-color: var(--input-border-invalid-color);
  * --radio-border-width: var(--input-border-width, 1px);
  *
  * -- Dot
- * --radio-dot-color: var(--clr-brand-400);
+ * --radio-dot-color: var(--color-primary);
  * --radio-dot-scale: 0.5;                 (fraction of the box, 0 - 1)
  * --radio-transition: 0.12s ease;         (set 0s to disable the animation)
  *
@@ -42,8 +42,8 @@
  * ════════════════════════════════════════════════════════════════════════════ */
 
   :root {
-    --radio-border-color: var(--clr-surface-300);
-    --radio-border-hover-color: var(--clr-surface-400);
-    --radio-dot-color: var(--clr-brand-400);
+    --radio-border-color: var(--color-border);
+    --radio-border-hover-color: color-mix(in oklch, var(--color-surface), var(--color-text) 26%);
+    --radio-dot-color: var(--color-primary);
   }
 }

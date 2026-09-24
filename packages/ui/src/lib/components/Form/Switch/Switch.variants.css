@@ -11,19 +11,19 @@
  * ════════════════════════════════════════════════════════════════════════════
  *
  * -- Track (unchecked)
- * --switch-background-color: oklch(0.197 0.008 264);
- * --switch-border-color: oklch(0.256 0.011 264);
+ * --switch-background-color: var(--color-text);
+ * --switch-border-color: var(--color-border);
  *
  * -- Track (checked)
- * --switch-checked-background-color: oklch(0.5 0.2 286);
- * --switch-checked-border-color: oklch(0.45 0.2 286);
+ * --switch-checked-background-color: var(--color-primary);
+ * --switch-checked-border-color: oklch(from var(--color-primary) calc(l - 0.08) c h);
  *
  * -- Focus ring
- * --switch-focus-color: oklch(0.5 0.2 286);
+ * --switch-focus-color: var(--color-primary);
  *
  * -- Thumb
- * --switch-thumb-color: oklch(0.932 0.004 256);
- * --switch-thumb-border-color: oklch(0.86 0.008 256);
+ * --switch-thumb-color: var(--color-surface);
+ * --switch-thumb-border-color: var(--color-border);
  * --switch-thumb-border-radius: 50%;
  * --switch-thumb-offset-sides: 0.125em;           (gap between thumb and track edge)
  *
@@ -38,12 +38,12 @@
  * ════════════════════════════════════════════════════════════════════════════ */
 
   :root {
-    --switch-background-color: var(--clr-surface-300);
-    --switch-border-color: var(--clr-surface-400);
-    --switch-checked-background-color: var(--clr-brand-400);
-    --switch-checked-border-color: var(--clr-brand-500);
-    --switch-focus-color: var(--clr-brand-400);
-    --switch-thumb-color: var(--clr-surface-000);
-    --switch-thumb-border-color: var(--clr-surface-200);
+    --switch-background-color: var(--color-border);
+    --switch-border-color: color-mix(in oklch, var(--color-surface), var(--color-text) 26%);
+    --switch-checked-background-color: var(--color-primary);
+    --switch-checked-border-color: oklch(from var(--color-primary) calc(l - 0.08) c h);
+    --switch-focus-color: var(--color-primary);
+    --switch-thumb-color: var(--color-surface);
+    --switch-thumb-border-color: var(--color-surface-muted);
   }
 }

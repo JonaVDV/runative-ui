@@ -46,23 +46,23 @@
   }
 
   [data-variant="default"] {
-    --badge-color: var(--clr-surface-900);
-    --badge-background: var(--clr-surface-300);
+    --badge-color: var(--color-text);
+    --badge-background: var(--color-border);
   }
 
   [data-variant="success"] {
-    --badge-color: oklch(74.423% 0.16996 156.894);
+    --badge-color: var(--color-success);
   }
 
   [data-variant="warning"] {
-    --badge-color: oklch(76.606% 0.15167 92.462);
+    --badge-color: var(--color-warning);
   }
 
   [data-variant="error"] {
-    --badge-color: oklch(55.877% 0.19836 25.19);
+    --badge-color: var(--color-danger);
   }
 
   [data-variant="info"] {
-    --badge-color: oklch(51.952% 0.17374 258.215);
+    --badge-color: var(--color-info);
   }
 }

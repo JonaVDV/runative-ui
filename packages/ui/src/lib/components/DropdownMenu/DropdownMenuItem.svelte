@@ -88,8 +88,8 @@
     --_dropdown-item-font-size: var(--dropdown-item-font-size, 0.875rem);
     --_dropdown-item-gap: var(--dropdown-item-gap, 0.5rem);
 
-    --_dropdown-item-hover-background: var(--dropdown-item-hover-background, oklch(0.269 0 0));
-    --_dropdown-item-hover-color: var(--dropdown-item-hover-color, oklch(0.985 0 0));
+    --_dropdown-item-hover-background: var(--dropdown-item-hover-background, var(--color-text));
+    --_dropdown-item-hover-color: var(--dropdown-item-hover-color, var(--color-surface));
 
     --_flex-container-width: 100%;
     --flex-gap: var(--_dropdown-item-gap);

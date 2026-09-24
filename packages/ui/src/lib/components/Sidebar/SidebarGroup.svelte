@@ -188,7 +188,7 @@
       background-color 0.2s ease;
 
     &:is(:hover, :focus-visible) {
-      background-color: var(--clr-surface-300);
+      background-color: var(--color-border);
     }
   }
 

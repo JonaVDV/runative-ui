@@ -43,7 +43,7 @@
 
 <style>
   .alert {
-    --_alert-background: var(--alert-background, var(--clr-surface-100, #f0f0f0));
+    --_alert-background: var(--alert-background, var(--color-surface-raised));
     --_alert-border-radius: var(--alert-border-radius, 4px);
     --_alert-padding: var(--alert-padding, 16px);
     --_alert-gap: var(--alert-gap, 12px);

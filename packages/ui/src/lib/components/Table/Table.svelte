@@ -40,8 +40,8 @@
     --_table-row-border-color: var(--table-row-border-color, var(--_table-border-color));
     --_table-row-border-width: var(--table-row-border-width, 1px);
     --_table-row-zebra-stripe-color: var(--table-row-zebra-stripe-color, transparent);
-    --_table-border-color: var(--table-border-color, #e0e0e0);
-    --_table-background: var(--table-background, #fff);
+    --_table-border-color: var(--table-border-color, var(--color-border));
+    --_table-background: var(--table-background, var(--color-surface));
     --_table-header-background: var(--table-header-background, var(--_table-background));
     background-color: var(--_table-background);
     border-collapse: collapse;

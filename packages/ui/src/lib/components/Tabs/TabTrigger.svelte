@@ -41,11 +41,11 @@
     --_tab-trigger-padding: var(--tab-trigger-padding, 0.25rem 1rem);
     --_tab-trigger-border-radius: var(--tab-trigger-border-radius, 100vw);
     --_tab-trigger-border-width: var(--tab-trigger-border-width, 0px);
-    --_tab-trigger-border-color: var(--tab-trigger-border-color, #ccc);
+    --_tab-trigger-border-color: var(--tab-trigger-border-color, var(--color-border));
     --_tab-trigger-focus-outline-width: var(--tab-trigger-focus-outline-width, 1px);
     --_tab-trigger-focus-outline-color: var(
       --tab-trigger-focus-outline-color,
-      var(--clr-brand-400, oklch(0.511 0.246 290))
+      var(--color-primary)
     );
     --_tab-trigger-focus-outline-offset: var(--tab-trigger-focus-outline-offset, 0.125rem);
     padding: var(--_tab-trigger-padding);
@@ -59,7 +59,7 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    color: var(--_tab-trigger-color, #000);
+    color: var(--_tab-trigger-color, var(--color-text));
     cursor: pointer;
     appearance: none;
     transition:
@@ -68,7 +68,7 @@
   }
 
   button:hover:not([aria-selected="true"], :disabled) {
-    background: var(--tab-trigger-hover-background, var(--clr-surface-200, #eee));
+    background: var(--tab-trigger-hover-background, var(--color-surface-muted));
   }
 
   button:focus-visible {
@@ -82,10 +82,7 @@
   }
 
   button[aria-selected="true"] {
-    background: var(
-      --tab-trigger-selected-background,
-      var(--clr-brand-400, oklch(0.511 0.246 290))
-    );
-    color: var(--tab-trigger-selected-color, #fff);
+    background: var(--tab-trigger-selected-background, var(--color-primary));
+    color: var(--tab-trigger-selected-color, var(--color-surface));
   }
 </style>

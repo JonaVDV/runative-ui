@@ -11,7 +11,6 @@
             style: string;
             ["data-popover-trigger"]: true;
             type: "button";
-            // present so wrappers (e.g. Tooltip) can augment the trigger
             onpointerenter?: HTMLAttributes<HTMLElement>["onpointerenter"];
             onpointerleave?: HTMLAttributes<HTMLElement>["onpointerleave"];
             onfocus?: HTMLAttributes<HTMLElement>["onfocus"];
@@ -60,7 +59,6 @@
   },
 })}
 
-<!-- position-anchor is set inline for the same polyfill-compatibility reason -->
 <div
   class="popover-content"
   id="popover-{id}"
@@ -69,7 +67,7 @@
   data-position={position}
   style:--popover-position={position}
   data-has-arrow={hasArrow}
-  style="position-anchor: --component-popover{hasArrow ? '' : '; --popover-arrow-size: 0px'}"
+  style:--popover-arrow-size={hasArrow ? "8px" : "0px"}
   {...rest}
 >
   {@render children?.()}
@@ -119,8 +117,8 @@
   .popover-content {
     /* Public hooks fall back to private defaults (STYLE.md §1). Consumers set
 		   the unprefixed vars; the component only ever reads the `_` ones. */
-    --_popover-background: var(--popover-background, #000);
-    --_popover-color: var(--popover-color, #fff);
+    --_popover-background: var(--popover-background, var(--color-surface));
+    --_popover-color: var(--popover-color, var(--color-text));
     --_popover-border: var(--popover-border, none);
     --_popover-border-radius: var(--popover-border-radius, 1rem);
     --_popover-padding: var(--popover-padding, 0.5rem);
@@ -145,9 +143,7 @@
     position: fixed;
     inset: auto;
     margin: 0;
-    /* position-area and position-try are not set inline so the polyfill
-		   reads them from the stylesheet. The direction-specific data attributes
-		   below provide the actual values per axis. */
+    position-anchor: var(--custom-anchor, --component-popover);
     position-area: var(--popover-position);
     /* position-try: --popover-top, --popover-bottom, --popover-left, --popover-right; */
     /* Also include the renamed property for Chrome 125-128 compatibility */
@@ -172,25 +168,6 @@
     margin-inline-start: var(--popover-margin-inline-start);
     margin-inline-end: var(--popover-margin-inline-end);
 
-    /*
-		 * Arrow pseudo-elements. Both axes are rendered at once — ::before draws
-		 * the vertical (up/down) tether, ::after the horizontal (left/right) one,
-		 * each producing a triangle on *both* of its edges. The asymmetric margin
-		 * (only the trigger-facing side gets one) combined with `clip-path:
-		 * margin-box` reveals exactly one of the four triangles: the one on the
-		 * side with the gap.
-		 *
-		 * This is what makes the arrow survive `position-try` fallbacks: the gap
-		 * is real `margin-*` (an accepted @position-try descriptor), so it moves
-		 * to the resolved side automatically. The old approach drove the arrow
-		 * with a custom property, which is not an accepted descriptor and so was
-		 * ignored on flips — losing the arrow across axes.
-		 *
-		 * By default the triangle sits at the popover's centre. Where the browser
-		 * supports it natively, the @supports block further down re-anchors it to
-		 * the trigger so it still points at the button when the popover is wider
-		 * or offset from it.
-		 */
     &[data-has-arrow="true"]::before {
       content: "";
       position: absolute;
@@ -237,18 +214,6 @@
     clip-path: none;
   }
 
-  /*
-	 * Position-area keyword sets, matched directly from data-position:
-	 *   ~= whole-word match  (top, bottom, left, right)
-	 *   *= substring match   (block-start, block-end, inline-start, inline-end, y-*, x-*)
-	 *
-	 * Block keywords (top/bottom) take priority over inline (left/right).
-	 * The ::after :not() guard below enforces that priority.
-	 */
-
-  /* --- Margin spacing (arrow gap) --- */
-
-  /* Popover above trigger */
   .popover-content:is(
     [data-position~="top"],
     [data-position*="block-start"],
@@ -266,11 +231,6 @@
     --popover-margin-block-start: calc(var(--popover-arrow-size) + var(--popover-offset));
   }
 
-  /*
-	 * Inline positions. The :not() guard gives block keywords priority so a
-	 * compound like "top left" gets only the block gap — a single arrow rather
-	 * than two. Pure left/right positions are unaffected.
-	 */
   .popover-content:is(
       [data-position~="left"],
       [data-position*="inline-start"],
@@ -305,14 +265,6 @@
     --popover-margin-inline-start: calc(var(--popover-arrow-size) + var(--popover-offset));
   }
 
-  /*
-	 * Fallback positions. @position-try only accepts inset / margin / sizing /
-	 * self-alignment descriptors — custom properties aren't on that list (being
-	 * @property-registered doesn't change that), so the gap is set with real
-	 * `margin-*` properties here rather than the `--popover-margin-*` customs used
-	 * above. The margin-box clip then reveals the matching triangle. Each block
-	 * zeroes the other three margins so exactly one gap (and one arrow) is active.
-	 */
   @position-try --popover-top {
     position-area: top;
     margin-block-end: calc(var(--popover-arrow-size) + var(--popover-offset));

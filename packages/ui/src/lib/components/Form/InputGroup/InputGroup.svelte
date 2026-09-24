@@ -22,14 +22,17 @@
     );
     --_input-group-padding: var(--input-group-padding, var(--input-padding, 0.25rem 0.75rem));
     --_input-group-border-width: var(--input-group-border-width, var(--input-border-width, 1px));
-    --_input-group-border-color: var(--input-group-border-color, var(--input-border-color, #ccc));
+    --_input-group-border-color: var(
+      --input-group-border-color,
+      var(--input-border-color, var(--color-border))
+    );
     --_input-group-focus-outline-width: var(
       --input-group-focus-outline-width,
       var(--input-focus-outline-width, 1px)
     );
     --_input-group-focus-outline-color: var(
       --input-group-focus-outline-color,
-      var(--input-focus-outline-color, var(--clr-brand-400, oklch(0.511 0.246 290)))
+      var(--input-focus-outline-color, var(--color-primary))
     );
     align-items: center;
     anchor-scope: --input-group;
@@ -41,7 +44,8 @@
     width: 100%;
     overflow: clip;
     border-radius: var(--_input-group-border-radius);
-    border: var(--_input-group-border-width, 1px) solid var(--_input-group-border-color, #ccc);
+    border: var(--_input-group-border-width, 1px) solid
+      var(--_input-group-border-color, var(--color-border));
   }
 
   .input-group:has(:global([data-alignment|="block"])) {
@@ -50,7 +54,7 @@
 
   .input-group:has(:global(:where(input, select, textarea):focus-visible)) {
     outline: var(--_input-group-focus-outline-width, 1px) solid
-      var(--_input-group-focus-outline-color, var(--clr-brand-400, oklch(0.511 0.246 290)));
+      var(--_input-group-focus-outline-color, var(--color-primary));
   }
   .input-group :global(:where(input, select, textarea)) {
     --_input-border-width: 0px;

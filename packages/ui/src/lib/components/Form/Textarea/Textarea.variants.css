@@ -12,13 +12,13 @@
  * ════════════════════════════════════════════════════════════════════════════
  *
  * -- Background (falls back to --input-* equivalents)
- * --textarea-background: var(--input-background, #fff);
+ * --textarea-background: var(--input-background, var(--color-surface));
  * --textarea-background-hover: var(--input-background-hover, oklch(from <background> calc(l - 0.02) c h));
  * --textarea-background-disabled: var(--input-background-disabled, oklch(from <background> calc(l - 0.03) c h));
  *
  * -- Border (falls back to --input-* equivalents)
- * --textarea-border-color: var(--input-border-color, #ccc);
- * --textarea-border-hover-color: var(--input-border-hover-color, #999);
+ * --textarea-border-color: var(--input-border-color, var(--color-border));
+ * --textarea-border-hover-color: var(--input-border-hover-color, color-mix(in oklch, var(--color-border), var(--color-text) 25%));
  * --textarea-border-width: var(--input-border-width, 1px);
  * --textarea-border-radius: var(--input-border-radius, 4px);
  *

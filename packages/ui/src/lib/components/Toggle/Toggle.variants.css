@@ -15,15 +15,15 @@
  *
  *   -- Colors
  *   --toggle-color: inherit;                    (text, unpressed)
- *   --toggle-border-color: var(--clr-surface-300);
+ *   --toggle-border-color: var(--color-border);
  *   --toggle-pressed-background: <color>;       (layer 1: "on" fill; hover derived)
  *   --toggle-pressed-color: inherit;            (text when pressed)
  *   --toggle-active-l: -0.06;                    (layer 2: oklch lightness delta on pressed-hover)
- *   --toggle-hover-background: var(--clr-surface-200);  (layer 3: unpressed hover fill)
+ *   --toggle-hover-background: var(--color-surface-muted);  (layer 3: unpressed hover fill)
  *   --toggle-disabled-opacity: 0.5;
  *
  *   -- Focus ring
- *   --toggle-focus-color: var(--clr-brand-400);
+ *   --toggle-focus-color: var(--color-primary);
  *   --toggle-focus-width: 2px;
  *   --toggle-focus-offset: 2px;
  *
@@ -46,12 +46,12 @@
  * ════════════════════════════════════════════════════════════════════════════ */
 
   [data-variant="default"] {
-    --toggle-pressed-background: var(--clr-surface-300);
+    --toggle-pressed-background: var(--color-border);
   }
 
   /* [data-variant='brand'] {
-	--toggle-pressed-background: var(--clr-brand-400);
-	--toggle-pressed-color: var(--clr-brand-000);
-	--toggle-border-color: var(--clr-brand-400);
+	--toggle-pressed-background: var(--color-primary);
+	--toggle-pressed-color: color-mix(in oklch, var(--color-primary) 12%, var(--color-surface));
+	--toggle-border-color: var(--color-primary);
 } */
 }

@@ -66,7 +66,7 @@
   .sidebar-section-label {
     font-size: var(--sidebar-section-label-size, 0.6875rem);
     font-weight: var(--sidebar-section-label-weight, 600);
-    color: var(--sidebar-section-label-color, oklch(0.55 0 0));
+    color: var(--sidebar-section-label-color, var(--color-text-muted));
     letter-spacing: var(--sidebar-section-label-tracking, 0.05em);
     text-transform: uppercase;
     white-space: nowrap;

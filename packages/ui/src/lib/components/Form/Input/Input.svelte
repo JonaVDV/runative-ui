@@ -39,16 +39,13 @@ A text input field for forms. This component encapsulates the styling and behavi
 <style>
   input {
     /* border */
-    --_input-border-color: var(--input-border-color, #ccc);
+    --_input-border-color: var(--input-border-color, var(--color-border));
     --_input-border-radius: var(--input-border-radius, 4px);
     --_input-border-width: var(--input-border-width, 1px);
 
     /* focus */
     --_input-focus-outline-width: var(--input-focus-outline-width, 1px);
-    --_input-focus-outline-color: var(
-      --input-focus-outline-color,
-      var(--clr-brand-400, oklch(0.511 0.246 290))
-    );
+    --_input-focus-outline-color: var(--input-focus-outline-color, var(--color-outline));
 
     /* padding */
     --_input-padding-block: var(--input-padding-block, 0.5rem);
@@ -59,12 +56,12 @@ A text input field for forms. This component encapsulates the styling and behavi
     );
 
     /* text */
-    --_input-text-color: var(--input-text-color, #000);
-    --_input-placeholder-color: var(--input-placeholder-color, #888);
+    --_input-text-color: var(--input-text-color, var(--color-text));
+    --_input-placeholder-color: var(--input-placeholder-color, var(--color-text-muted));
 
     /* miscellaneous */
     --_input-width: var(--input-width, auto);
-    --_input-background: var(--input-background, var(--clr-surface-000, #fff));
+    --_input-background: var(--input-background, var(--color-surface));
 
     border: var(--_input-border-width) solid var(--_input-border-color);
     border-radius: var(--_input-border-radius);
@@ -78,7 +75,10 @@ A text input field for forms. This component encapsulates the styling and behavi
     }
 
     &:hover {
-      --_input-border-color: var(--input-border-hover-color, #999);
+      --_input-border-color: var(
+        --input-border-hover-color,
+        color-mix(in oklch, var(--color-border), var(--color-text) 25%)
+      );
       background-color: var(
         --input-background-hover,
         oklch(from var(--_input-background) calc(l - 0.02) c h)
@@ -91,8 +91,8 @@ A text input field for forms. This component encapsulates the styling and behavi
     }
 
     &:disabled {
-      --_input-border-color: var(--input-border-disabled-color, #ccc);
-      --_input-text-color: var(--input-text-disabled-color, #888);
+      --_input-border-color: var(--input-border-disabled-color, var(--color-border));
+      --_input-text-color: var(--input-text-disabled-color, var(--color-text-muted));
       --_input-background: var(
         --input-background-disabled,
         oklch(from var(--_input-background) calc(l - 0.03) c h)
@@ -102,11 +102,11 @@ A text input field for forms. This component encapsulates the styling and behavi
 
     /* define user-valid first to make sure the invalid state takes precedence */
     &:user-valid {
-      --_input-border-color: var(--input-border-valid-color, oklch(0.55 0.17 145));
+      --_input-border-color: var(--input-border-valid-color, var(--color-success));
     }
 
     &[aria-invalid="true"] {
-      --_input-border-invalid-color: var(--input-border-invalid-color, oklch(0.55 0.22 25));
+      --_input-border-invalid-color: var(--input-border-invalid-color, var(--color-danger));
       --_input-border-color: var(--_input-border-invalid-color);
       --_input-focus-outline-color: var(
         --input-focus-outline-invalid-color,

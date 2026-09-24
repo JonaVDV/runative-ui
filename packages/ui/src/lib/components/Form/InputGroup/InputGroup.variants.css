@@ -16,7 +16,7 @@
   :root {
     /* -- Group-specific */
     /* --input-group-addon-background: transparent; */
-    /* --input-group-border-color: var(--input-border-color, #ccc); */
+    /* --input-group-border-color: var(--input-border-color, var(--color-border)); */
     /* --input-group-border-width: var(--input-border-width, 1px); */
     /* --input-group-padding: var(--input-padding, 0.25rem 0.75rem); */
 

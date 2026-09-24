@@ -59,7 +59,7 @@
     --_item-padding: var(--item-padding, 0.5rem 1rem);
     --_item-border-radius: var(--item-border-radius, 0.5rem);
     --_item-border-width: var(--item-border-width, 0px);
-    --_item-border-color: var(--item-border-color, oklch(73.481% 0.00008 271.152));
+    --_item-border-color: var(--item-border-color, var(--color-border));
     --_item-color: var(--item-color, currentColor);
     --_item-gap: var(--item-gap, 0.5rem);
     --_item-media-size: var(--item-media-size, 4rem);
@@ -99,7 +99,7 @@
       --item-background-hover,
       oklch(from var(--_item-background-base) calc(l + var(--_item-hover-l)) c h)
     );
-    --_item-border-color: var(--item-border-color-hover, oklch(73.481% 0.00008 271.152));
+    --_item-border-color: var(--item-border-color-hover, var(--color-border));
     --_item-color: var(--item-color-hover, currentColor);
     cursor: pointer;
   }
@@ -109,7 +109,7 @@
       --item-background-active,
       oklch(from var(--_item-background-base) calc(l + var(--_item-active-l)) c h)
     );
-    --_item-border-color: var(--item-border-color-active, oklch(73.481% 0.00008 271.152));
+    --_item-border-color: var(--item-border-color-active, var(--color-border));
     --_item-color: var(--item-color-active, currentColor);
   }
 

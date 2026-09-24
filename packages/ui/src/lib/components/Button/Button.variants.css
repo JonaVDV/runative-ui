@@ -59,18 +59,18 @@
  * ════════════════════════════════════════════════════════════════════════════ */
 
   [data-variant="primary"] {
-    --button-background: var(--clr-brand-400);
-    --button-color: var(--clr-brand-000);
+    --button-background: var(--color-primary);
+    --button-color: var(--color-surface);
     --button-border-color: transparent;
 
-    --focus-outline-color: var(--clr-brand-400);
+    --focus-outline-color: var(--color-outline);
     --focus-outline-width: 3px;
     --focus-outline-edge-size: 0.5rem;
     --focus-outline-offset: 10px;
   }
 
   [data-variant="secondary"] {
-    --button-background: var(--clr-surface-200);
+    --button-background: color-mix(in oklch, var(--color-surface), var(--color-text) 12%);
     --button-color: currentColor;
     --button-border-color: transparent;
   }
@@ -78,30 +78,30 @@
   /* Ghost: transparent base; explicit hover because oklch can't derive from transparent */
   [data-variant="ghost"] {
     --button-background: transparent;
-    --button-color: var(--clr-brand-400);
+    --button-color: var(--color-primary);
     --button-border-color: transparent;
 
-    --button-hover-background: color-mix(in oklch, var(--clr-brand-400) 10%, transparent);
-    --button-active-background: color-mix(in oklch, var(--clr-brand-400) 18%, transparent);
+    --button-hover-background: color-mix(in oklch, var(--color-primary) 10%, transparent);
+    --button-active-background: color-mix(in oklch, var(--color-primary) 18%, transparent);
   }
 
   /* Outline: like ghost but with a visible border */
   [data-variant="outline"] {
     --button-background: transparent;
-    --button-color: var(--clr-brand-400);
+    --button-color: var(--color-primary);
     --button-border: 1.5px solid;
-    --button-border-color: var(--clr-brand-400);
+    --button-border-color: var(--color-primary);
 
-    --button-hover-background: color-mix(in oklch, var(--clr-brand-400) 10%, transparent);
-    --button-active-background: color-mix(in oklch, var(--clr-brand-400) 18%, transparent);
+    --button-hover-background: color-mix(in oklch, var(--color-primary) 10%, transparent);
+    --button-active-background: color-mix(in oklch, var(--color-primary) 18%, transparent);
   }
 
   [data-variant="destructive"] {
-    --button-background: oklch(0.55 0.22 25);
-    --button-color: oklch(0.98 0 0);
+    --button-background: var(--color-danger);
+    --button-color: var(--color-surface);
     --button-border-color: transparent;
 
-    --focus-outline-color: oklch(0.55 0.22 25);
+    --focus-outline-color: var(--color-danger);
     --focus-outline-width: 3px;
     --focus-outline-edge-size: 0.5rem;
     --focus-outline-offset: 10px;

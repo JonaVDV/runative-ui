@@ -34,7 +34,7 @@
     --_command-color: var(--command-color, currentColor);
     --_command-border-radius: var(--command-border-radius, 0.5rem);
     --_command-border-width: var(--command-border-width, 1px);
-    --_command-border-color: var(--command-border-color, oklch(93.042% 0.00757 16.525));
+    --_command-border-color: var(--command-border-color, var(--color-border));
     --_command-padding: var(--command-padding, 0.5rem);
     --_command-max-width: var(--command-max-width, 30em);
     background-color: var(--_command-background);
@@ -66,7 +66,7 @@
       var(--command-item-padding, 1.5rem 1rem)
     );
     --_command-empty-font-size: var(--command-empty-font-size, var(--fs-300, 0.875rem));
-    --_command-empty-color: var(--command-empty-color, var(--clr-text-400, oklch(0.5 0.01 250)));
+    --_command-empty-color: var(--command-empty-color, var(--color-text-muted));
 
     padding: var(--_command-empty-padding);
     text-align: center;

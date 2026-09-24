@@ -18,7 +18,7 @@
     /* --command-background: transparent; */
     /* --command-color: currentColor; */
     /* --command-border-width: 1px; */
-    /* --command-border-color: oklch(93.042% 0.00757 16.525); */
+    /* --command-border-color: var(--color-border); */
     /* --command-border-radius: 0.5rem; */
     /* --command-padding: 0.5rem; */
     /* --command-max-width: 30em; */
@@ -38,6 +38,6 @@
     /* --command-item-gap: 0.5rem; */
     /* --command-item-padding: 0.5rem 0.75rem; */
     /* --command-item-border-radius: 0.375rem; */
-    /* --command-item-selected-background: oklch(93% 0.01 250); */
+    /* --command-item-selected-background: var(--color-surface-muted); */
   }
 }

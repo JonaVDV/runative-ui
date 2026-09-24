@@ -60,7 +60,7 @@
     font-weight: var(--toggle-font-weight, var(--fw-medium));
     line-height: 1;
     cursor: pointer;
-    border: var(--toggle-border-width, 1px) solid var(--toggle-border-color, var(--clr-surface-300));
+    border: var(--toggle-border-width, 1px) solid var(--toggle-border-color, var(--color-border));
     border-radius: var(--toggle-border-radius, var(--radius-2));
     color: var(--toggle-color, inherit);
     background-color: var(--_toggle-bg, transparent);
@@ -79,15 +79,15 @@
 
   .toggle[data-variant] {
     /* layer 1: pressed fill color; hover states derived from it in oklch */
-    --_toggle-pressed: var(--toggle-pressed-background, var(--clr-surface-300));
+    --_toggle-pressed: var(--toggle-pressed-background, var(--color-border));
     --_toggle-active-l: var(--toggle-active-l, -0.06);
 
     &:not(:disabled):hover {
-      --_toggle-bg: var(--toggle-hover-background, var(--clr-surface-200));
+      --_toggle-bg: var(--toggle-hover-background, var(--color-surface-muted));
     }
 
     &:focus-visible {
-      outline: var(--toggle-focus-width, 2px) solid var(--toggle-focus-color, var(--clr-brand-400));
+      outline: var(--toggle-focus-width, 2px) solid var(--toggle-focus-color, var(--color-primary));
       outline-offset: var(--toggle-focus-offset, 2px);
     }
 

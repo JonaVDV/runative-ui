@@ -10,10 +10,10 @@
  * ════════════════════════════════════════════════════════════════════════════
  *
  * -- Border (all states share the same width; only color changes)
- * --checkbox-border-color: #ccc;           (default / unchecked)
- * --checkbox-border-hover-color: #ccc;
- * --checkbox-border-focus-color: #ccc;
- * --checkbox-border-checked-color: #ccc;
+ * --checkbox-border-color: var(--color-border);           (default / unchecked)
+ * --checkbox-border-hover-color: var(--color-border);
+ * --checkbox-border-focus-color: var(--color-border);
+ * --checkbox-border-checked-color: var(--color-border);
  *
  * -- Box
  * --checkbox-size: 1.25rem;
@@ -41,11 +41,11 @@
  * ════════════════════════════════════════════════════════════════════════════ */
 
   :root {
-    --checkbox-border-color: var(--clr-surface-300);
-    --checkbox-border-hover-color: var(--clr-surface-400);
-    --checkbox-border-focus-color: var(--clr-brand-400);
-    --checkbox-checked-background: var(--clr-brand-400);
-    --checkbox-border-checked-color: var(--clr-brand-400);
-    --checkbox-checkmark-color: var(--clr-surface-000);
+    --checkbox-border-color: var(--color-border);
+    --checkbox-border-hover-color: color-mix(in oklch, var(--color-surface), var(--color-text) 26%);
+    --checkbox-border-focus-color: var(--color-primary);
+    --checkbox-checked-background: var(--color-primary);
+    --checkbox-border-checked-color: var(--color-primary);
+    --checkbox-checkmark-color: var(--color-surface);
   }
 }

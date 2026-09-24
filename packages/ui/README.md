@@ -1,65 +1,184 @@
-# Svelte library
+# Runative UI
 
-Everything you need to build a Svelte library, powered by [`sv`](https://npmjs.com/package/sv).
+We control the layout, you control the styles.
 
-Read more about creating a library [in the docs](https://svelte.dev/docs/kit/packaging).
+## What is this
 
-## Creating a project
+Runative UI is a Svelte 5 component library built on web standards and designed to be highly customizable through CSS variables. giving you the power of the native web platform while still providing a set of ready-to-use UI components. Accordions are `<details>` elements, Modals use the `<dialog>` element, and popovers use the Popover API in combination with css anchor positioning.
 
-If you're seeing this, you've probably already done this step. Congrats!
+The name is derived from "runes + native": Svelte 5's runes for state, the platform for everything else.
 
-```sh
-# create a new project in the current directory
-npx sv create
+Most component libraries i see tend to reimplement native browser behavior in JavaScript and then spend a lot of time trying to make it accessible with aria attributes. While this approach works, it pulls in complexity and it requires JavaScript to work, even for basic interactions that the browser can handle natively.
 
-# create a new project in my-app
-npx sv create my-app
+Runative ui starts from a native html element and only writes code where the platform falls short - which increasingly is layout. this approach has a name and is our tagline: **We control the layout, you control the styles.**. You get a solid, responsive, accessible structural foundation, not a theme.
+
+## Why Runative UI
+
+### The browser already does most of it.
+
+Let me give you an example. this is a snippet of 2 accordions where only one panel can be open at a time:
+
+```svelte
+<Accordion title="First" name="faq">One</Accordion>
+<Accordion title="Second" name="faq">Two</Accordion>
 ```
 
-To recreate this project with the same configuration:
+it has full keyboard support, and correct screen reader behavior out of the box. and that is by just using the name attribute on a details element. No open state, no `aria-expanded`, no click handler, no focus management, it works with JavaScript disabled. So many libraries ship 100+ lines just for this basic functionality.
 
-```sh
-# recreate this project
-npx sv@0.17.0 create --template library --types ts --add eslint --no-install uilib
+### Layout was always the hard part
+
+While some functionalities of certain components can be pretty complex, everyone who has had a design given to them by a way too ambitious designer knows that layout is often the hardest part to get right. Lets say a designer has asked _you_ to create a sidebar that collapses to icons with a smooth transition, a content area that stays readable next to it and a header that spans the full width of the page.
+
+That is quite a tough layout to get right, and it often requires a deep understanding of CSS, flexbox, grid, and responsive design principles. Let's look at how we can approach this layout problem using Runative UI's philosophy of controlling the layout while allowing you to control the styles.
+
+```svelte
+<Shell modules={["header", "sidebar", "content"]} bind:collapsed>
+  {#snippet header({ toggleSidebar })}
+    ...
+  {/snippet}
+
+  {#snippet sidebar()}
+    ...
+  {/snippet}
+</Shell>
 ```
 
-## Developing
+There are no media queries required to make this layout responsive. The shell is made up of a set of grid columns that can automatically calculate their needed room based on the content and available space. in order to switch values based on the available space, we use calculations to create css booleans that can be used in our styles to conditionally apply different values.
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+### Taking advantage of new platform features
 
-```sh
-npm run dev
+Runative UI leverages features like `closedby`, `field-sizing`, `anchor-name`, `@property` and container queries today. the support for these features is pretty good nowadays, and the ones that are not have fallbacks we can take advantage of. A dialog without `closedby` still closes on Escape and via a close button; field-sizing still sizes correctly. it just does not grow as you type in unsupported browsers. See [Browser support](#browser-support) for the full table.
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
+Adopting these features now gives us a huge advantage: the features that are missing support can be allowed to improve over time as browser support catches up. which lets us do more with less
 
-Everything inside `src/lib` is part of your library, everything inside `src/routes` can be used as a showcase or preview app.
+## Installation
 
-## Building
-
-To build your library:
+1. Install the package using your favorite package manager.
 
 ```sh
-npm pack
+npm install @runative/ui
 ```
-
-To create a production version of your showcase app:
 
 ```sh
-npm run build
+pnpm add @runative/ui
 ```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
-
-## Publishing
-
-Go into the `package.json` and give your package the desired name through the `"name"` option. Also consider adding a `"license"` field and point it to a `LICENSE` file which you can create from a template (one popular option is the [MIT license](https://opensource.org/license/mit/)).
-
-To publish your library to [npm](https://www.npmjs.com):
 
 ```sh
-npm publish
+bun add @runative/ui
 ```
+
+```sh
+yarn add @runative/ui
+```
+
+2. Import the stylesheet once, at the root of your app. Do not skip this — the components read their base values from it.
+
+```svelte
+<!-- src/routes/+layout.svelte -->
+<script>
+  import "@runative/ui/styles";
+</script>
+```
+
+3. Import the components you need into your Svelte files.
+
+```svelte
+<script>
+  import { Button } from "@runative/ui";
+</script>
+
+<Button>Click me</Button>
+```
+
+## Styling your components
+
+Internally runative UI uses CSS variables for styling. however we use a special naming convention for these variables to ensure they are scoped correctly and do not conflict with other styles in your application. a styling property may look something like this:
+
+```css
+--_button-background-color: var(--button-background-color, <fallback>);
+```
+
+this makes sure that runative ui can safely do computations on internal variables without touching yours. and it means we can avoid scoping issues that could arise from conflicting variable names.
+
+in order to style your components, you have 3 options:
+
+1. Override the CSS variables in one of the global stylesheets of your application.
+   for example, you could create a `global.css` file in your project and add the following:
+
+```css
+:root {
+  --button-background-color: #007bff;
+  --button-text-color: #ffffff;
+}
+```
+
+2. Use the CSS variables directly within your component's style block.
+
+this can be done by using the `:global` selector to target the component's class and override the CSS variables within the component's style block.
+
+```svelte
+<Button class="my-button">Click me</Button>
+
+<style>
+  :global(.my-button) {
+    --button-background-color: #28a745;
+    --button-text-color: #ffffff;
+  }
+</style>
+```
+
+this however is not ideal because it uses the global scope, which can lead to conflicts and unintended side effects if multiple components or parts of your application use the same class names.
+
+what i prefer is either this:
+
+```svelte
+<div class="wrapper">
+  <Button>Click me</Button>
+</div>
+
+<style>
+  .wrapper {
+    --button-background-color: #28a745;
+    --button-text-color: #ffffff;
+  }
+</style>
+```
+
+or this:
+
+```svelte
+<Button --button-background-color="#28a745" --button-text-color="#ffffff">Click me</Button>
+```
+
+this solves the issue of global styling and it makes sure that your styles can be scoped to different levels from individual components to larger sections of your application.
+it also means you can take an individual component and style it independently of the rest of your application, giving you more granular control over your UI. you would be surprised at how much this actually comes up in real-world projects.
+
+### Limitations
+
+The one thing i found while using this approach is that when applying things through the `.selector > *` pattern, the styles may not cascade as expected when using the custom property syntax for styling individual components. e.g:
+
+```svelte
+<div class="wrapper">
+  <Button --button-background-color="#28a745" --button-text-color="#ffffff">Click me</Button>
+</div>
+```
+
+This is because svelte wraps the component in a `<svelte-css-wrapper style="display: contents">` element in order to apply the styles, which interferes with the normal CSS cascade and prevents certain styles from being applied. if this occurs, you may need to apply styles directly to the component using the style attribute, or use a wrapper element around the component to scope the styles appropriately.
+
+## Browser Support
+
+Runative ui relies on some modern browser features, like anchor positioning, field-sizing, closedby, container queries, and more. In general we chose features that have either support that is widely available, is in all browsers and has a support percentage of 90% or higher. or features that have a good enough polyfill available such as anchor positioning.
+
+Below is a table of the features that degrade gracefully with polyfills or will just degrade to not being there in unsupported browsers.
+
+| Feature            | Degrades to                 | Notes                                                                                                  |
+| ------------------ | --------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Anchor positioning | Anchor positioning polyfill | Requires JavaScript to be enabled for the polyfill to work otherwise it will ignore anchor positioning |
+| Field-sizing       | Default browser behavior    | the places where field-sizing is used will fall back to the default browser behavior                   |
+| Closedby           | nothing                     | the dialog will not close when clicking outside of it, but the escape key will still work              |
+| Container queries  | Nothing                     | container queries will not apply, but they are used rather sparingly                                   |
+| @property          | Default browser behavior    | @property is primarily for animating custom properties and controlling when they recalculate.          |
+
+## Philosophies
+
+[Philosophies](https://github.com/JonaVDV/runative-ui/blob/main/PHILOSOPHIES.md)

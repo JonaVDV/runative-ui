@@ -24,12 +24,12 @@ The dot is drawn with `::after`, so no extra markup and it works without JS.
     --_radio-size: var(--radio-size, 1.25rem);
     --_radio-border-width: var(--radio-border-width, var(--input-border-width, 1px));
     --_radio-border-radius: var(--radio-border-radius, 50%);
-    --_radio-border-color: var(--radio-border-color, var(--input-border-color, #ccc));
-    --_radio-background: var(
-      --radio-background,
-      var(--input-background, var(--clr-surface-0, #fff))
+    --_radio-border-color: var(
+      --radio-border-color,
+      var(--input-border-color, var(--color-border))
     );
-    --_radio-dot-color: var(--radio-dot-color, var(--clr-brand-400, oklch(0.511 0.246 290)));
+    --_radio-background: var(--radio-background, var(--input-background, var(--color-surface)));
+    --_radio-dot-color: var(--radio-dot-color, var(--color-primary));
     --_radio-dot-scale: var(--radio-dot-scale, 0.5);
     --_radio-transition: var(--radio-transition, 0.12s ease);
 
@@ -39,7 +39,7 @@ The dot is drawn with `::after`, so no extra markup and it works without JS.
     );
     --_radio-focus-outline-color: var(
       --radio-focus-outline-color,
-      var(--input-focus-outline-color, var(--clr-brand-400, oklch(0.511 0.246 290)))
+      var(--input-focus-outline-color, var(--color-primary))
     );
 
     appearance: none;
@@ -65,7 +65,13 @@ The dot is drawn with `::after`, so no extra markup and it works without JS.
     }
 
     &:hover {
-      --_radio-border-color: var(--radio-border-hover-color, var(--input-border-hover-color, #999));
+      --_radio-border-color: var(
+        --radio-border-hover-color,
+        var(
+          --input-border-hover-color,
+          color-mix(in oklch, var(--color-border), var(--color-text) 25%)
+        )
+      );
     }
 
     &:checked {
@@ -92,7 +98,7 @@ The dot is drawn with `::after`, so no extra markup and it works without JS.
     &[aria-invalid="true"] {
       --_radio-border-color: var(
         --radio-border-invalid-color,
-        var(--input-border-invalid-color, oklch(0.55 0.22 25))
+        var(--input-border-invalid-color, var(--color-danger))
       );
       --_radio-focus-outline-color: var(--_radio-border-color);
     }

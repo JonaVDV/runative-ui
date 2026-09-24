@@ -111,7 +111,7 @@
   }
 
   aside {
-    --_sidebar-background: var(--sidebar-background, var(--clr-surface-100));
+    --_sidebar-background: var(--sidebar-background, var(--color-surface-raised));
     --_sidebar-transition-duration: var(--sidebar-transition-duration, 0.3s);
     --_sidebar-transition-easing: var(--sidebar-transition-easing, ease-in-out);
     --_sidebar-transition: var(--_sidebar-transition-duration) var(--_sidebar-transition-easing);

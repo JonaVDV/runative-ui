@@ -29,7 +29,7 @@
 		 * The aside's overflow-x: hidden clips any visual overflow.
 		 */
     padding-inline: var(--_sidebar-footer-padding-inline);
-    background-color: var(--sidebar-background, var(--clr-surface-100));
+    background-color: var(--sidebar-background, var(--color-surface-raised));
     border-block-start: var(--_sidebar-footer-border-width) solid
       var(--_sidebar-footer-border-color);
     isolation: isolate;

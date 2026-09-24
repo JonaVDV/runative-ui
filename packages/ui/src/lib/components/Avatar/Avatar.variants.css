@@ -17,8 +17,8 @@
  * --avatar-image-filter: none;                      (CSS filter applied to the image layer)
  *
  * -- Fallback (shown when no image is loaded)
- * --avatar-fallback-background: oklch(0.9 0 0);
- * --avatar-fallback-color: oklch(0.4 0 0);
+ * --avatar-fallback-background: var(--color-surface-muted);
+ * --avatar-fallback-color: var(--color-text-muted);
  */
 
   /* ════════════════════════════════════════════════════════════════════════════
@@ -26,7 +26,11 @@
  * ════════════════════════════════════════════════════════════════════════════ */
 
   :root {
-    --avatar-fallback-background: var(--clr-brand-100, oklch(0.92 0.04 264));
-    --avatar-fallback-color: var(--clr-brand-700, oklch(0.45 0.12 264));
+    --avatar-fallback-background: color-mix(
+      in oklch,
+      var(--color-primary) 25%,
+      var(--color-surface)
+    );
+    --avatar-fallback-color: oklch(from var(--color-primary) calc(l - 0.22) c h);
   }
 }

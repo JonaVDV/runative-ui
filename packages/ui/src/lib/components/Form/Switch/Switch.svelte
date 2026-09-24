@@ -25,11 +25,11 @@
     --_switch-width: var(--switch-width, 2.5em);
     --_switch-height: var(--switch-height, 1.25em);
     --_switch-border-radius: var(--switch-border-radius, 100vw);
-    --_switch-border-color: var(--switch-border-color, oklch(0.256 0.011 264));
-    --_switch-background-color: var(--switch-background-color, oklch(0.197 0.008 264));
+    --_switch-border-color: var(--switch-border-color, var(--color-border));
+    --_switch-background-color: var(--switch-background-color, var(--color-text));
     --_switch-thumb-offset-sides: var(--switch-thumb-offset-sides, 0.125em);
-    --_switch-thumb-color: var(--switch-thumb-color, oklch(0.932 0.004 256));
-    --_switch-thumb-border-color: var(--switch-thumb-border-color, oklch(0.86 0.008 256));
+    --_switch-thumb-color: var(--switch-thumb-color, var(--color-surface));
+    --_switch-thumb-border-color: var(--switch-thumb-border-color, var(--color-border));
     --_switch-thumb-border-radius: var(--switch-thumb-border-radius, 50%);
     --_switch-thumb-size: calc(var(--_switch-height) - var(--_switch-thumb-offset-sides) * 2);
 
@@ -62,12 +62,15 @@
       border-color 0.3s ease-in-out;
 
     &:checked {
-      background-color: var(--switch-checked-background-color, oklch(0.5 0.2 286));
-      border-color: var(--switch-checked-border-color, oklch(0.45 0.2 286));
+      background-color: var(--switch-checked-background-color, var(--color-primary));
+      border-color: var(
+        --switch-checked-border-color,
+        oklch(from var(--color-primary) calc(l - 0.08) c h)
+      );
     }
 
     &:focus-visible {
-      outline: 2px solid var(--switch-focus-color, oklch(0.5 0.2 286));
+      outline: 2px solid var(--switch-focus-color, var(--color-primary));
       outline-offset: 2px;
     }
 

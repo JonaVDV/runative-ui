@@ -1,6 +1,6 @@
 /* Layer order must be declared before the imports; components layer is
    reserved for the component styles themselves. */
-@layer reset, base, layout, utilities, components;
+@layer tokens, reset, base, layout, utilities, components;
 
 @import url("./tokens.css");
 @import url("./reset.css");
