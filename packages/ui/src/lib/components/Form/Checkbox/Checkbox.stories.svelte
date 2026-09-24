@@ -88,7 +88,7 @@
   .animated {
     --checkbox-transition: 0.25s;
     --checkbox-transition: 1s;
-    --checkbox-checkmark-color: var(--clr-surface-100, #fff);
+    --checkbox-checkmark-color: var(--color-surface);
   }
   .custom-url {
     /* a plus and a minus, both as masks — colour still comes from --checkbox-checkmark-color */

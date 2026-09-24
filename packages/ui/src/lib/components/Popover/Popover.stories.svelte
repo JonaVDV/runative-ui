@@ -144,7 +144,7 @@
 <Story name="Overflow handling">
   {#snippet template()}
     <div
-      style="display: grid; place-items: center; block-size: 200px; inline-size: 200px; overflow: scroll; border: 2px solid var(--clr-surface-300); resize: both;"
+      style="display: grid; place-items: center; block-size: 200px; inline-size: 200px; overflow: scroll; border: 2px solid var(--color-border); resize: both;"
     >
       <Popover position="top">
         {#snippet trigger({ props })}

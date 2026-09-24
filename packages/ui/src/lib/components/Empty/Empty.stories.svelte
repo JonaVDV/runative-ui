@@ -39,8 +39,8 @@
 <Story name="Avatar group">
   {#snippet template()}
     <Empty
-      --empty-border="1px dashed var(--clr-surface-300, currentColor)"
-      --empty-background="var(--clr-surface-100, transparent)"
+      --empty-border="1px dashed var(--color-border)"
+      --empty-background="var(--color-surface-raised)"
     >
       {#snippet media()}
         <div class="flex-group avatar-group">

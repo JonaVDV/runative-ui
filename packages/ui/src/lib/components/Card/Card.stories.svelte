@@ -306,8 +306,8 @@ pad the title text itself. Header/footer aren't subgrid — this is the hook. --
   {#snippet template(args)}
     <Card
       --card-max-width={args["--card-max-width"]}
-      --card-header-background="var(--clr-surface-500, #eee)"
-      --card-footer-background="var(--clr-surface-500, #eee)"
+      --card-header-background="var(--color-surface-muted)"
+      --card-footer-background="var(--color-surface-muted)"
     >
       {#snippet header()}
         <Heading level="h2">Account</Heading>

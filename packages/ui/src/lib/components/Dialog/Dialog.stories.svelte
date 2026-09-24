@@ -32,7 +32,7 @@
 
       {#snippet header()}
         <h2 style="font-size: var(--fs-600); font-weight: var(--fw-bold);">Project Overview</h2>
-        <p style="color: var(--clr-brand-400); font-size: var(--fs-300);">
+        <p style="color: var(--color-primary); font-size: var(--fs-300);">
           Review the latest analysis results.
         </p>
       {/snippet}
@@ -55,10 +55,10 @@
     <Dialog
       {...args}
       style="
-				--dialog-header-background: var(--clr-brand-50, #f0f9ff);
-				--dialog-header-border-bottom: 1px solid var(--clr-brand-100);
-				--dialog-footer-background: var(--clr-surface-50, #fafafa);
-				--dialog-footer-border-top: 1px solid var(--clr-surface-200);
+				--dialog-header-background: oklch(from var(--color-primary) 96% 0.03 h);
+				--dialog-header-border-bottom: 1px solid oklch(from var(--color-primary) 92% 0.05 h);
+				--dialog-footer-background: var(--color-surface-raised);
+				--dialog-footer-border-top: 1px solid var(--color-border);
 				--dialog-max-width: 35rem;
 			"
     >
@@ -72,9 +72,9 @@
       {#snippet header()}
         <div style="display: flex; gap: 1rem; align-items: center;">
           <div
-            style="background: white; padding: 0.5rem; border-radius: 8px; border: 1px solid var(--clr-brand-200);"
+            style="background: var(--color-surface); padding: 0.5rem; border-radius: 8px; border: 1px solid oklch(from var(--color-primary) 88% 0.07 h);"
           >
-            <UserPlus style="color: var(--clr-brand-500);" />
+            <UserPlus style="color: var(--color-primary);" />
           </div>
           <div>
             <h2 style="font-size: var(--fs-500); font-weight: var(--fw-bold); margin: 0;">
@@ -95,7 +95,7 @@
         <div style="display: grid; gap: 0.5rem;">
           <label style="font-weight: var(--fw-bold); font-size: var(--fs-200);">Role</label>
           <select
-            style="width: 100%; padding: 0.75rem; border: 1px solid var(--clr-surface-300); border-radius: 6px;"
+            style="width: 100%; padding: 0.75rem; border: 1px solid var(--color-border); border-radius: 6px;"
           >
             <option>Editor</option>
             <option>Viewer</option>
@@ -118,7 +118,7 @@
       {...args}
       style="
 				--dialog-padding: 2rem;
-				--dialog-border-color: var(--clr-danger-200);
+				--dialog-border-color: oklch(from var(--color-danger) 88% 0.07 h);
 				--dialog-footer-justify: stretch;
 				--dialog-footer-gap: 1rem;
 			"
@@ -133,9 +133,9 @@
       {#snippet header()}
         <div style="text-align: center;">
           <div
-            style="background: var(--clr-danger-50); width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 1rem;"
+            style="background: oklch(from var(--color-danger) 95% 0.051 h); width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 1rem;"
           >
-            <Trash style="color: var(--clr-danger-600);" />
+            <Trash style="color: var(--color-danger);" />
           </div>
           <h2 style="font-size: var(--fs-600); font-weight: var(--fw-bold);">
             Are you absolutely sure?
@@ -143,7 +143,7 @@
         </div>
       {/snippet}
 
-      <div style="text-align: center; color: var(--clr-surface-600);">
+      <div style="text-align: center; color: var(--color-text-muted);">
         <p>
           This action cannot be undone. This will permanently delete the <strong
             >"Internal Audit Q4"</strong
@@ -195,10 +195,10 @@
     <Dialog
       {...args}
       style="
-				--dialog-header-background: linear-gradient(135deg, var(--clr-brand-600), var(--clr-brand-400));
+				--dialog-header-background: linear-gradient(135deg, oklch(from var(--color-primary) calc(l - 0.1) c h), var(--color-primary));
 				--dialog-header-color: white;
 				--dialog-header-padding: 3rem 1.5rem;
-				--dialog-content-background: var(--clr-surface-50);
+				--dialog-content-background: var(--color-surface-raised);
 			"
     >
       {#snippet trigger({ triggerProps })}
@@ -216,13 +216,13 @@
 
       <div style="display: grid; gap: 1rem;">
         <div
-          style="padding: 1rem; background: white; border-radius: 8px; border: 1px solid var(--clr-surface-200);"
+          style="padding: 1rem; background: var(--color-surface); border-radius: 8px; border: 1px solid var(--color-border);"
         >
           <h4 style="font-weight: var(--fw-bold);">New AI Models</h4>
           <p style="font-size: var(--fs-200);">Support for Claude 3.5 and Gemini Pro 1.5.</p>
         </div>
         <div
-          style="padding: 1rem; background: white; border-radius: 8px; border: 1px solid var(--clr-surface-200);"
+          style="padding: 1rem; background: var(--color-surface); border-radius: 8px; border: 1px solid var(--color-border);"
         >
           <h4 style="font-weight: var(--fw-bold);">Advanced Filtering</h4>
           <p style="font-size: var(--fs-200);">Filter team members by skill overlap scores.</p>
