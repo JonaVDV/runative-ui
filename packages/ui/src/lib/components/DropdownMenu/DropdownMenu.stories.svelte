@@ -24,7 +24,7 @@
     title: "Components/Dropdown Menu",
     component: DropdownMenu,
     parameters: {
-      layout: "centered",
+      class: "centered",
     },
     argTypes: {
       position: {
@@ -67,7 +67,7 @@
             <Kbd --kbd-background="transparent">{cmd} 3</Kbd>
           {/snippet}
         </DropdownItem>
-        <Separator layout="full-width" />
+        <Separator class="full-width" />
         <DropdownItem>Add item</DropdownItem>
       </DropdownGroup>
     </DropdownMenu>
@@ -80,7 +80,7 @@
 	<input type="checkbox">. CSS :has(input:checked) on the <li> drives the visual
 	indicator — no Svelte state wiring needed unless you want to read the value.
 
-	The separator stretches to the full popover width via `layout="full-width"`,
+	The separator stretches to the full popover width via `class="full-width"`,
 	while the items sit within the `content` column boundary automatically.
 -->
 <Story name="Checkboxes">
@@ -93,7 +93,7 @@
         <DropdownCheckbox name="show-sidebar">Sidebar</DropdownCheckbox>
         <DropdownCheckbox name="show-toolbar" checked>Toolbar</DropdownCheckbox>
         <DropdownCheckbox name="show-statusbar">Status bar</DropdownCheckbox>
-        <Separator layout="full-width" />
+        <Separator class="full-width" />
         <DropdownCheckbox name="show-minimap">Minimap</DropdownCheckbox>
         <DropdownCheckbox name="show-breadcrumbs" checked>Breadcrumbs</DropdownCheckbox>
       </DropdownGroup>
@@ -103,7 +103,7 @@
 
 <!-- ─── 3. Radio items ──────────────────────────────────────────────────────── -->
 <!--
-	All three radios share name="layout-view", so the browser enforces mutual
+	All three radios share name="class-view", so the browser enforces mutual
 	exclusivity natively. No $state needed — the <input> holds checked state in
 	the DOM. Listen to onchange on the <ul> if you need to react to changes.
 -->
@@ -111,18 +111,18 @@
   {#snippet template()}
     <DropdownMenu position="right span-bottom" --icon-size="1em">
       {#snippet trigger({ props })}
-        <button {...props} type="button">Layout</button>
+        <button {...props} type="button">class</button>
       {/snippet}
-      <DropdownGroup label="Layout">
-        <DropdownRadio name="layout-view" value="list" checked>
+      <DropdownGroup label="class">
+        <DropdownRadio name="class-view" value="list" checked>
           <List />
           List
         </DropdownRadio>
-        <DropdownRadio name="layout-view" value="grid">
+        <DropdownRadio name="class-view" value="grid">
           <Grid />
           Grid
         </DropdownRadio>
-        <DropdownRadio name="layout-view" value="columns">
+        <DropdownRadio name="class-view" value="columns">
           <Columns />
           Columns
         </DropdownRadio>
@@ -154,7 +154,7 @@
               <Settings />
               Properties
             </DropdownItem>
-            <Separator layout="full-width" />
+            <Separator class="full-width" />
             <DropdownItem>
               <Trash />
               Move to trash
@@ -169,7 +169,7 @@
 <!-- ─── 5. Kitchen sink — all item types together ──────────────────────────── -->
 <!--
 	Tests that separator full-width breakout, checkbox items, radio items, plain
-	items and a nested submenu all compose correctly inside one `.layout` grid.
+	items and a nested submenu all compose correctly inside one `.class` grid.
 	All interactive state (checkbox ticks, radio selection) is owned by the native
 	<input> elements — no Svelte state wiring needed.
 -->
@@ -194,13 +194,13 @@
         </DropdownItem>
       </DropdownGroup>
 
-      <Separator layout="full-width" />
+      <Separator class="full-width" />
 
       <DropdownGroup label="View">
         <DropdownCheckbox name="ks-sidebar" checked>Sidebar</DropdownCheckbox>
         <DropdownCheckbox name="ks-minimap">Minimap</DropdownCheckbox>
 
-        <Separator layout="full-width" />
+        <Separator class="full-width" />
 
         <DropdownRadio name="ks-view" value="list" checked>
           <List />
@@ -216,7 +216,7 @@
         </DropdownRadio>
       </DropdownGroup>
 
-      <Separator layout="full-width" />
+      <Separator class="full-width" />
 
       <DropdownGroup label="">
         <DropdownSubmenu label="More actions" position="right span-bottom">
@@ -225,7 +225,7 @@
               <Settings />
               Properties
             </DropdownItem>
-            <Separator layout="full-width" />
+            <Separator class="full-width" />
             <DropdownItem>
               <Trash />
               Move to trash
