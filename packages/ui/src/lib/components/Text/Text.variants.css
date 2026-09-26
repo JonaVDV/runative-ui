@@ -56,6 +56,13 @@
     --text-color: var(--color-text-muted);
   }
 
+  /* label — form control labels. Not a native text element, so it is passed
+   explicitly; the Label component in Form/ does that for you. */
+  [data-variant~="label"] {
+    --text-font-size: var(--fs-300);
+    --text-font-weight: var(--fw-medium);
+  }
+
   /* muted — de-emphasised body text. */
   [data-variant~="muted"] {
     --text-color: var(--color-text-muted);

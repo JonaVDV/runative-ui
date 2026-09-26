@@ -8,25 +8,26 @@
     | "small"
     | "lead"
     | "muted"
+    | "label"
     | "none"
     | (string & {});
 </script>
 
-<script lang="ts">
-  import type { HTMLAttributes } from "svelte/elements";
+<script lang="ts" generics="TAs extends keyof SvelteHTMLElements & (string & {}) = 'p'">
+  import type { SvelteHTMLElements } from "svelte/elements";
   import "./Text.variants.css";
 
-  interface TextProps extends HTMLAttributes<HTMLElement> {
+  type TextProps = SvelteHTMLElements[TAs] & {
     /** The element to render. Drives semantics; the browser announces it. */
-    as?: keyof HTMLElementTagNameMap;
+    as?: TAs;
     /**
      * The visual variant. Defaults to `as`, so element and appearance stay
      * grouped. Pass `"none"` for base typography with no variant styling.
      */
     variant?: TextVariant;
-  }
+  };
 
-  let { as = "p", variant = as, children, class: className, ...rest }: TextProps = $props();
+  let { as = "p" as TAs, variant = as, children, class: className, ...rest }: TextProps = $props();
 </script>
 
 <svelte:element
