@@ -1,3 +1,5 @@
+import type { Snippet } from "svelte";
+
 export type SortDirection = "asc" | "desc";
 
 /** Stable id for a column: explicit `id`, else stringified `accessor`, else `''`. */
@@ -59,6 +61,39 @@ export interface CellContext<T extends Record<string, unknown>> {
   formatted: string;
   table: DataTable<T>;
   index: number;
+}
+
+export interface DataTableProps<TData extends Record<string, unknown>> {
+  table: DataTable<TData>;
+  /**
+   * Per-column cell snippets. Name a snippet after the column's key
+   * (`accessor` or `id`) to override rendering for that column only.
+   * Must render a complete `<td>` element.
+   *
+   * example
+   * ```svelte
+   * <DataTable {table}>
+   *   {#snippet amount({ formatted })} <td class="text-end">{formatted}</td> {/snippet}
+   * </DataTable>
+   * ```
+   */
+  [columnKey: string]:
+    | Snippet<[CellContext<TData>]>
+    | Snippet<[HeaderContext<TData>]>
+    | DataTable<TData>
+    | undefined;
+  /**
+   * Fallback cell snippet — called for any column that doesn't have its
+   * own named snippet. Must render a complete `<td>` element.
+   * Default: `<TableCell>{formatted}</TableCell>` (with `column.cellClass`).
+   */
+  cell?: Snippet<[CellContext<TData>]>;
+  /**
+   * Override the default header rendering.
+   * Must render a complete `<th>` element.
+   * Default: `<TableHead>{column.header}</TableHead>` (with `column.headerClass`).
+   */
+  header?: Snippet<[HeaderContext<TData>]>;
 }
 
 export interface DataTableOptions<TData extends Record<string, unknown>> {
@@ -164,6 +199,7 @@ export class DataTable<TData extends Record<string, unknown>> {
   // row → index map, rebuilt once whenever `data` changes. Makes getRowKey /
   // getRowIndex O(1) instead of an O(n) indexOf per row (which was O(n²) per page).
   #rowIndex = $derived.by(() => {
+    // eslint-disable-next-line svelte/prefer-svelte-reactivity
     const m = new Map<TData, number>();
     this.data.forEach((row, i) => m.set(row, i));
     return m;

@@ -1,47 +1,14 @@
 <script lang="ts" generics="TData extends Record<string, unknown>">
-  import type { Snippet } from "svelte";
-  import type { CellContext, ColumnDefinition, HeaderContext } from "./data-table.svelte.ts";
-  import { columnId, type DataTable } from "./data-table.svelte.ts";
+  import type { CellContext, ColumnDefinition, DataTableProps } from "./data-table.svelte.ts";
+  import { columnId } from "./data-table.svelte.ts";
   import Table from "./Table.svelte";
   import TableHeader from "./TableHeader.svelte";
   import TableRow from "./TableRow.svelte";
   import TableHead from "./TableHead.svelte";
   import TableCell from "./TableCell.svelte";
+  import type { Snippet } from "svelte";
 
-  interface DataTableProps {
-    table: DataTable<TData>;
-    /**
-     * Per-column cell snippets. Name a snippet after the column's key
-     * (`accessor` or `id`) to override rendering for that column only.
-     * Must render a complete `<td>` element.
-     *
-     * example
-     * ```svelte
-     * <DataTable {table}>
-     *   {#snippet amount({ formatted })} <td class="text-end">{formatted}</td> {/snippet}
-     * </DataTable>
-     * ```
-     */
-    [columnKey: string]:
-      | Snippet<[CellContext<TData>]>
-      | Snippet<[HeaderContext<TData>]>
-      | DataTable<TData>
-      | undefined;
-    /**
-     * Fallback cell snippet — called for any column that doesn't have its
-     * own named snippet. Must render a complete `<td>` element.
-     * Default: `<TableCell>{formatted}</TableCell>` (with `column.cellClass`).
-     */
-    cell?: Snippet<[CellContext<TData>]>;
-    /**
-     * Override the default header rendering.
-     * Must render a complete `<th>` element.
-     * Default: `<TableHead>{column.header}</TableHead>` (with `column.headerClass`).
-     */
-    header?: Snippet<[HeaderContext<TData>]>;
-  }
-
-  let { table, header, cell, ...columnSnippets }: DataTableProps = $props();
+  let { table, header, cell, ...columnSnippets }: DataTableProps<TData> = $props();
 
   /** Returns the display string for a cell — formatter output or String(raw value). */
   function getFormatted(col: ColumnDefinition<TData>, row: TData): string {
