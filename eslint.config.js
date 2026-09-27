@@ -1,4 +1,5 @@
 // For more info, see https://github.com/storybookjs/eslint-plugin-storybook#configuration-flat-config-format
+import storybook from "eslint-plugin-storybook";
 
 import path from "node:path";
 import { defineConfig, includeIgnoreFile } from "eslint/config";
@@ -19,6 +20,7 @@ export default defineConfig(
     ignores: ["**/*.{js,cjs,mjs,ts,cts,mts}", "!**/*.svelte.{js,ts}", "**/storybook-static/**"],
   },
   svelte.configs.recommended,
+  storybook,
   {
     files: ["**/*.svelte", "**/*.svelte.ts", "**/*.svelte.js"],
     languageOptions: {
