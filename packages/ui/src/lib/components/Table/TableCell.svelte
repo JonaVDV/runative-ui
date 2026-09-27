@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { HTMLAttributes } from "svelte/elements";
+  import type { HTMLTdAttributes } from "svelte/elements";
 
-  interface TableCellProps extends HTMLAttributes<HTMLTableCellElement> {}
+  interface TableCellProps extends HTMLTdAttributes {}
 
   let { children, ...rest }: TableCellProps = $props();
 </script>
