@@ -67,7 +67,7 @@
 
 <style>
   .card {
-    --_card-background: var(--card-background, white);
+    --_card-background: var(--card-background, var(--color-surface-raised));
     --_card-gap: var(--card-gap, 1rem);
     --_card-border: var(
       --card-border,
