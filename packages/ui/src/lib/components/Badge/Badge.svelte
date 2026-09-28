@@ -20,7 +20,7 @@
   .badge {
     display: inline-grid;
     align-items: center;
-    gap: var(--badge-gap, var(--space-1));
+    gap: var(--badge-gap, 0.5em);
     padding: var(--badge-padding, 0.25em 0.75em);
     font-size: var(--badge-font-size, var(--fs-300, 0.875em));
     font-weight: var(--badge-font-weight, var(--fw-medium));

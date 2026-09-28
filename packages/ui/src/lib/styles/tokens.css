@@ -60,6 +60,15 @@
     --fw-bold: 700;
     --fw-extra-bold: 800;
     --fw-black: 900;
+    /* A 0.25rem grid. Component internals use em so they scale with their own
+       font-size; this scale is for layout between components, and for you. */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
     --radius-1: 0.25rem;
     --radius-2: 0.375rem;
     --radius-3: 0.5rem;
