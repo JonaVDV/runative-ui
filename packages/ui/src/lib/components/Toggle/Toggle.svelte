@@ -70,10 +70,10 @@
 
   /* Padding/gap are em-based, so sizing the font scales the whole control. */
   .toggle[data-size="sm"] {
-    --toggle-font-size: var(--toggle-font-size-sm, var(--fs-300));
+    --toggle-font-size: var(--toggle-font-size-sm, var(--fs-300, 0.875em));
   }
   .toggle[data-size="lg"] {
-    --toggle-font-size: var(--toggle-font-size-lg, var(--fs-500));
+    --toggle-font-size: var(--toggle-font-size-lg, var(--fs-500, 1.5em));
   }
 
   .toggle[data-variant] {

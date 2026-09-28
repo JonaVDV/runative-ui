@@ -22,7 +22,7 @@
     align-items: center;
     gap: var(--badge-gap, var(--space-1));
     padding: var(--badge-padding, 0.25em 0.75em);
-    font-size: var(--badge-font-size, var(--fs-300));
+    font-size: var(--badge-font-size, var(--fs-300, 0.875em));
     font-weight: var(--badge-font-weight, var(--fw-medium));
     letter-spacing: var(--badge-letter-spacing, 0.05em);
     text-transform: var(--badge-text-transform, uppercase);

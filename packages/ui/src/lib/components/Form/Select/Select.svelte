@@ -219,7 +219,7 @@ it degrades to a native select with a painted-on chevron. Theme it with the
         --select-group-label-color,
         color-mix(in oklch, currentColor 70%, transparent)
       );
-      --_select-group-label-font-size: var(--select-group-label-font-size, var(--fs-300));
+      --_select-group-label-font-size: var(--select-group-label-font-size, var(--fs-300, 0.875em));
       --_select-group-label-font-weight: var(
         --select-group-label-font-weight,
         var(--fw-medium, 500)

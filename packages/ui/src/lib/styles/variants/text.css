@@ -44,14 +44,14 @@
   }
 
   [data-variant~="small"] {
-    --text-font-size: var(--fs-300);
+    --text-font-size: var(--fs-300, 0.875em);
     --text-color: var(--color-text-muted);
   }
 
   /* lead — an intro paragraph; larger and lighter than body. Not a native element,
    so pass it explicitly: <Text as="p" variant="lead"> */
   [data-variant~="lead"] {
-    --text-font-size: var(--fs-500);
+    --text-font-size: var(--fs-500, 1.5em);
     --text-line-height: 1.4;
     --text-color: var(--color-text-muted);
   }
@@ -59,7 +59,7 @@
   /* label — form control labels. Not a native text element, so it is passed
    explicitly; the Label component in Form/ does that for you. */
   [data-variant~="label"] {
-    --text-font-size: var(--fs-300);
+    --text-font-size: var(--fs-300, 0.875em);
     --text-font-weight: var(--fw-medium);
   }
 

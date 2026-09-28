@@ -36,7 +36,7 @@
     /* Read public vars with a fallback; variants set them per size. Nothing is
 		   written to a public var here, so consumer overrides never leak. */
     font-family: var(--heading-font-family, var(--ff-headings));
-    font-size: var(--heading-font-size, var(--fs-700));
+    font-size: var(--heading-font-size, var(--fs-700, 3em));
     font-weight: var(--heading-font-weight, var(--fw-bold));
     line-height: var(--heading-line-height, 1.1);
     letter-spacing: var(--heading-letter-spacing, normal);

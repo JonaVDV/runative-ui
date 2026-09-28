@@ -76,7 +76,7 @@
     --combobox-chip-color: var(--color-text);
     --combobox-chip-border-radius: 4px;
     --combobox-chip-padding: 0.15em 0.4em;
-    --combobox-chip-font-size: var(--fs-300);
+    --combobox-chip-font-size: var(--fs-300, 0.875em);
     --combobox-chip-remove-opacity: 0.6;
     --combobox-chip-remove-hover-opacity: 1;
 
@@ -98,7 +98,7 @@
     --combobox-group-padding: 0.25rem 0;
     --combobox-group-label-padding: 0 0.75rem;
     --combobox-group-label-color: color-mix(in oklch, currentColor 70%, transparent);
-    --combobox-group-label-font-size: var(--fs-300);
+    --combobox-group-label-font-size: var(--fs-300, 0.875em);
     --combobox-group-label-font-weight: var(--fw-medium);
 
     /* ── Empty / loading ──────────────────────────────────────── */

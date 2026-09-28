@@ -119,7 +119,7 @@
     --badge-color: var(--combobox-chip-color, var(--color-text));
     --badge-border-radius: var(--combobox-chip-border-radius, 4px);
     --badge-padding: var(--combobox-chip-padding, 0.15em 0.4em);
-    --badge-font-size: var(--combobox-chip-font-size, var(--fs-300));
+    --badge-font-size: var(--combobox-chip-font-size, var(--fs-300, 0.875em));
 
     --input-background: transparent;
     --input-background-hover: transparent;
