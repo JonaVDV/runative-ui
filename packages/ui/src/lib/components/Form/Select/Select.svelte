@@ -20,7 +20,7 @@
 A single-choice select. In browsers that support `appearance: base-select` the
 whole control — button, picker, options, checkmark — is styleable CSS; elsewhere
 it degrades to a native select with a painted-on chevron. Theme it with the
-`--select-*` custom properties (see `Select.variants.css`).
+`--select-*` custom properties (see `styles/variants/select.css`).
 
 > **Avoid `multiple`.** The customisable select does not apply to multi-select,
 > so it falls back to the native list box: unstyled, inconsistent between
@@ -219,7 +219,7 @@ it degrades to a native select with a painted-on chevron. Theme it with the
         --select-group-label-color,
         color-mix(in oklch, currentColor 70%, transparent)
       );
-      --_select-group-label-font-size: var(--select-group-label-font-size, var(--fs-300, 0.875em));
+      --_select-group-label-font-size: var(--select-group-label-font-size, var(--fs-300));
       --_select-group-label-font-weight: var(
         --select-group-label-font-weight,
         var(--fw-medium, 500)

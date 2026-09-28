@@ -2,7 +2,6 @@
   import type { Snippet } from "svelte";
   import type { HTMLButtonAttributes, HTMLAnchorAttributes } from "svelte/elements";
   import { type ConditionalProps } from "../../types";
-  import "./Button.variants.css";
 
   /**
    * Edit this type to add more variants

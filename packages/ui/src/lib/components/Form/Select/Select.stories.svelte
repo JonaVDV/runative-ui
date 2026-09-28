@@ -22,7 +22,6 @@
 
 <script>
   // oxlint-disable-next-line import/no-unassigned-import
-  import "./Select.variants.css";
 </script>
 
 <!-- ── Basics ─────────────────────────────────────────────────────────────── -->

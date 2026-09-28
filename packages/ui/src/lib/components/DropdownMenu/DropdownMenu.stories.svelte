@@ -18,7 +18,6 @@
   import Settings from "~icons/lucide/settings";
   import Trash from "~icons/lucide/trash-2";
   import Share from "~icons/lucide/share";
-  import "./DropdownMenu.variants.css";
 
   const { Story } = defineMeta({
     title: "Components/Dropdown Menu",

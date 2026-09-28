@@ -1,7 +1,6 @@
 <script lang="ts" generics="TTag extends keyof SvelteHTMLElements">
   import type { Snippet } from "svelte";
   import type { SvelteHTMLElements } from "svelte/elements";
-  import "./Item.variants.css";
 
   type Props = SvelteHTMLElements[TTag] & {
     as?: TTag;

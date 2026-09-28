@@ -4,7 +4,7 @@
  * Copy this file into your project and edit freely.
  *
  * Textarea falls back to --input-* vars for every property, so setting
- * Input.variants.css on :root automatically themes both components.
+ * styles/variants/input.css on :root automatically themes both components.
  * Use --textarea-* to override the textarea individually.
  *
  * ════════════════════════════════════════════════════════════════════════════
@@ -45,7 +45,7 @@
  */
 
   /* ════════════════════════════════════════════════════════════════════════════
- * EXAMPLE: textarea-specific overrides (Input.variants.css handles the rest)
+ * EXAMPLE: textarea-specific overrides (styles/variants/input.css handles the rest)
  * ════════════════════════════════════════════════════════════════════════════ */
 
   /*

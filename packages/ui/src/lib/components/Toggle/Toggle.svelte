@@ -5,7 +5,6 @@
 
 <script lang="ts">
   import type { HTMLButtonAttributes } from "svelte/elements";
-  import "./Toggle.variants.css";
 
   interface Props extends Omit<HTMLButtonAttributes, "aria-pressed"> {
     /** Two-way bindable pressed state. */

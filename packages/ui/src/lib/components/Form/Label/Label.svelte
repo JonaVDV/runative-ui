@@ -3,7 +3,7 @@
   import Text, { type TextVariant } from "../../Text/Text.svelte";
 
   interface LabelProps extends HTMLLabelAttributes {
-    /** Visual variant, resolved against Text.variants.css. */
+    /** Visual variant, resolved against styles/variants/text.css. */
     variant?: TextVariant;
   }
 

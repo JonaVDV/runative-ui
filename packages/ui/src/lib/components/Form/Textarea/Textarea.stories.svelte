@@ -16,7 +16,6 @@
 
 <script>
   // oxlint-disable-next-line import/no-unassigned-import
-  import "./Textarea.variants.css";
 </script>
 
 <Story name="Default">

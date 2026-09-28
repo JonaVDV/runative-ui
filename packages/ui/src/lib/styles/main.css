@@ -8,6 +8,9 @@
 @import url("./fluid-type.css");
 @import url("./layout.css");
 @import url("./utilities.css");
+/* Stock variant presets. Drop this import to own every variant yourself, or
+   see variants.css for importing only the ones you keep. */
+@import url("./variants.css");
 
 /* fonts.css (Lexend @font-face) is deliberately not imported: it points at
    /fonts/... assets you would have to host. Import it yourself if you use

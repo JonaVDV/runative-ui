@@ -1,0 +1,38 @@
+/*
+ * Every stock variant preset, in one import. Pulled in by main.css, so the
+ * default install is already themed.
+ *
+ * These files are consumer-owned: copy them into your project, edit freely,
+ * and import yours instead. `npx @runative/ui eject` copies the lot.
+ *
+ * To own only some of them, skip this file and import the ones you keep:
+ *
+ *   @import url("@runative/ui/styles/variants/button.css");
+ *   @import url("./my-badge-variants.css");
+ *
+ * Everything here sits in @layer components, so an unlayered rule in your own
+ * CSS overrides it without !important regardless of specificity.
+ */
+
+@import url("./variants/alert.css");
+@import url("./variants/avatar.css");
+@import url("./variants/badge.css");
+@import url("./variants/button.css");
+@import url("./variants/checkbox.css");
+@import url("./variants/combobox.css");
+@import url("./variants/command.css");
+@import url("./variants/dialog.css");
+@import url("./variants/dropdown-menu.css");
+@import url("./variants/heading.css");
+@import url("./variants/input.css");
+@import url("./variants/input-group.css");
+@import url("./variants/item.css");
+@import url("./variants/popover.css");
+@import url("./variants/radio.css");
+@import url("./variants/range.css");
+@import url("./variants/select.css");
+@import url("./variants/sidebar.css");
+@import url("./variants/switch.css");
+@import url("./variants/textarea.css");
+@import url("./variants/text.css");
+@import url("./variants/toggle.css");

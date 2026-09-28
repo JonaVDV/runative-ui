@@ -20,7 +20,7 @@
     /* --input-group-border-width: var(--input-border-width, 1px); */
     /* --input-group-padding: var(--input-padding, 0.25rem 0.75rem); */
 
-    /* -- Inherited from Input (see Input.variants.css for the full set) */
+    /* -- Inherited from Input (see styles/variants/input.css for the full set) */
     /* --input-border-radius: 0.8rem; */
     /* --input-focus-outline-width: 1px; */
   }

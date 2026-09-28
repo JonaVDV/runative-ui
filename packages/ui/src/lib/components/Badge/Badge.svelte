@@ -4,7 +4,6 @@
 
 <script lang="ts">
   import type { HTMLAttributes } from "svelte/elements";
-  import "./Badge.variants.css";
 
   interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
     variant?: BadgeVariant;

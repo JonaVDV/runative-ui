@@ -34,7 +34,6 @@
 
 <script>
   // oxlint-disable-next-line import/no-unassigned-import
-  import "./Button.variants.css";
 </script>
 
 <!-- ── Variants ─────────────────────────────────────────────────────────── -->

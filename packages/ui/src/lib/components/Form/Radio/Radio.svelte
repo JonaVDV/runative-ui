@@ -1,6 +1,5 @@
 <script lang="ts">
   import type { HTMLInputAttributes } from "svelte/elements";
-  import "./Radio.variants.css";
 
   interface Props extends HTMLInputAttributes {
     group?: unknown;

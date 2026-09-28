@@ -4,7 +4,7 @@
  * Copy this file into your project and edit freely.
  *
  * Radio falls back to --input-* vars where the property is shared with the other
- * form controls, so Input.variants.css on :root themes it too.
+ * form controls, so styles/variants/input.css on :root themes it too.
  * Use --radio-* to override the radio individually.
  *
  * ════════════════════════════════════════════════════════════════════════════

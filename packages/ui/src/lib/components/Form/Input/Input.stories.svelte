@@ -36,7 +36,6 @@
 
 <script>
   // oxlint-disable-next-line import/no-unassigned-import
-  import "./Input.variants.css";
 </script>
 
 <Story name="Text input" args={{ type: "text", placeholder: "Type something..." }}></Story>

@@ -1,7 +1,6 @@
 <script module>
   import { defineMeta } from "@storybook/addon-svelte-csf";
   import Checkbox from "./Checkbox.svelte";
-  import "./Checkbox.variants.css";
   import { draw } from "svelte/transition";
 
   const { Story } = defineMeta({

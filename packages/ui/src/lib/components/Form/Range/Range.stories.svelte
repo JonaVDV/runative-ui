@@ -21,7 +21,6 @@
 
 <script>
   // oxlint-disable-next-line import/no-unassigned-import
-  import "./Range.variants.css";
 </script>
 
 <Story name="Default" args={{ min: 0, max: 100, step: 1, value: 50 }}></Story>

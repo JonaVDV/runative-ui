@@ -1,7 +1,6 @@
 <script lang="ts" module>
   import { defineMeta } from "@storybook/addon-svelte-csf";
   import Badge from "./Badge.svelte";
-  import "./Badge.variants.css";
   import CircleCheckIcon from "~icons/lucide/circle-check";
   import TriangleAlertIcon from "~icons/lucide/triangle-alert";
   import CircleXIcon from "~icons/lucide/circle-x";

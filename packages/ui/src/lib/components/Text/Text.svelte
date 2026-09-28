@@ -1,6 +1,6 @@
 <script module lang="ts">
   // Known variants ship with the library; consumers can add their own in
-  // Text.variants.css and pass the name through — hence the open string union.
+  // styles/variants/text.css and pass the name through — hence the open string union.
   export type TextVariant =
     | "p"
     | "strong"
@@ -15,7 +15,6 @@
 
 <script lang="ts" generics="TAs extends keyof SvelteHTMLElements & (string & {}) = 'p'">
   import type { SvelteHTMLElements } from "svelte/elements";
-  import "./Text.variants.css";
 
   type TextProps = SvelteHTMLElements[TAs] & {
     /** The element to render. Drives semantics; the browser announces it. */
