@@ -205,7 +205,7 @@
     /** These variables can be overridden by consumers */
     --_dialog-background: var(--dialog-background, var(--color-surface));
     --_dialog-color: var(--dialog-color, oklch(from var(--color-text) calc(l - 0.04) c h));
-    --_dialog-padding: var(--dialog-padding, 1.5rem);
+    --_dialog-padding: var(--dialog-padding, 1.5em);
     --_dialog-border-radius: var(--dialog-border-radius, 8px);
     --_dialog-border-width: var(--dialog-border-width, 1px);
     --_dialog-border-color: var(--dialog-border-color, var(--color-border));
@@ -218,7 +218,7 @@
     /* Responsive container: the min() keeps this much breathing room from the
 		   viewport edges so the panel never touches them. A Sheet sets it to 0 to
 		   go full-bleed on its stretched axis. */
-    --_dialog-viewport-margin: var(--dialog-viewport-margin, 2rem);
+    --_dialog-viewport-margin: var(--dialog-viewport-margin, 2em);
 
     /* Placement/sizing hooks — a Sheet overrides these to pin to an edge.
 		   Defaults reproduce the centered dialog exactly. */
@@ -245,7 +245,7 @@
     --_dialog-header-color: var(--dialog-header-color, inherit);
     --_dialog-header-padding: var(--dialog-header-padding, var(--_dialog-padding));
     --_dialog-header-border-bottom: var(--dialog-header-border-bottom, none);
-    --_dialog-header-gap: var(--dialog-header-gap, 0.5rem);
+    --_dialog-header-gap: var(--dialog-header-gap, 0.5em);
     --_dialog-header-align: var(--dialog-header-align, center);
 
     /** Content */
@@ -257,7 +257,7 @@
     --_dialog-footer-color: var(--dialog-footer-color, inherit);
     --_dialog-footer-padding: var(--dialog-footer-padding, var(--_dialog-padding));
     --_dialog-footer-border-top: var(--dialog-footer-border-top, none);
-    --_dialog-footer-gap: var(--dialog-footer-gap, 0.75rem);
+    --_dialog-footer-gap: var(--dialog-footer-gap, 0.75em);
     --_dialog-footer-justify: var(--dialog-footer-justify, flex-end);
 
     /** --- Layout ---*/
@@ -373,7 +373,7 @@
 	 * Explicitly positioned to avoid header content collision
 	 */
   dialog:modal :global([data-dialog-close]) {
-    --_dialog-close-margin: var(--dialog-close-margin, 0.5rem);
+    --_dialog-close-margin: var(--dialog-close-margin, 0.5em);
 
     float: inline-end;
     margin-inline-start: var(--_dialog-close-margin);

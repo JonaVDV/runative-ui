@@ -35,7 +35,7 @@
     --_command-border-radius: var(--command-border-radius, 0.5rem);
     --_command-border-width: var(--command-border-width, 1px);
     --_command-border-color: var(--command-border-color, var(--color-border));
-    --_command-padding: var(--command-padding, 0.5rem);
+    --_command-padding: var(--command-padding, 0.5em);
     --_command-max-width: var(--command-max-width, 30em);
     background-color: var(--_command-background);
 
@@ -51,7 +51,7 @@
   .command-loading {
     --_command-loading-padding: var(
       --command-loading-padding,
-      var(--command-item-padding, 1.5rem 1rem)
+      var(--command-item-padding, 1.5em 1em)
     );
 
     display: flex;
@@ -61,11 +61,8 @@
   }
 
   .command-empty {
-    --_command-empty-padding: var(
-      --command-empty-padding,
-      var(--command-item-padding, 1.5rem 1rem)
-    );
-    --_command-empty-font-size: var(--command-empty-font-size, var(--fs-300, 0.875rem));
+    --_command-empty-padding: var(--command-empty-padding, var(--command-item-padding, 1.5em 1em));
+    --_command-empty-font-size: var(--command-empty-font-size, var(--fs-300, 0.875em));
     --_command-empty-color: var(--command-empty-color, var(--color-text-muted));
 
     padding: var(--_command-empty-padding);

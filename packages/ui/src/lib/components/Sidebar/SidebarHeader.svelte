@@ -15,8 +15,8 @@
 
 <style>
   .sidebar-header {
-    --_sidebar-header-padding-inline: var(--sidebar-header-padding-inline, 0.5rem);
-    --_sidebar-header-padding-block: var(--sidebar-header-padding-block, 0.5rem);
+    --_sidebar-header-padding-inline: var(--sidebar-header-padding-inline, 0.5em);
+    --_sidebar-header-padding-block: var(--sidebar-header-padding-block, 0.5em);
     top: 0;
     width: 100%;
     /*

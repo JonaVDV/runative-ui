@@ -99,7 +99,7 @@
   .drawer-handle-row {
     display: grid;
     justify-items: center;
-    gap: var(--drawer-handle-gap, 0.75rem);
+    gap: var(--drawer-handle-gap, 0.75em);
   }
 
   .drawer-handle {

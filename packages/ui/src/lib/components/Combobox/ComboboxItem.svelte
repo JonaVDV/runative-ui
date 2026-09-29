@@ -67,9 +67,9 @@
 
 <style>
   .combobox-item {
-    --_combobox-item-padding: var(--combobox-item-padding, 0.5rem 0.75rem);
+    --_combobox-item-padding: var(--combobox-item-padding, 0.5em 0.75em);
     --_combobox-item-border-radius: var(--combobox-item-border-radius, 0.375rem);
-    --_combobox-item-gap: var(--combobox-item-gap, 0.5rem);
+    --_combobox-item-gap: var(--combobox-item-gap, 0.5em);
 
     display: flex;
     align-items: center;
@@ -79,7 +79,7 @@
     border-radius: var(--_combobox-item-border-radius);
     list-style: none;
     cursor: pointer;
-    scroll-margin-block: var(--combobox-item-scroll-margin, 0.25rem);
+    scroll-margin-block: var(--combobox-item-scroll-margin, 0.25em);
 
     /* our `display: flex` outranks the UA stylesheet's rule for [hidden] */
     &[hidden] {

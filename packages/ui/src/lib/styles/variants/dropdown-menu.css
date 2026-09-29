@@ -59,7 +59,7 @@
     /* --dropdown-menu-border: 1px solid
       color-mix(in oklab, var(--dropdown-menu-color) 18%, transparent);
     --dropdown-menu-border-radius: 1rem;
-    --dropdown-menu-padding: 0.25rem 0; */
+    --dropdown-menu-padding: 0.25em 0; */
 
     /* ── Submenu surface ──────────────────────────────────────────
 	   A brighter border than the menu so the nested surface reads as
@@ -68,9 +68,9 @@
       color-mix(in oklab, var(--dropdown-menu-color) 35%, transparent); */
 
     /* ── Items ────────────────────────────────────────────────── */
-    /* --dropdown-item-padding: 0.25rem 0.5rem;
+    /* --dropdown-item-padding: 0.25em 0.5em;
     --dropdown-item-border-radius: 0.5rem;
-    --dropdown-item-gap: 0.5rem;
+    --dropdown-item-gap: 0.5em;
     --dropdown-item-hover-background: oklch(from var(--dropdown-menu-color) l c h / 0.1);
     --dropdown-item-hover-color: var(--color-surface); */
 

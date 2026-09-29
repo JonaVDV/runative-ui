@@ -68,15 +68,15 @@
 <style>
   .card {
     --_card-background: var(--card-background, var(--color-surface-raised));
-    --_card-gap: var(--card-gap, 1rem);
+    --_card-gap: var(--card-gap, 1em);
     --_card-border: var(
       --card-border,
       var(--card-border-width, 1px) solid var(--card-border-color, var(--color-border))
     );
     /* --card-padding is a single length that seeds both axes; override an axis
 		   with --card-padding-inline / --card-padding-block. */
-    --_card-pad-inline: var(--card-padding-inline, var(--card-padding, 1rem));
-    --_card-pad-block: var(--card-padding-block, var(--card-padding, 1rem));
+    --_card-pad-inline: var(--card-padding-inline, var(--card-padding, 1em));
+    --_card-pad-block: var(--card-padding-block, var(--card-padding, 1em));
     --_card-max-width: var(--card-max-width, 100%);
     --_card-border-radius: var(--card-border-radius, 0.5rem);
 

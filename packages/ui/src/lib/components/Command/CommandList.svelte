@@ -11,7 +11,7 @@
 <style>
   .command-list {
     --_command-list-max-height: var(--command-list-max-height, 22rem);
-    --_command-list-padding: var(--command-list-padding, 0.25rem);
+    --_command-list-padding: var(--command-list-padding, 0.25em);
 
     display: grid;
     list-style: none;

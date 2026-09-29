@@ -55,9 +55,9 @@
 
 <style>
   .command-item {
-    --_command-item-padding: var(--command-item-padding, 0.5rem 0.75rem);
+    --_command-item-padding: var(--command-item-padding, 0.5em 0.75em);
     --_command-item-border-radius: var(--command-item-border-radius, 0.375rem);
-    --_command-item-gap: var(--command-item-gap, 0.5rem);
+    --_command-item-gap: var(--command-item-gap, 0.5em);
 
     position: relative;
     display: flex;

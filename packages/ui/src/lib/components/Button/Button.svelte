@@ -46,7 +46,7 @@
   .button[data-variant] {
     --_button-font-size: var(--button-font-size, 1rem);
     --_button-font-weight: var(--button-font-weight, 600);
-    --_button-padding: var(--button-padding, 0.75rem 1.5rem);
+    --_button-padding: var(--button-padding, 0.75em 1.5em);
     --_button-border-radius: var(--button-border-radius);
     --_button-letter-spacing: var(--button-letter-spacing, 0.1ch);
 

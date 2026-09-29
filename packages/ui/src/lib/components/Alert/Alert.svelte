@@ -87,7 +87,7 @@
 
   .alert-actions {
     display: flex;
-    gap: var(--alert-actions-gap, 0.5rem);
+    gap: var(--alert-actions-gap, 0.5em);
     align-items: center;
   }
 </style>

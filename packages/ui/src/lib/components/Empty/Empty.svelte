@@ -24,8 +24,8 @@
 <style>
   .empty {
     /** --- Public Styling API --- */
-    --_empty-padding: var(--empty-padding, 3rem 1.5rem);
-    --_empty-gap: var(--empty-gap, 0.5rem);
+    --_empty-padding: var(--empty-padding, 3em 1.5em);
+    --_empty-gap: var(--empty-gap, 0.5em);
     --_empty-color: var(--empty-color, inherit);
     --_empty-media-size: var(--empty-media-size, 2.5rem);
     --_empty-media-color: var(--empty-media-color, var(--color-text-muted));

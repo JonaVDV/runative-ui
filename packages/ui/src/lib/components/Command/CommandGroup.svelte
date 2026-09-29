@@ -47,8 +47,8 @@
   }
 
   li {
-    --_command-group-gap: var(--command-group-gap, 0.5rem);
-    --_command-group-padding: var(--command-group-padding, 0.25rem);
+    --_command-group-gap: var(--command-group-gap, 0.5em);
+    --_command-group-padding: var(--command-group-padding, 0.25em);
     display: grid;
     gap: var(--_command-group-gap);
     list-style: none;

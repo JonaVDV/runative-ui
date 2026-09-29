@@ -34,8 +34,8 @@
 <style>
   .combobox-group-wrapper {
     display: grid;
-    gap: var(--combobox-group-gap, 0.25rem);
-    padding: var(--combobox-group-padding, 0.25rem 0);
+    gap: var(--combobox-group-gap, 0.25em);
+    padding: var(--combobox-group-padding, 0.25em 0);
     list-style: none;
 
     &[hidden] {
@@ -44,9 +44,9 @@
   }
 
   .combobox-group-label {
-    padding: var(--combobox-group-label-padding, 0 0.75rem);
+    padding: var(--combobox-group-label-padding, 0 0.75em);
     color: var(--combobox-group-label-color, color-mix(in oklch, currentColor 70%, transparent));
-    font-size: var(--combobox-group-label-font-size, var(--fs-300, 0.75rem));
+    font-size: var(--combobox-group-label-font-size, var(--fs-300, 0.875em));
     font-weight: var(--combobox-group-label-font-weight, var(--fw-medium, 500));
   }
 

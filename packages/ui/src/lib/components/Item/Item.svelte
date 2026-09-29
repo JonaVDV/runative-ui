@@ -55,12 +55,12 @@
   [data-component="item"] {
     --_item-background: var(--item-background, transparent);
     --_item-background-base: var(--item-background, transparent);
-    --_item-padding: var(--item-padding, 0.5rem 1rem);
+    --_item-padding: var(--item-padding, 0.5em 1em);
     --_item-border-radius: var(--item-border-radius, 0.5rem);
     --_item-border-width: var(--item-border-width, 0px);
     --_item-border-color: var(--item-border-color, var(--color-border));
     --_item-color: var(--item-color, currentColor);
-    --_item-gap: var(--item-gap, 0.5rem);
+    --_item-gap: var(--item-gap, 0.5em);
     --_item-media-size: var(--item-media-size, 4rem);
 
     /* oklch delta defaults — tunable per variant (layer 2). oklch lightness is 0–1. */
@@ -68,7 +68,7 @@
     --_item-active-l: var(--item-active-l, 0.04);
 
     --_flex-container-width: 100%;
-    --flow-spacer: var(--_item-gap, 0.5rem);
+    --flow-spacer: var(--_item-gap, 0.5em);
     background: var(--_item-background);
     color: var(--_item-color);
     padding: var(--_item-padding);

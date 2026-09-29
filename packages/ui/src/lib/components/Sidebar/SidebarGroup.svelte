@@ -97,10 +97,10 @@
 <style>
   .sidebar-group {
     /* --- User settings --- */
-    --_sidebar-group-title-gap: var(--sidebar-group-title-gap, 0.25rem);
+    --_sidebar-group-title-gap: var(--sidebar-group-title-gap, 0.25em);
     --_sidebar-group-inset: var(--sidebar-group-inset, -0.25rem);
-    --_sidebar-group-padding-block: var(--sidebar-group-padding-block, 0.5rem);
-    --_sidebar-group-padding-inline: var(--sidebar-group-padding-inline, 0.5rem);
+    --_sidebar-group-padding-block: var(--sidebar-group-padding-block, 0.5em);
+    --_sidebar-group-padding-inline: var(--sidebar-group-padding-inline, 0.5em);
     --_sidebar-group-gap: var(--sidebar-group-gap, 0em);
     --_sidebar-group-icon-size: var(--sidebar-group-icon-size, 1rem);
     --_sidebar-group-font-size: var(--sidebar-group-font-size, 0.875rem);
@@ -121,7 +121,7 @@
     --_centered-inline: calc(
       (
           var(--sidebar-icons-only-width, 3rem) - 2 *
-            var(--_sidebar-section-padding-inline, 0.5rem) - var(--_sidebar-group-icon-size)
+            var(--_sidebar-section-padding-inline, 0.5em) - var(--_sidebar-group-icon-size)
         ) /
         2
     );

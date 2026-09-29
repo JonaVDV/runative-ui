@@ -32,7 +32,7 @@
  *
  *   -- Spacing & shape
  *   --badge-padding: 0.25em 0.75em;
- *   --badge-gap: 0.25rem;
+ *   --badge-gap: 0.25em;
  *   --badge-border-radius: 100vw;      (100vw = pill; 4px = square)
  * }
  */

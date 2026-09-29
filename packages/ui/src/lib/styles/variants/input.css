@@ -36,9 +36,9 @@
  * --input-border-valid-color: var(--color-success);   (green)
  *
  * -- Spacing
- * --input-padding: 0.5rem 0.75rem;       (shorthand — overrides block/inline)
- * --input-padding-block: 0.5rem;
- * --input-padding-inline: 0.75rem;
+ * --input-padding: 0.5em 0.75em;       (shorthand — overrides block/inline)
+ * --input-padding-block: 0.5em;
+ * --input-padding-inline: 0.75em;
  *
  * -- Text
  * --input-text-color: var(--color-text);

@@ -61,7 +61,7 @@ However, this should either be used sparingly or not at all since it can have
 <style>
   details {
     /* --- Private Scoped Props --- */
-    --_accordion-padding: var(--accordion-padding, 1rem);
+    --_accordion-padding: var(--accordion-padding, 1em);
     --_accordion-border-radius: var(--accordion-border-radius, 0.5rem);
     --_accordion-background: var(--accordion-background, var(--color-surface));
     --_accordion-border-color: var(--accordion-border-color, var(--color-surface-muted));

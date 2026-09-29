@@ -77,7 +77,7 @@
     --popover-color="var(--dropdown-submenu-color, var(--dropdown-menu-color, var(--color-surface)))"
     --popover-border="var(--dropdown-submenu-border, var(--dropdown-menu-border, 1px solid color-mix(in oklab, var(--dropdown-menu-color, var(--color-surface)) 35%, transparent)))"
     --popover-border-radius="var(--dropdown-submenu-border-radius, var(--dropdown-menu-border-radius, 1rem))"
-    --popover-padding="var(--dropdown-submenu-padding, var(--dropdown-menu-padding, 0.5rem))"
+    --popover-padding="var(--dropdown-submenu-padding, var(--dropdown-menu-padding, 0.5em))"
   >
     {#snippet trigger({ props })}
       <button
@@ -126,7 +126,7 @@
   li {
     /* Shares the same public API as dropdown-item, so a single consumer
 		   override (e.g. --dropdown-item-hover-background) themes both. */
-    --_dropdown-item-padding: var(--dropdown-item-padding, 0.5rem);
+    --_dropdown-item-padding: var(--dropdown-item-padding, 0.5em);
     --_dropdown-item-border-radius: var(--dropdown-item-border-radius, 0.5rem);
     --_dropdown-item-background: var(--dropdown-item-background, transparent);
     --_dropdown-item-color: var(--dropdown-item-color, inherit);

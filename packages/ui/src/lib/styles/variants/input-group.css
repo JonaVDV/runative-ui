@@ -18,7 +18,7 @@
     /* --input-group-addon-background: transparent; */
     /* --input-group-border-color: var(--input-border-color, var(--color-border)); */
     /* --input-group-border-width: var(--input-border-width, 1px); */
-    /* --input-group-padding: var(--input-padding, 0.25rem 0.75rem); */
+    /* --input-group-padding: var(--input-padding, 0.25em 0.75em); */
 
     /* -- Inherited from Input (see styles/variants/input.css for the full set) */
     /* --input-border-radius: 0.8rem; */

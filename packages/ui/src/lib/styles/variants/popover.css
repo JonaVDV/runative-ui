@@ -32,7 +32,7 @@
     --popover-color: var(--color-text) 000;
     --popover-border: none;
     --popover-border-radius: 1rem;
-    --popover-padding: 0.5rem;
+    --popover-padding: 0.5em;
     --popover-width: auto;
 
     --popover-offset: 0px;

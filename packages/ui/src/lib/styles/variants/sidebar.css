@@ -32,15 +32,15 @@
     /* --overlay-opacity: ...;              (no default) */
 
     /* -- Header */
-    /* --sidebar-header-padding-block: 0.5rem; */
-    /* --sidebar-header-padding-inline: 0.5rem; */
+    /* --sidebar-header-padding-block: 0.5em; */
+    /* --sidebar-header-padding-inline: 0.5em; */
     /* --sidebar-header-border-width: 1px; */
     /* --sidebar-header-border-color: ...;  (no default) */
 
     /* -- Section */
-    /* --sidebar-section-gap: 0.25rem; */
-    /* --sidebar-section-padding-block: 0.75rem; */
-    /* --sidebar-section-padding-inline: 0.5rem; */
+    /* --sidebar-section-gap: 0.25em; */
+    /* --sidebar-section-padding-block: 0.75em; */
+    /* --sidebar-section-padding-inline: 0.5em; */
     /* --sidebar-section-label-color: var(--color-text-muted); */
     /* --sidebar-section-label-size: 0.6875rem; */
     /* --sidebar-section-label-weight: 600; */
@@ -52,10 +52,10 @@
     /* --sidebar-group-border-width: 1px; */
     /* --sidebar-group-border: solid; */
     /* --sidebar-group-border-radius: 0.75rem; */
-    /* --sidebar-group-padding-block: 0.5rem; */
-    /* --sidebar-group-padding-inline: 0.5rem; */
+    /* --sidebar-group-padding-block: 0.5em; */
+    /* --sidebar-group-padding-inline: 0.5em; */
     /* --sidebar-group-gap: 0em; */
-    /* --sidebar-group-title-gap: 0.25rem; */
+    /* --sidebar-group-title-gap: 0.25em; */
     /* --sidebar-group-font-size: 0.875rem; */
     /* --sidebar-group-icon-size: 1rem; */
     /* --sidebar-group-inset: -0.25rem; */
@@ -68,15 +68,15 @@
     /* --sidebar-item-active-background: ...;  (no default) */
     /* --sidebar-item-active-color: ...;       (no default) */
     /* --sidebar-item-border-radius: 0.75rem; */
-    /* --sidebar-item-padding-block: 0.5rem; */
-    /* --sidebar-item-padding-inline: 0.5rem; */
-    /* --sidebar-item-gap: 0.75rem; */
+    /* --sidebar-item-padding-block: 0.5em; */
+    /* --sidebar-item-padding-inline: 0.5em; */
+    /* --sidebar-item-gap: 0.75em; */
     /* --sidebar-item-font-size: 0.875rem; */
     /* --sidebar-item-icon-size: 1rem; */
 
     /* -- Footer */
-    /* --sidebar-footer-padding-block: 0.5rem; */
-    /* --sidebar-footer-padding-inline: 0.5rem; */
+    /* --sidebar-footer-padding-block: 0.5em; */
+    /* --sidebar-footer-padding-inline: 0.5em; */
     /* --sidebar-footer-border-width: 0px; */
     /* --sidebar-footer-border-color: transparent; */
   }

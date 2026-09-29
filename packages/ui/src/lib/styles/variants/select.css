@@ -45,14 +45,14 @@
  * -- Button spacing  (four sides, individually settable — the picker icon
  *    claims its own strip on top of the inline-end value, so the gap between
  *    the label and the chevron stays what you asked for)
- * --select-padding-block-start: 0.5rem;
- * --select-padding-block-end: 0.5rem;
- * --select-padding-inline-start: 0.75rem;
- * --select-padding-inline-end: 0.75rem;
+ * --select-padding-block-start: 0.5em;
+ * --select-padding-block-end: 0.5em;
+ * --select-padding-inline-start: 0.75em;
+ * --select-padding-inline-end: 0.75em;
  *
  * -- Picker icon (the chevron)
  * --select-picker-icon-size: 1rem;
- * --select-picker-icon-gap: 0.25rem;     space between label and chevron
+ * --select-picker-icon-gap: 0.25em;     space between label and chevron
  * --select-picker-icon-color: currentColor;
  *
  * ──────────────── customisable select only (appearance: base-select) ────────
@@ -62,7 +62,7 @@
  * --select-picker-color: <button color>;
  * --select-picker-border-color: <button border color>;
  * --select-picker-border-radius: <button border radius>;
- * --select-picker-padding: 0.25rem;
+ * --select-picker-padding: 0.25em;
  * --select-picker-max-height: 18rem;      before the list scrolls
  * --select-picker-min-width: anchor-size(width);   never narrower than the button
  * --select-picker-width: auto;            set to anchor-size(width) to pin the
@@ -70,9 +70,9 @@
  * --select-picker-shadow: 0 8px 24px oklch(0% 0 0 / 0.12);
  *
  * -- Options
- * --select-option-padding: 0.375rem 0.5rem;
+ * --select-option-padding: 0.375em 0.5em;
  * --select-option-border-radius: calc(<button border radius> - 2px);
- * --select-option-gap: 0.5rem;            between label and checkmark
+ * --select-option-gap: 0.5em;            between label and checkmark
  * --select-option-hover-background: var(--color-surface-muted);
  * --select-option-hover-color: inherit;
  * --select-option-checked-background: transparent;

@@ -34,7 +34,7 @@
  * --textarea-border-valid-color: var(--input-border-valid-color);
  *
  * -- Spacing (falls back to --input-padding)
- * --textarea-padding: var(--input-padding, 0.5rem 0.75rem);
+ * --textarea-padding: var(--input-padding, 0.5em 0.75em);
  *
  * -- Text (falls back to --input-text-color)
  * --textarea-text-color: var(--input-text-color, currentColor);

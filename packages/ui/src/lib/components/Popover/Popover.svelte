@@ -121,8 +121,8 @@
     --_popover-color: var(--popover-color, var(--color-text));
     --_popover-border: var(--popover-border, none);
     --_popover-border-radius: var(--popover-border-radius, 1rem);
-    --_popover-padding: var(--popover-padding, 0.5rem);
-    --_popover-inline-padding: var(--popover-inline-padding, 0.5rem);
+    --_popover-padding: var(--popover-padding, 0.5em);
+    --_popover-inline-padding: var(--popover-inline-padding, 0.5em);
     --_popover-width: var(--popover-width, auto);
 
     /* Track knobs for a `.layout` grid nested inside the popover (e.g. dropdown

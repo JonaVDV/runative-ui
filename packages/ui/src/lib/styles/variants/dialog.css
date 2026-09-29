@@ -17,7 +17,7 @@
     /* -- Surface */
     /* --dialog-background: var(--color-surface); */
     /* --dialog-color: inherit; */
-    /* --dialog-padding: 1.5rem;            (base padding all sections inherit) */
+    /* --dialog-padding: 1.5em;            (base padding all sections inherit) */
     /* --dialog-spacing: 0;                 (gap between sections; padding owns spacing) */
     /* --dialog-border-radius: 8px; */
     /* --dialog-border-width: 1px; */
@@ -25,7 +25,7 @@
     /* --dialog-box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); */
     /* --dialog-max-width: 30rem; */
     /* --dialog-max-height: 90vh; */
-    /* --dialog-viewport-margin: 2rem;     (breathing room kept from the viewport edges) */
+    /* --dialog-viewport-margin: 2em;     (breathing room kept from the viewport edges) */
 
     /* -- Placement & entry animation (the Sheet component drives these to
 	      pin the panel to an edge and slide it in; defaults = centered fade) */
@@ -40,7 +40,7 @@
     /* --dialog-header-color: inherit; */
     /* --dialog-header-padding: var(--dialog-padding); */
     /* --dialog-header-border-bottom: none; */
-    /* --dialog-header-gap: 0.5rem; */
+    /* --dialog-header-gap: 0.5em; */
     /* --dialog-header-align: center; */
 
     /* -- Content */
@@ -53,11 +53,11 @@
     /* --dialog-footer-color: inherit; */
     /* --dialog-footer-padding: var(--dialog-padding); */
     /* --dialog-footer-border-top: none; */
-    /* --dialog-footer-gap: 0.75rem; */
+    /* --dialog-footer-gap: 0.75em; */
     /* --dialog-footer-justify: flex-end; */
 
     /* -- Close button */
-    /* --dialog-close-margin: 0.5rem; */
+    /* --dialog-close-margin: 0.5em; */
 
     /* -- Backdrop */
     /* --dialog-backdrop-background: hsl(0 0% 0% / 0.5); */

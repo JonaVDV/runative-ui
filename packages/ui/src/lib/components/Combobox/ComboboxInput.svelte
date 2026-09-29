@@ -101,12 +101,12 @@
   }
 
   .combobox-input {
-    --_combobox-chip-gap: var(--combobox-chip-gap, 0.25rem);
-    --_combobox-chips-padding: var(--combobox-chips-padding, 0.25rem);
+    --_combobox-chip-gap: var(--combobox-chip-gap, 0.25em);
+    --_combobox-chips-padding: var(--combobox-chips-padding, 0.25em);
     --_combobox-input-min-width: var(--combobox-input-min-width, 10ch);
 
     /* the group hands its padding to the input; we want it on .chips instead */
-    --input-group-padding: var(--combobox-input-padding, 0.25rem 0.5rem);
+    --input-group-padding: var(--combobox-input-padding, 0.25em 0.5em);
 
     max-width: var(--combobox-max-width, 20rem);
     flex: 1;

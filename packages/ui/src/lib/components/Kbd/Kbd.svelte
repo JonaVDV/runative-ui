@@ -19,7 +19,7 @@
 
 <style>
   kbd {
-    --_kbd-padding: var(--kbd-padding, 0.25rem 0.5rem);
+    --_kbd-padding: var(--kbd-padding, 0.25em 0.5em);
     --_kbd-background: var(--kbd-background, var(--color-text));
     --_kbd-color: var(--kbd-color, color-mix(in oklch, var(--color-surface) 40%, transparent));
     --_kbd-border-radius: var(--kbd-border-radius, 0.375rem);

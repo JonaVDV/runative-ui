@@ -52,10 +52,10 @@
 
 <style>
   .sidebar-section {
-    --_sidebar-section-padding-inline: var(--sidebar-section-padding-inline, 0.5rem);
+    --_sidebar-section-padding-inline: var(--sidebar-section-padding-inline, 0.5em);
     display: grid;
-    gap: var(--sidebar-section-gap, 0.25rem);
-    padding-block: var(--sidebar-section-padding-block, 0.75rem);
+    gap: var(--sidebar-section-gap, 0.25em);
+    padding-block: var(--sidebar-section-padding-block, 0.75em);
     /*
 		 * Same gate as SidebarItem: collapses inline padding to zero at
 		 * icon-rail width, preserving user-set value when expanded.

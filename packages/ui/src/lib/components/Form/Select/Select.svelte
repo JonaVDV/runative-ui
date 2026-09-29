@@ -75,14 +75,14 @@ it degrades to a native select with a painted-on chevron. Theme it with the
 
     /* padding — four sides, so the picker icon can claim its own strip on top
        of whatever inline-end padding the consumer asked for */
-    --_select-padding-block-start: var(--select-padding-block-start, 0.5rem);
-    --_select-padding-block-end: var(--select-padding-block-end, 0.5rem);
-    --_select-padding-inline-start: var(--select-padding-inline-start, 0.75rem);
-    --_select-padding-inline-end: var(--select-padding-inline-end, 0.75rem);
+    --_select-padding-block-start: var(--select-padding-block-start, 0.5em);
+    --_select-padding-block-end: var(--select-padding-block-end, 0.5em);
+    --_select-padding-inline-start: var(--select-padding-inline-start, 0.75em);
+    --_select-padding-inline-end: var(--select-padding-inline-end, 0.75em);
 
     /* picker icon */
     --_select-picker-icon-size: var(--select-picker-icon-size, 1rem);
-    --_select-picker-icon-gap: var(--select-picker-icon-gap, 0.25rem);
+    --_select-picker-icon-gap: var(--select-picker-icon-gap, 0.25em);
     --_select-picker-icon-color: var(--select-picker-icon-color, currentColor);
 
     /* focus */
@@ -155,7 +155,7 @@ it degrades to a native select with a painted-on chevron. Theme it with the
       inset-block-start: 50%;
       /* The svg is a sibling of the select, so it cannot read the --_select-*
          privates declared on it — use the public vars with the same defaults. */
-      inset-inline-end: var(--select-padding-inline-end, 0.75rem);
+      inset-inline-end: var(--select-padding-inline-end, 0.75em);
       width: var(--select-picker-icon-size, 1rem);
       height: var(--select-picker-icon-size, 1rem);
       color: var(--select-picker-icon-color, currentColor);
@@ -186,8 +186,8 @@ it degrades to a native select with a painted-on chevron. Theme it with the
         --select-picker-border-radius,
         var(--_select-border-radius)
       );
-      --_select-picker-padding: var(--select-picker-padding, 0.25rem);
-      --_select-picker-gap: var(--select-picker-gap, 0.25rem);
+      --_select-picker-padding: var(--select-picker-padding, 0.25em);
+      --_select-picker-gap: var(--select-picker-gap, 0.25em);
       --_select-picker-max-height: var(--select-picker-max-height, 18rem);
       /* The picker is anchored to the select, so anchor-size() can pin it to
          the button's width instead of letting it sprawl wider. */
@@ -196,12 +196,12 @@ it degrades to a native select with a painted-on chevron. Theme it with the
       --_select-picker-shadow: var(--select-picker-shadow, 0 8px 24px oklch(0% 0 0 / 0.12));
 
       /* options */
-      --_select-option-padding: var(--select-option-padding, 0.375rem 0.5rem);
+      --_select-option-padding: var(--select-option-padding, 0.375em 0.5em);
       --_select-option-border-radius: var(
         --select-option-border-radius,
         calc(var(--_select-border-radius) - 2px)
       );
-      --_select-option-gap: var(--select-option-gap, 0.5rem);
+      --_select-option-gap: var(--select-option-gap, 0.5em);
       --_select-option-hover-background: var(
         --select-option-hover-background,
         var(--color-surface-muted)

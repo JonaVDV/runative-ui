@@ -38,7 +38,7 @@
 
 <style>
   button {
-    --_tab-trigger-padding: var(--tab-trigger-padding, 0.25rem 1rem);
+    --_tab-trigger-padding: var(--tab-trigger-padding, 0.25em 1em);
     --_tab-trigger-border-radius: var(--tab-trigger-border-radius, 100vw);
     --_tab-trigger-border-width: var(--tab-trigger-border-width, 0px);
     --_tab-trigger-border-color: var(--tab-trigger-border-color, var(--color-border));

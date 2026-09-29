@@ -8,7 +8,7 @@
 
 <style>
   .button-group {
-    --flex-gap: var(--button-group-gap, 0rem);
+    --flex-gap: var(--button-group-gap, 0em);
 
     --button-border-radius: var(--button-group-border-radius, 0.5rem);
   }

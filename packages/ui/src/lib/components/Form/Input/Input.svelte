@@ -48,8 +48,8 @@ A text input field for forms. This component encapsulates the styling and behavi
     --_input-focus-outline-color: var(--input-focus-outline-color, var(--color-outline));
 
     /* padding */
-    --_input-padding-block: var(--input-padding-block, 0.5rem);
-    --_input-padding-inline: var(--input-padding-inline, 0.75rem);
+    --_input-padding-block: var(--input-padding-block, 0.5em);
+    --_input-padding-inline: var(--input-padding-inline, 0.75em);
     --_input-padding: var(
       --input-padding,
       var(--_input-padding-block) var(--_input-padding-inline)

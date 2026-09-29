@@ -31,7 +31,7 @@
   }
 
   .table {
-    --_table-cell-padding: var(--table-cell-padding, 0.75rem);
+    --_table-cell-padding: var(--table-cell-padding, 0.75em);
     --_table-cell-border-width: var(--table-cell-border-width, 0px);
     --_table-row-selected-background: var(
       --table-row-selected-background,

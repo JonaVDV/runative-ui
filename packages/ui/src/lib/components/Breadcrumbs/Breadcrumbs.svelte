@@ -16,7 +16,7 @@
 
 <style>
   .breadcrumbs {
-    --_breadcrumbs-gap: var(--breadcrumbs-gap, 0.5rem);
+    --_breadcrumbs-gap: var(--breadcrumbs-gap, 0.5em);
     --_breadcrumbs-color: var(--breadcrumbs-color, var(--color-text-muted));
     --_breadcrumbs-separator: var(--breadcrumbs-separator, "/");
     display: block;

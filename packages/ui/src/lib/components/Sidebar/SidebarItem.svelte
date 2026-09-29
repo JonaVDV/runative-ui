@@ -57,9 +57,9 @@
 
 <style>
   li {
-    --_sidebar-item-padding-block: var(--sidebar-item-padding-block, 0.5rem);
-    --_sidebar-item-padding-inline: var(--sidebar-item-padding-inline, 0.5rem);
-    --_sidebar-item-gap: var(--sidebar-item-gap, 0.75rem);
+    --_sidebar-item-padding-block: var(--sidebar-item-padding-block, 0.5em);
+    --_sidebar-item-padding-inline: var(--sidebar-item-padding-inline, 0.5em);
+    --_sidebar-item-gap: var(--sidebar-item-gap, 0.75em);
     --_sidebar-item-icon-size: var(--sidebar-item-icon-size, 1rem);
     --_sidebar-item-border-radius: var(--sidebar-item-border-radius, 0.75rem);
     --_sidebar-item-font-size: var(--sidebar-item-font-size, 0.875rem);
