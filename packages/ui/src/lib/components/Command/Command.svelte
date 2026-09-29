@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import { setCommandGroupContext, CommandState } from "./command.svelte";
+  import { setCommandGroupContext, CommandState } from "./command.svelte.js";
   import Spinner from "$lib/components/Form/Spinner/Spinner.svelte";
 
   const commandState = CommandState.create();

@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import type { HTMLButtonAttributes } from "svelte/elements";
-  import { getTabsState } from "./tabs.svelte";
+  import { getTabsState } from "./tabs.svelte.js";
 
   interface TabTriggerProps extends HTMLButtonAttributes {
     children?: Snippet;

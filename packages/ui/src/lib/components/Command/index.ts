@@ -5,4 +5,4 @@ export { default as Input } from "./CommandInput.svelte";
 export { default as Dialog } from "./CommandDialog.svelte";
 export { default as List } from "./CommandList.svelte";
 
-export { CommandState } from "./command.svelte";
+export { CommandState } from "./command.svelte.js";

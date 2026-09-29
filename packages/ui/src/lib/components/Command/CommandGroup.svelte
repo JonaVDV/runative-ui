@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import { setCommandGroupContext, CommandState } from "./command.svelte";
+  import { setCommandGroupContext, CommandState } from "./command.svelte.js";
 
   interface Props {
     children?: Snippet;

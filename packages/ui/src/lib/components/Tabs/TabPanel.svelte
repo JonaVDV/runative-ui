@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import { getTabsState } from "./tabs.svelte";
+  import { getTabsState } from "./tabs.svelte.js";
 
   interface TabPanelProps {
     children?: Snippet;

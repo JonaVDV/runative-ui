@@ -2,7 +2,7 @@
   import type { ComponentProps } from "svelte";
   import Popover from "../Popover/Popover.svelte";
   import { createAttachmentKey } from "svelte/attachments";
-  import { interestFor, interestTarget } from "$lib/utils/interest.svelte";
+  import { interestFor, interestTarget } from "$lib/utils/interest.svelte.js";
 
   interface HoverCardProps extends ComponentProps<typeof Popover> {
     delayEnd?: number;

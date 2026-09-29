@@ -1,6 +1,6 @@
 <script lang="ts">
   import Popover from "$lib/components/Popover/Popover.svelte";
-  import { interestFor, interestTarget } from "$lib/utils/interest.svelte";
+  import { interestFor, interestTarget } from "$lib/utils/interest.svelte.js";
   import type { ComponentProps, Snippet } from "svelte";
   import { createAttachmentKey } from "svelte/attachments";
   import type { HTMLButtonAttributes } from "svelte/elements";
