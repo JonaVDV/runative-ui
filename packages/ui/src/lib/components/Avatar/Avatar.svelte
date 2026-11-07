@@ -17,8 +17,14 @@
 
 <!-- this might look like an aria principles violation, but here it is necessary to have the "image" gracefully degrade when no JS is available -->
 <span class={["avatar grid-stack", className]} role="img" aria-label={alt} {...rest}>
-  {#if fallback}
-    <span class="avatar-fallback" aria-hidden="true">{@render fallback()}</span>
+  {#if alt}
+    <span class="avatar-fallback" aria-hidden="true">
+      {#if !fallback}
+        {alt}
+      {:else}
+        {@render fallback?.()}
+      {/if}
+    </span>
   {/if}
   {#if src}
     <span class="avatar-image" style="--_avatar-src: url({JSON.stringify(src)})"></span>
@@ -26,45 +32,47 @@
 </span>
 
 <style>
-  .avatar {
-    --_avatar-size: var(--avatar-size, 2.5rem);
-    --_avatar-radius: var(--avatar-radius, 50%);
-    --_avatar-border: var(--avatar-border, 0px);
-
-    inline-size: var(--_avatar-size);
-    block-size: var(--_avatar-size);
-    border: var(--_avatar-border);
-    border-radius: var(--_avatar-radius);
-    overflow: hidden;
-    flex-shrink: 0;
-    place-items: center;
-    font-size: calc(var(--_avatar-size) / 2.5);
-    user-select: none;
-  }
-
-  .avatar-fallback {
-    display: grid;
-    place-items: center;
-    inline-size: 100%;
-    block-size: 100%;
-    background: var(--avatar-fallback-background, var(--color-surface-muted));
-    color: var(--avatar-fallback-color, var(--color-text-muted));
-  }
-
-  .avatar-image {
-    background-image: var(--_avatar-src);
-    background-size: cover;
-    inline-size: 100%;
-    block-size: 100%;
-    background-position: center;
-    filter: var(--avatar-image-filter, none);
-  }
-
-  /* Forced colors strips background-image, so the photo layer is gone here:
-	   keep a visible boundary and let the fallback (or empty box) read as a shape. */
-  @media (forced-colors: active) {
+  @layer runative.components {
     .avatar {
-      border: 1px solid CanvasText;
+      --_avatar-size: var(--avatar-size, 2.5rem);
+      --_avatar-radius: var(--avatar-radius, 50%);
+      --_avatar-border: var(--avatar-border, 0px);
+
+      inline-size: var(--_avatar-size);
+      block-size: var(--_avatar-size);
+      border: var(--_avatar-border);
+      border-radius: var(--_avatar-radius);
+      overflow: hidden;
+      flex-shrink: 0;
+      place-items: center;
+      font-size: calc(var(--_avatar-size) / 2.5);
+      user-select: none;
+    }
+
+    .avatar-fallback {
+      display: grid;
+      place-items: center;
+      inline-size: 100%;
+      block-size: 100%;
+      background: var(--avatar-fallback-background, var(--color-surface-muted));
+      color: var(--avatar-fallback-color, var(--color-text-muted));
+    }
+
+    .avatar-image {
+      background-image: var(--_avatar-src);
+      background-size: cover;
+      inline-size: 100%;
+      block-size: 100%;
+      background-position: center;
+      filter: var(--avatar-image-filter, none);
+    }
+
+    /* Forced colors strips background-image, so the photo layer is gone here:
+  	   keep a visible boundary and let the fallback (or empty box) read as a shape. */
+    @media (forced-colors: active) {
+      .avatar {
+        border: 1px solid CanvasText;
+      }
     }
   }
 </style>

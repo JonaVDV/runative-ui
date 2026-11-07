@@ -22,17 +22,19 @@
 <hr aria-orientation={orientation} data-orientation={orientation} class={className} />
 
 <style>
-  hr {
-    margin-block: var(--separator-margin);
-    border: none;
-    border-block-start: var(--separator-thickness, 1px) solid
-      var(--separator-color, var(--color-text-muted));
-  }
+  @layer runative.components {
+    hr {
+      margin-block: var(--separator-margin);
+      border: none;
+      border-block-start: var(--separator-thickness, 1px) solid
+        var(--separator-color, var(--color-text-muted));
+    }
 
-  hr[data-orientation="vertical"] {
-    writing-mode: vertical-rl;
-    /* This is a fix to make sure that the seperator stretches to the full height of its container. */
-    /*  This will eventually be replaced with height: stretch; once that is supported in all browsers. */
-    height: 100%;
+    hr[data-orientation="vertical"] {
+      writing-mode: vertical-rl;
+      /* This is a fix to make sure that the seperator stretches to the full height of its container. */
+      /*  This will eventually be replaced with height: stretch; once that is supported in all browsers. */
+      height: 100%;
+    }
   }
 </style>

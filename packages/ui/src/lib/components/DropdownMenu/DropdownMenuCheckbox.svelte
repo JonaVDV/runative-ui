@@ -39,66 +39,68 @@
 </DropdownItem>
 
 <style>
-  label {
-    --_flex-container-width: 100%;
-    cursor: pointer;
-    flex-grow: 1;
-  }
-
-  /* Visually-hidden native checkbox — browser still owns checked state and keyboard toggling. */
-  input[type="checkbox"] {
-    position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
-    pointer-events: none;
-  }
-
-  .dropdown-checkbox-indicator {
-    --_dropdown-checkbox-size: var(--dropdown-checkbox-size, 1em);
-    --_dropdown-checkbox-color: var(--dropdown-checkbox-color, inherit);
-    --_dropdown-checkbox-check-color: var(--dropdown-checkbox-check-color, currentColor);
-    --_dropdown-checkbox-border: var(--dropdown-checkbox-border, 1.5px solid currentColor);
-    --_dropdown-checkbox-radius: var(--dropdown-checkbox-radius, 0.25em);
-    --_dropdown-checkbox-check-width: var(--dropdown-checkbox-check-width, 0.55em);
-    --_dropdown-checkbox-check-height: var(--dropdown-checkbox-check-height, 0.3em);
-    --_dropdown-checkbox-check-thickness: var(--dropdown-checkbox-check-thickness, 2px);
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: var(--_dropdown-checkbox-size);
-    aspect-ratio: 1/1;
-    border: var(--_dropdown-checkbox-border);
-    border-radius: var(--_dropdown-checkbox-radius);
-
-    /* Checkmark drawn as a CSS pseudo-element — no icon dependency */
-    &::after {
-      content: "";
-      display: block;
-      width: var(--_dropdown-checkbox-check-width);
-      height: var(--_dropdown-checkbox-check-height);
-      border-left: var(--_dropdown-checkbox-check-thickness) solid transparent;
-      border-bottom: var(--_dropdown-checkbox-check-thickness) solid transparent;
-      transform: rotate(-45deg) translateY(-0.1em);
-      opacity: 0;
-      transition: opacity 0.1s;
+  @layer runative.components {
+    label {
+      --_flex-container-width: 100%;
+      cursor: pointer;
+      flex-grow: 1;
     }
-  }
 
-  /*
-	 * The <li> is owned by DropdownItem so we need :global to reach it.
-	 * .dropdown-checkbox-indicator has a scoped hash, so this only targets
-	 * indicators rendered by this component — no unintended side-effects.
-	 */
-  :global(li:has(input[type="checkbox"]:checked)) {
+    /* Visually-hidden native checkbox — browser still owns checked state and keyboard toggling. */
+    input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
     .dropdown-checkbox-indicator {
-      background-color: var(--_dropdown-checkbox-color);
+      --_dropdown-checkbox-size: var(--dropdown-checkbox-size, 1em);
+      --_dropdown-checkbox-color: var(--dropdown-checkbox-color, inherit);
+      --_dropdown-checkbox-check-color: var(--dropdown-checkbox-check-color, currentColor);
+      --_dropdown-checkbox-border: var(--dropdown-checkbox-border, 1.5px solid currentColor);
+      --_dropdown-checkbox-radius: var(--dropdown-checkbox-radius, 0.25em);
+      --_dropdown-checkbox-check-width: var(--dropdown-checkbox-check-width, 0.55em);
+      --_dropdown-checkbox-check-height: var(--dropdown-checkbox-check-height, 0.3em);
+      --_dropdown-checkbox-check-thickness: var(--dropdown-checkbox-check-thickness, 2px);
 
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: var(--_dropdown-checkbox-size);
+      aspect-ratio: 1/1;
+      border: var(--_dropdown-checkbox-border);
+      border-radius: var(--_dropdown-checkbox-radius);
+
+      /* Checkmark drawn as a CSS pseudo-element — no icon dependency */
       &::after {
-        border-color: var(--_dropdown-checkbox-check-color);
-        opacity: 1;
+        content: "";
+        display: block;
+        width: var(--_dropdown-checkbox-check-width);
+        height: var(--_dropdown-checkbox-check-height);
+        border-left: var(--_dropdown-checkbox-check-thickness) solid transparent;
+        border-bottom: var(--_dropdown-checkbox-check-thickness) solid transparent;
+        transform: rotate(-45deg) translateY(-0.1em);
+        opacity: 0;
+        transition: opacity 0.1s;
+      }
+    }
+
+    /*
+  	 * The <li> is owned by DropdownItem so we need :global to reach it.
+  	 * .dropdown-checkbox-indicator has a scoped hash, so this only targets
+  	 * indicators rendered by this component — no unintended side-effects.
+  	 */
+    :global(li:has(input[type="checkbox"]:checked)) {
+      .dropdown-checkbox-indicator {
+        background-color: var(--_dropdown-checkbox-color);
+
+        &::after {
+          border-color: var(--_dropdown-checkbox-check-color);
+          opacity: 1;
+        }
       }
     }
   }

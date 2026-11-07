@@ -1,4 +1,4 @@
-@layer components {
+@layer runative.components {
   /*
  * Badge variant definitions — consumer-owned.
  * Copy this file into your project and edit freely.
@@ -58,7 +58,7 @@
     --badge-color: var(--color-warning);
   }
 
-  [data-variant="error"] {
+  [data-variant="danger"] {
     --badge-color: var(--color-danger);
   }
 

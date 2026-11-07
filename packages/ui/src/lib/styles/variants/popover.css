@@ -1,4 +1,4 @@
-@layer components {
+@layer runative.components {
   /*
  * Popover theme — consumer-owned. Copy this file into your project and edit
  * freely. The :root block mirrors the component's built-in defaults, so
@@ -29,7 +29,7 @@
  */
   :root {
     --popover-background: var(--color-surface);
-    --popover-color: var(--color-text) 000;
+    --popover-color: var(--color-text);
     --popover-border: none;
     --popover-border-radius: 1rem;
     --popover-padding: 0.5em;

@@ -32,17 +32,19 @@
 </svelte:element>
 
 <style>
-  .heading {
-    /* Read public vars with a fallback; variants set them per size. Nothing is
-		   written to a public var here, so consumer overrides never leak. */
-    font-family: var(--heading-font-family, var(--ff-headings));
-    font-size: var(--heading-font-size, var(--fs-700, 3em));
-    font-weight: var(--heading-font-weight, var(--fw-bold));
-    line-height: var(--heading-line-height, 1.1);
-    letter-spacing: var(--heading-letter-spacing, normal);
-    text-transform: var(--heading-text-transform, none);
-    color: var(--heading-color, inherit);
-    text-wrap: var(--heading-text-wrap, balance);
-    margin: 0;
+  @layer runative.components {
+    .heading {
+      /* Read public vars with a fallback; variants set them per size. Nothing is
+  		   written to a public var here, so consumer overrides never leak. */
+      font-family: var(--heading-font-family, var(--ff-headings));
+      font-size: var(--heading-font-size, var(--fs-700, 3em));
+      font-weight: var(--heading-font-weight, var(--fw-bold));
+      line-height: var(--heading-line-height, 1.1);
+      letter-spacing: var(--heading-letter-spacing, normal);
+      text-transform: var(--heading-text-transform, none);
+      color: var(--heading-color, inherit);
+      text-wrap: var(--heading-text-wrap, balance);
+      margin: 0;
+    }
   }
 </style>

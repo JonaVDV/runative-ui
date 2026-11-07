@@ -59,69 +59,71 @@ However, this should either be used sparingly or not at all since it can have
 </details>
 
 <style>
-  details {
-    /* --- Private Scoped Props --- */
-    --_accordion-padding: var(--accordion-padding, 1em);
-    --_accordion-border-radius: var(--accordion-border-radius, 0.5rem);
-    --_accordion-background: var(--accordion-background, var(--color-surface));
-    --_accordion-border-color: var(--accordion-border-color, var(--color-surface-muted));
-    --_accordion-title-color: var(--accordion-title-color, inherit);
-    --_accordion-transition-duration: var(--accordion-transition-duration, 300ms);
-    --_accordion-transition-easing: var(--accordion-transition-easing, ease-in-out);
+  @layer runative.components {
+    details {
+      /* --- Private Scoped Props --- */
+      --_accordion-padding: var(--accordion-padding, 1em);
+      --_accordion-border-radius: var(--accordion-border-radius, 0.5rem);
+      --_accordion-background: var(--accordion-background, var(--color-surface));
+      --_accordion-border-color: var(--accordion-border-color, var(--color-surface-muted));
+      --_accordion-title-color: var(--accordion-title-color, inherit);
+      --_accordion-transition-duration: var(--accordion-transition-duration, 300ms);
+      --_accordion-transition-easing: var(--accordion-transition-easing, ease-in-out);
 
-    display: block;
-    border: 1px solid var(--_accordion-border-color);
-    background-color: var(--_accordion-background);
-    border-radius: var(--_accordion-border-radius);
-    overflow: hidden;
-    isolation: isolate;
+      display: block;
+      border: 1px solid var(--_accordion-border-color);
+      background-color: var(--_accordion-background);
+      border-radius: var(--_accordion-border-radius);
+      overflow: hidden;
+      isolation: isolate;
 
-    ::marker {
-      content: "";
-      display: none;
-    }
+      ::marker {
+        content: "";
+        display: none;
+      }
 
-    &[open] {
-      summary::after {
-        rotate: 180deg;
+      &[open] {
+        summary::after {
+          rotate: 180deg;
+        }
       }
     }
-  }
 
-  details::details-content {
-    block-size: 0;
-    transition:
-      block-size var(--_accordion-transition-duration) var(--_accordion-transition-easing),
-      content-visibility var(--_accordion-transition-duration) var(--_accordion-transition-easing);
-    transition-behavior: allow-discrete;
-  }
-
-  details:open::details-content {
-    block-size: auto;
-  }
-
-  summary {
-    padding: var(--_accordion-padding);
-    cursor: pointer;
-    font-weight: 600;
-    color: var(--_accordion-title-color);
-    list-style: none; /* Safari fix */
-    user-select: none;
-
-    &:hover {
-      background-color: oklch(from var(--_accordion-background) calc(l - 0.02) c h);
+    details::details-content {
+      block-size: 0;
+      transition:
+        block-size var(--_accordion-transition-duration) var(--_accordion-transition-easing),
+        content-visibility var(--_accordion-transition-duration) var(--_accordion-transition-easing);
+      transition-behavior: allow-discrete;
     }
 
-    &::after {
-      color: inherit;
-      content: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
-      display: flex;
-      transition: rotate var(--_accordion-transition-duration) var(--_accordion-transition-easing);
+    details:open::details-content {
+      block-size: auto;
     }
-  }
 
-  .accordion-content {
-    padding: var(--_accordion-padding);
-    padding-block-start: 0; /* Padding is owned by the summary/container */
+    summary {
+      padding: var(--_accordion-padding);
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--_accordion-title-color);
+      list-style: none; /* Safari fix */
+      user-select: none;
+
+      &:hover {
+        background-color: oklch(from var(--_accordion-background) calc(l - 0.02) c h);
+      }
+
+      &::after {
+        color: inherit;
+        content: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+        display: flex;
+        transition: rotate var(--_accordion-transition-duration) var(--_accordion-transition-easing);
+      }
+    }
+
+    .accordion-content {
+      padding: var(--_accordion-padding);
+      padding-block-start: 0; /* Padding is owned by the summary/container */
+    }
   }
 </style>

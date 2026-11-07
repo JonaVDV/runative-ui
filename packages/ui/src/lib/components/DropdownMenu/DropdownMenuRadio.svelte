@@ -39,60 +39,62 @@
 </DropdownItem>
 
 <style>
-  label {
-    --_flex-container-width: 100%;
-    cursor: pointer;
-    flex-grow: 1;
-  }
-
-  /* Visually-hidden native radio — browser still owns checked state and keyboard toggling. */
-  input[type="radio"] {
-    position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
-    pointer-events: none;
-  }
-
-  .dropdown-radio-indicator {
-    --_dropdown-radio-size: var(--dropdown-radio-size, 1em);
-    --_dropdown-radio-color: var(--dropdown-radio-color, currentColor);
-    --_dropdown-radio-border: var(--dropdown-radio-border, 1.5px solid currentColor);
-    --_dropdown-radio-radius: var(--dropdown-radio-radius, 50%);
-    --_dropdown-radio-dot-size: var(--dropdown-radio-dot-size, 0.45em);
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: var(--_dropdown-radio-size);
-    height: var(--_dropdown-radio-size);
-    border: var(--_dropdown-radio-border);
-    border-radius: var(--_dropdown-radio-radius);
-
-    /* Filled dot for selected state */
-    &::after {
-      content: "";
-      display: block;
-      width: var(--_dropdown-radio-dot-size);
-      height: var(--_dropdown-radio-dot-size);
-      border-radius: 50%;
-      background-color: transparent;
-      transition: background-color 0.1s;
+  @layer runative.components {
+    label {
+      --_flex-container-width: 100%;
+      cursor: pointer;
+      flex-grow: 1;
     }
-  }
 
-  /*
-	 * The <li> is owned by DropdownItem so we need :global to reach it.
-	 * .dropdown-radio-indicator has a scoped hash, so this only targets
-	 * indicators rendered by this component — no unintended side-effects.
-	 */
-  :global(li:has(input[type="radio"]:checked)) {
+    /* Visually-hidden native radio — browser still owns checked state and keyboard toggling. */
+    input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
     .dropdown-radio-indicator {
-      border-color: var(--_dropdown-radio-color);
+      --_dropdown-radio-size: var(--dropdown-radio-size, 1em);
+      --_dropdown-radio-color: var(--dropdown-radio-color, currentColor);
+      --_dropdown-radio-border: var(--dropdown-radio-border, 1.5px solid currentColor);
+      --_dropdown-radio-radius: var(--dropdown-radio-radius, 50%);
+      --_dropdown-radio-dot-size: var(--dropdown-radio-dot-size, 0.45em);
 
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: var(--_dropdown-radio-size);
+      height: var(--_dropdown-radio-size);
+      border: var(--_dropdown-radio-border);
+      border-radius: var(--_dropdown-radio-radius);
+
+      /* Filled dot for selected state */
       &::after {
-        background-color: var(--_dropdown-radio-color);
+        content: "";
+        display: block;
+        width: var(--_dropdown-radio-dot-size);
+        height: var(--_dropdown-radio-dot-size);
+        border-radius: 50%;
+        background-color: transparent;
+        transition: background-color 0.1s;
+      }
+    }
+
+    /*
+  	 * The <li> is owned by DropdownItem so we need :global to reach it.
+  	 * .dropdown-radio-indicator has a scoped hash, so this only targets
+  	 * indicators rendered by this component — no unintended side-effects.
+  	 */
+    :global(li:has(input[type="radio"]:checked)) {
+      .dropdown-radio-indicator {
+        border-color: var(--_dropdown-radio-color);
+
+        &::after {
+          background-color: var(--_dropdown-radio-color);
+        }
       }
     }
   }

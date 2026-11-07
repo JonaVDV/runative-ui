@@ -5,7 +5,7 @@
     size?: string | number;
   }
 
-  let { size }: Props = $props();
+  let { size = "1em" }: Props = $props();
 </script>
 
 <svg
@@ -22,19 +22,21 @@
 >
 
 <style>
-  .spinner {
-    stroke: var(--spinner-color, currentColor);
-    stroke-width: var(--spinner-stroke-width, 2);
-    aspect-ratio: 1;
-  }
-
-  @keyframes spin {
-    to {
-      rotate: 360deg;
+  @layer runative.components {
+    .spinner {
+      stroke: var(--spinner-color, currentColor);
+      stroke-width: var(--spinner-stroke-width, 2);
+      aspect-ratio: 1;
     }
-  }
 
-  .animate-spin {
-    animation: spin 1s linear infinite;
+    @keyframes spin {
+      to {
+        rotate: 360deg;
+      }
+    }
+
+    .animate-spin {
+      animation: spin 1s linear infinite;
+    }
   }
 </style>

@@ -6,7 +6,7 @@
     children?: Snippet;
     actions?: Snippet;
     ref?: HTMLElement | null;
-    variant?: "default" | "success" | "error" | "warning" | "info";
+    variant?: "default" | "success" | "danger" | "warning" | "info";
   }
 
   let {
@@ -18,9 +18,9 @@
     ...rest
   }: Props = $props();
 
-  // error/warning interrupt (assertive); other variants announce politely.
+  // danger/warning interrupt (assertive); other variants announce politely.
   const role = $derived(
-    roleProp ?? (variant === "error" || variant === "warning" ? "alert" : "status"),
+    roleProp ?? (variant === "danger" || variant === "warning" ? "alert" : "status"),
   );
   const ariaLive: Props["aria-live"] = $derived(role === "alert" ? "assertive" : "polite");
 </script>
@@ -36,58 +36,62 @@
 >
   {@render children?.()}
 
-  <div class="alert-actions">
-    {@render actions?.()}
-  </div>
+  {#if actions}
+    <div class="alert-actions">
+      {@render actions()}
+    </div>
+  {/if}
 </div>
 
 <style>
-  .alert {
-    --_alert-background: var(--alert-background, var(--color-surface-raised));
-    --_alert-border-radius: var(--alert-border-radius, 4px);
-    --_alert-padding: var(--alert-padding, 16px);
-    --_alert-gap: var(--alert-gap, 12px);
+  @layer runative.components {
+    .alert {
+      --_alert-background: var(--alert-background, var(--color-surface-raised));
+      --_alert-border-radius: var(--alert-border-radius, 4px);
+      --_alert-padding: var(--alert-padding, 16px);
+      --_alert-gap: var(--alert-gap, 12px);
 
-    background: var(--_alert-background);
-    color: var(--_alert-color, currentColor);
-    border: var(--alert-border-width, 1px) var(--alert-border-style, solid)
-      var(--_alert-border-color, currentColor);
-    border-radius: var(--_alert-border-radius);
-    padding: var(--_alert-padding);
-    display: inline-grid;
-    grid-auto-flow: column;
-    align-items: start;
-    width: fit-content;
-    gap: var(--_alert-gap);
-    max-inline-size: var(--alert-max-width, none);
-  }
+      background: var(--_alert-background);
+      color: var(--_alert-color, currentColor);
+      border: var(--alert-border-width, 1px) var(--alert-border-style, solid)
+        var(--_alert-border-color, currentColor);
+      border-radius: var(--_alert-border-radius);
+      padding: var(--_alert-padding);
+      display: inline-grid;
+      grid-auto-flow: column;
+      align-items: start;
+      width: fit-content;
+      gap: var(--_alert-gap);
+      max-inline-size: var(--alert-max-width, none);
+    }
 
-  .alert[data-variant] {
-    --_alert-color-l: var(--alert-color-l, 5%);
-    --_alert-color-c: var(--alert-color-c, 0);
-    --_alert-color-h: var(--alert-color-h, 0);
-    --_alert-border-l: var(--alert-border-l, 80%);
-    --_alert-border-c: var(--alert-border-c, 0);
-    --_alert-border-h: var(--alert-border-h, 0);
-    --_alert-color: var(
-      --alert-color,
-      oklch(
-        from var(--_alert-background) var(--_alert-color-l) calc(c + var(--_alert-color-c))
-          calc(h + var(--_alert-color-h)) / 1
-      )
-    );
-    --_alert-border-color: var(
-      --alert-border-color,
-      oklch(
-        from var(--_alert-background) var(--_alert-border-l) calc(c + var(--_alert-border-c))
-          calc(h + var(--_alert-border-h)) / 1
-      )
-    );
-  }
+    .alert[data-variant] {
+      --_alert-color-l: var(--alert-color-l, 5%);
+      --_alert-color-c: var(--alert-color-c, 0);
+      --_alert-color-h: var(--alert-color-h, 0);
+      --_alert-border-l: var(--alert-border-l, 80%);
+      --_alert-border-c: var(--alert-border-c, 0);
+      --_alert-border-h: var(--alert-border-h, 0);
+      --_alert-color: var(
+        --alert-color,
+        oklch(
+          from var(--_alert-background) var(--_alert-color-l) calc(c + var(--_alert-color-c))
+            calc(h + var(--_alert-color-h)) / 1
+        )
+      );
+      --_alert-border-color: var(
+        --alert-border-color,
+        oklch(
+          from var(--_alert-background) var(--_alert-border-l) calc(c + var(--_alert-border-c))
+            calc(h + var(--_alert-border-h)) / 1
+        )
+      );
+    }
 
-  .alert-actions {
-    display: flex;
-    gap: var(--alert-actions-gap, 0.5em);
-    align-items: center;
+    .alert-actions {
+      display: flex;
+      gap: var(--alert-actions-gap, 0.5em);
+      align-items: center;
+    }
   }
 </style>

@@ -1,6 +1,5 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import type { ConditionalProps, Discriminate } from "../../types";
   import type { HTMLButtonAttributes, HTMLLiAttributes } from "svelte/elements";
 
   interface Props extends Omit<HTMLLiAttributes, "onclick"> {
@@ -78,57 +77,59 @@
 {/if}
 
 <style>
-  li {
-    /* Public hooks fall back to private defaults (STYLE.md §1). Consumers
-		   override the unprefixed vars; the component only ever reads the `_` ones. */
-    --_dropdown-item-padding: var(--dropdown-item-padding, 0.5em);
-    --_dropdown-item-border-radius: var(--dropdown-item-border-radius, 0.5rem);
-    --_dropdown-item-background: var(--dropdown-item-background, transparent);
-    --_dropdown-item-color: var(--dropdown-item-color, inherit);
-    --_dropdown-item-font-size: var(--dropdown-item-font-size, 0.875rem);
-    --_dropdown-item-gap: var(--dropdown-item-gap, 0.5em);
+  @layer runative.components {
+    li {
+      /* Public hooks fall back to private defaults (STYLE.md §1). Consumers
+  		   override the unprefixed vars; the component only ever reads the `_` ones. */
+      --_dropdown-item-padding: var(--dropdown-item-padding, 0.5em);
+      --_dropdown-item-border-radius: var(--dropdown-item-border-radius, 0.5rem);
+      --_dropdown-item-background: var(--dropdown-item-background, transparent);
+      --_dropdown-item-color: var(--dropdown-item-color, inherit);
+      --_dropdown-item-font-size: var(--dropdown-item-font-size, 0.875rem);
+      --_dropdown-item-gap: var(--dropdown-item-gap, 0.5em);
 
-    --_dropdown-item-hover-background: var(--dropdown-item-hover-background, var(--color-text));
-    --_dropdown-item-hover-color: var(--dropdown-item-hover-color, var(--color-surface));
+      --_dropdown-item-hover-background: var(--dropdown-item-hover-background, var(--color-text));
+      --_dropdown-item-hover-color: var(--dropdown-item-hover-color, var(--color-surface));
 
-    --_flex-container-width: 100%;
-    --flex-gap: var(--_dropdown-item-gap);
+      --_flex-container-width: 100%;
+      --flex-gap: var(--_dropdown-item-gap);
 
-    --kbd-padding: 0;
+      --kbd-padding: 0;
 
-    border-radius: var(--_dropdown-item-border-radius);
-    background-color: var(--_dropdown-item-background);
-    color: var(--_dropdown-item-color);
-    font-size: var(--_dropdown-item-font-size);
-    margin-inline-end: auto;
-    list-style: none;
-    width: 100%;
+      border-radius: var(--_dropdown-item-border-radius);
+      background-color: var(--_dropdown-item-background);
+      color: var(--_dropdown-item-color);
+      font-size: var(--_dropdown-item-font-size);
+      margin-inline-end: auto;
+      list-style: none;
+      width: 100%;
 
-    &:is(:hover, :focus-within) {
-      --_dropdown-item-background: var(--_dropdown-item-hover-background);
-      --_dropdown-item-color: var(--_dropdown-item-hover-color);
+      &:is(:hover, :focus-within) {
+        --_dropdown-item-background: var(--_dropdown-item-hover-background);
+        --_dropdown-item-color: var(--_dropdown-item-hover-color);
+      }
     }
-  }
 
-  /* Raw items (checkbox/radio) pad the <li> directly; their inner control sits
-	   within it. The .flex-group class is only present on raw items. */
-  li.flex-group {
-    padding: var(--_dropdown-item-padding);
-  }
+    /* Raw items (checkbox/radio) pad the <li> directly; their inner control sits
+  	   within it. The .flex-group class is only present on raw items. */
+    li.flex-group {
+      padding: var(--_dropdown-item-padding);
+    }
 
-  /* The button owns the padding so the entire row is a click/focus target. */
-  .dropdown-item-button {
-    appearance: none;
-    display: flex;
-    align-items: center;
-    width: 100%;
-    padding: var(--_dropdown-item-padding);
-    font: inherit;
-    color: inherit;
-    cursor: pointer;
-    min-width: max-content;
-    border: none;
-    outline: 0;
-    background: none;
+    /* The button owns the padding so the entire row is a click/focus target. */
+    .dropdown-item-button {
+      appearance: none;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      padding: var(--_dropdown-item-padding);
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      min-width: max-content;
+      border: none;
+      outline: 0;
+      background: none;
+    }
   }
 </style>

@@ -1,4 +1,4 @@
-@layer components {
+@layer runative.components {
   /*
  * Button variant definitions — consumer-owned.
  * Copy this file into your project and edit freely.
@@ -60,8 +60,6 @@
 
   [data-variant="primary"] {
     --button-background: var(--color-primary);
-    --button-color: var(--color-surface);
-    --button-border-color: transparent;
 
     --focus-outline-color: var(--color-outline);
     --focus-outline-width: 3px;
@@ -72,14 +70,12 @@
   [data-variant="secondary"] {
     --button-background: color-mix(in oklch, var(--color-surface), var(--color-text) 12%);
     --button-color: currentColor;
-    --button-border-color: transparent;
   }
 
   /* Ghost: transparent base; explicit hover because oklch can't derive from transparent */
   [data-variant="ghost"] {
     --button-background: transparent;
     --button-color: var(--color-primary);
-    --button-border-color: transparent;
 
     --button-hover-background: color-mix(in oklch, var(--color-primary) 10%, transparent);
     --button-active-background: color-mix(in oklch, var(--color-primary) 18%, transparent);
@@ -96,10 +92,8 @@
     --button-active-background: color-mix(in oklch, var(--color-primary) 18%, transparent);
   }
 
-  [data-variant="destructive"] {
+  [data-variant="danger"] {
     --button-background: var(--color-danger);
-    --button-color: var(--color-surface);
-    --button-border-color: transparent;
 
     --focus-outline-color: var(--color-danger);
     --focus-outline-width: 3px;

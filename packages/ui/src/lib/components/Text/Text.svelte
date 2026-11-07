@@ -39,17 +39,19 @@
 </svelte:element>
 
 <style>
-  .text {
-    /* Normalise weight and style so `variant="none"` reads as true base on any
-		   element (including <strong>/<em>); variants re-add what they need. */
-    font-family: var(--text-font-family, inherit);
-    font-size: var(--text-font-size, inherit);
-    font-weight: var(--text-font-weight, inherit);
-    font-style: var(--text-font-style, inherit);
-    line-height: var(--text-line-height, inherit);
-    letter-spacing: var(--text-letter-spacing, inherit);
-    color: var(--text-color, currentColor);
-    text-wrap: var(--text-wrap, pretty);
-    margin: 0;
+  @layer runative.components {
+    .text {
+      /* Normalise weight and style so `variant="none"` reads as true base on any
+  		   element (including <strong>/<em>); variants re-add what they need. */
+      font-family: var(--text-font-family, inherit);
+      font-size: var(--text-font-size, inherit);
+      font-weight: var(--text-font-weight, inherit);
+      font-style: var(--text-font-style, inherit);
+      line-height: var(--text-line-height, inherit);
+      letter-spacing: var(--text-letter-spacing, inherit);
+      color: var(--text-color, currentColor);
+      text-wrap: var(--text-wrap, pretty);
+      margin: 0;
+    }
   }
 </style>

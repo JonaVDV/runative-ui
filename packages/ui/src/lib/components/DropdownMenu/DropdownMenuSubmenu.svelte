@@ -43,10 +43,7 @@
 <!--
 	The <li> is the element that participates in the parent menu's grid and flow.
 	Placing the Popover component *inside* the <li> means <button[popovertarget]>
-	and <div[popover]> are siblings within the <li>. This satisfies the Popover
-	component's `:has([popovertarget] + [popover])` anchor-scope selector, correctly
-	scoping `--component-popover` to this submenu without conflicting with parent
-	or sibling menus.
+	and <div[popover]> are siblings within the <li>.
 
 	Layout: as a <li> it sits in the `content` column automatically. The nested
 	popover content establishes its own `.layout` grid, so the same full-width vs
@@ -73,8 +70,8 @@
     hasArrow={false}
     {...rest}
     --popover-offset="0px"
-    --popover-background="var(--dropdown-submenu-background, var(--dropdown-menu-background, var(--color-text)))"
-    --popover-color="var(--dropdown-submenu-color, var(--dropdown-menu-color, var(--color-surface)))"
+    --popover-background="var(--dropdown-submenu-background, var(--dropdown-menu-background, var(--color-surface)))"
+    --popover-color="var(--dropdown-submenu-color, var(--dropdown-menu-color, var(--color-text)))"
     --popover-border="var(--dropdown-submenu-border, var(--dropdown-menu-border, 1px solid color-mix(in oklab, var(--dropdown-menu-color, var(--color-surface)) 35%, transparent)))"
     --popover-border-radius="var(--dropdown-submenu-border-radius, var(--dropdown-menu-border-radius, 1rem))"
     --popover-padding="var(--dropdown-submenu-padding, var(--dropdown-menu-padding, 0.5em))"
@@ -123,60 +120,62 @@
 </li>
 
 <style>
-  li {
-    /* Shares the same public API as dropdown-item, so a single consumer
-		   override (e.g. --dropdown-item-hover-background) themes both. */
-    --_dropdown-item-padding: var(--dropdown-item-padding, 0.5em);
-    --_dropdown-item-border-radius: var(--dropdown-item-border-radius, 0.5rem);
-    --_dropdown-item-background: var(--dropdown-item-background, transparent);
-    --_dropdown-item-color: var(--dropdown-item-color, inherit);
-    --_dropdown-item-font-size: var(--dropdown-item-font-size, 0.875rem);
+  @layer runative.components {
+    li {
+      /* Shares the same public API as dropdown-item, so a single consumer
+  		   override (e.g. --dropdown-item-hover-background) themes both. */
+      --_dropdown-item-padding: var(--dropdown-item-padding, 0.5em);
+      --_dropdown-item-border-radius: var(--dropdown-item-border-radius, 0.5rem);
+      --_dropdown-item-background: var(--dropdown-item-background, transparent);
+      --_dropdown-item-color: var(--dropdown-item-color, var(--color-text));
+      --_dropdown-item-font-size: var(--dropdown-item-font-size, 0.875rem);
 
-    --_dropdown-item-hover-background: var(--dropdown-item-hover-background, var(--color-text));
-    --_dropdown-item-hover-color: var(--dropdown-item-hover-color, var(--color-surface));
+      --_dropdown-item-hover-background: var(--dropdown-item-hover-background, var(--color-text));
+      --_dropdown-item-hover-color: var(--dropdown-item-hover-color, var(--color-surface));
 
-    --_flex-container-width: 100%;
+      --_flex-container-width: 100%;
 
-    --popover-custom-fallbacks: right span-bottom, left span-bottom;
+      --popover-custom-fallbacks: right span-bottom, left span-bottom;
 
-    border-radius: var(--_dropdown-item-border-radius);
-    background-color: var(--_dropdown-item-background);
-    color: var(--_dropdown-item-color);
-    width: 100%;
-    font-size: var(--_dropdown-item-font-size);
+      border-radius: var(--_dropdown-item-border-radius);
+      background-color: var(--_dropdown-item-background);
+      color: var(--_dropdown-item-color);
+      width: 100%;
+      font-size: var(--_dropdown-item-font-size);
 
-    &:is(:hover, :focus-within) {
-      --_dropdown-item-background: var(--_dropdown-item-hover-background);
-      --_dropdown-item-color: var(--_dropdown-item-hover-color);
+      &:is(:hover, :focus-within) {
+        --_dropdown-item-background: var(--_dropdown-item-hover-background);
+        --_dropdown-item-color: var(--_dropdown-item-hover-color);
+      }
     }
-  }
 
-  /* The button fills the full <li>, making the entire row clickable */
-  .dropdown-submenu-button {
-    --_flex-container-width: 100%;
-    all: unset;
-    display: flex;
-    align-items: center;
-    width: 100%;
-    padding: var(--_dropdown-item-padding);
-    cursor: default;
-    font-size: inherit;
-  }
+    /* The button fills the full <li>, making the entire row clickable */
+    .dropdown-submenu-button {
+      --_flex-container-width: 100%;
+      all: unset;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      padding: var(--_dropdown-item-padding);
+      cursor: default;
+      font-size: inherit;
+    }
 
-  /* CSS triangle chevron — no SVG/icon dependency */
-  .dropdown-submenu-arrow {
-    margin-inline-start: auto;
-    display: inline-block;
-    width: 0;
-    height: 0;
-    border-block: 0.3em solid transparent;
-    border-inline-start: 0.4em solid currentColor;
-    flex-shrink: 0;
-  }
+    /* CSS triangle chevron — no SVG/icon dependency */
+    .dropdown-submenu-arrow {
+      margin-inline-start: auto;
+      display: inline-block;
+      width: 0;
+      height: 0;
+      border-block: 0.3em solid transparent;
+      border-inline-start: 0.4em solid currentColor;
+      flex-shrink: 0;
+    }
 
-  .dropdown-submenu-content :global(:where(svg)) {
-    width: var(--icon-size);
-    flex-shrink: 0;
-    aspect-ratio: 1/1;
+    .dropdown-submenu-content :global(:where(svg)) {
+      width: var(--icon-size);
+      flex-shrink: 0;
+      aspect-ratio: 1/1;
+    }
   }
 </style>

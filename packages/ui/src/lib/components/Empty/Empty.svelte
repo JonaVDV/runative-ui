@@ -22,31 +22,33 @@
 </div>
 
 <style>
-  .empty {
-    /** --- Public Styling API --- */
-    --_empty-padding: var(--empty-padding, 3em 1.5em);
-    --_empty-gap: var(--empty-gap, 0.5em);
-    --_empty-color: var(--empty-color, inherit);
-    --_empty-media-size: var(--empty-media-size, 2.5rem);
-    --_empty-media-color: var(--empty-media-color, var(--color-text-muted));
-    --_empty-border: var(--empty-border, 0px solid transparent);
-    --_empty-background: var(--empty-background, transparent);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: fit-content;
-    gap: var(--_empty-gap);
-    padding: var(--_empty-padding);
-    border: var(--_empty-border);
-    background: var(--_empty-background);
-    text-align: center;
-    color: var(--_empty-color);
-  }
+  @layer runative.components {
+    .empty {
+      /** --- Public Styling API --- */
+      --_empty-padding: var(--empty-padding, 3em 1.5em);
+      --_empty-gap: var(--empty-gap, 0.5em);
+      --_empty-color: var(--empty-color, inherit);
+      --_empty-media-size: var(--empty-media-size, 2.5rem);
+      --_empty-media-color: var(--empty-media-color, var(--color-text-muted));
+      --_empty-border: var(--empty-border, 0px solid transparent);
+      --_empty-background: var(--empty-background, transparent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      gap: var(--_empty-gap);
+      padding: var(--_empty-padding);
+      border: var(--_empty-border);
+      background: var(--_empty-background);
+      text-align: center;
+      color: var(--_empty-color);
+    }
 
-  .empty-media {
-    font-size: var(--_empty-media-size);
-    color: var(--_empty-media-color);
-    line-height: 0;
+    .empty-media {
+      font-size: var(--_empty-media-size);
+      color: var(--_empty-media-color);
+      line-height: 0;
+    }
   }
 </style>

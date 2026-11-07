@@ -28,17 +28,19 @@
 </div>
 
 <style>
-  div[role="tabpanel"] {
-    /* most of the time you would use structured content within a tab panel like a card but if the content is really simple a background + padding can go a long way */
-    --_tab-panel-padding: var(--tab-panel-padding, 0);
-    --_tab-panel-background: var(--tab-panel-background, transparent);
-    --_tab-panel-border-radius: var(--tab-panel-border-radius, 0);
-    --_tab-panel-border: var(--tab-panel-border-width, 0px) solid
-      var(--tab-panel-border-color, var(--color-border));
-    border-radius: var(--_tab-panel-border-radius);
+  @layer runative.components {
+    div[role="tabpanel"] {
+      /* most of the time you would use structured content within a tab panel like a card but if the content is really simple a background + padding can go a long way */
+      --_tab-panel-padding: var(--tab-panel-padding, 0);
+      --_tab-panel-background: var(--tab-panel-background, transparent);
+      --_tab-panel-border-radius: var(--tab-panel-border-radius, 0);
+      --_tab-panel-border: var(--tab-panel-border-width, 0px) solid
+        var(--tab-panel-border-color, var(--color-border));
+      border-radius: var(--_tab-panel-border-radius);
 
-    overflow: clip;
-    padding: var(--_tab-panel-padding);
-    background: var(--_tab-panel-background);
+      overflow: clip;
+      padding: var(--_tab-panel-padding);
+      background: var(--_tab-panel-background);
+    }
   }
 </style>

@@ -23,29 +23,31 @@
 </div>
 
 <style>
-  .input-group-addon {
-    padding: var(--_input-group-padding);
-    background: var(--input-group-addon-background, transparent);
-    user-select: none;
-    -webkit-user-drag: none;
-    text-wrap-mode: nowrap;
-  }
+  @layer runative.components {
+    .input-group-addon {
+      padding: var(--_input-group-padding);
+      background: var(--input-group-addon-background, transparent);
+      user-select: none;
+      -webkit-user-drag: none;
+      text-wrap-mode: nowrap;
+    }
 
-  [data-alignment="inline-start"] {
-    padding-inline-end: 0;
-    order: -1;
-  }
+    [data-alignment="inline-start"] {
+      padding-inline-end: 0;
+      order: -1;
+    }
 
-  [data-alignment="inline-end"] {
-    padding-inline-start: 0;
-    order: 1;
-  }
+    [data-alignment="inline-end"] {
+      padding-inline-start: 0;
+      order: 1;
+    }
 
-  [data-alignment="block-start"] {
-    align-self: flex-start;
-  }
+    [data-alignment="block-start"] {
+      align-self: flex-start;
+    }
 
-  [data-alignment="block-end"] {
-    align-self: flex-end;
+    [data-alignment="block-end"] {
+      align-self: flex-end;
+    }
   }
 </style>

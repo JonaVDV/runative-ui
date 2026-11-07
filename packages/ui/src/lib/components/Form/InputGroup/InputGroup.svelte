@@ -15,64 +15,66 @@
 </div>
 
 <style>
-  .input-group {
-    --_input-group-border-radius: var(
-      --input-group-border-radius,
-      var(--input-border-radius, 0.8rem)
-    );
-    --_input-group-padding: var(--input-group-padding, var(--input-padding, 0.25em 0.75em));
-    --_input-group-border-width: var(--input-group-border-width, var(--input-border-width, 1px));
-    --_input-group-border-color: var(
-      --input-group-border-color,
-      var(--input-border-color, var(--color-border))
-    );
-    --_input-group-focus-outline-width: var(
-      --input-group-focus-outline-width,
-      var(--input-focus-outline-width, 1px)
-    );
-    --_input-group-focus-outline-color: var(
-      --input-group-focus-outline-color,
-      var(--input-focus-outline-color, var(--color-primary))
-    );
-    align-items: center;
-    anchor-scope: --input-group;
+  @layer runative.components {
+    .input-group {
+      --_input-group-border-radius: var(
+        --input-group-border-radius,
+        var(--input-border-radius, 0.8rem)
+      );
+      --_input-group-padding: var(--input-group-padding, var(--input-padding, 0.25em 0.75em));
+      --_input-group-border-width: var(--input-group-border-width, var(--input-border-width, 1px));
+      --_input-group-border-color: var(
+        --input-group-border-color,
+        var(--input-border-color, var(--color-border))
+      );
+      --_input-group-focus-outline-width: var(
+        --input-group-focus-outline-width,
+        var(--input-focus-outline-width, 1px)
+      );
+      --_input-group-focus-outline-color: var(
+        --input-group-focus-outline-color,
+        var(--input-focus-outline-color, var(--color-primary))
+      );
+      align-items: center;
+      anchor-scope: --input-group;
 
-    /* use the private variables in order to not pollute the global namespace */
+      /* use the private variables in order to not pollute the global namespace */
 
-    display: flex;
-    flex-wrap: var(--input-group-wrap, nowrap);
-    width: 100%;
-    overflow: clip;
-    border-radius: var(--_input-group-border-radius);
-    border: var(--_input-group-border-width, 1px) solid
-      var(--_input-group-border-color, var(--color-border));
-  }
+      display: flex;
+      flex-wrap: var(--input-group-wrap, nowrap);
+      width: 100%;
+      overflow: clip;
+      border-radius: var(--_input-group-border-radius);
+      border: var(--_input-group-border-width, 1px) solid
+        var(--_input-group-border-color, var(--color-border));
+    }
 
-  .input-group:has(:global([data-alignment|="block"])) {
-    display: grid;
-  }
+    .input-group:has(:global([data-alignment|="block"])) {
+      display: grid;
+    }
 
-  .input-group:has(:global(:where(input, select, textarea):focus-visible)) {
-    outline: var(--_input-group-focus-outline-width, 1px) solid
-      var(--_input-group-focus-outline-color, var(--color-primary));
-  }
-  .input-group :global(:where(input, select, textarea)) {
-    --_input-border-width: 0px;
-    --_input-border-color: transparent;
-    --_input-border-radius: 0px;
-    --_input-width: 100%;
-    --_input-padding: var(--_input-group-padding);
-    --_input-focus-outline-width: 0px;
-    --_input-focus-outline-color: transparent;
+    .input-group:has(:global(:where(input, select, textarea):focus-visible)) {
+      outline: var(--_input-group-focus-outline-width, 1px) solid
+        var(--_input-group-focus-outline-color, var(--color-primary));
+    }
+    .input-group :global(:where(input, select, textarea)) {
+      --_input-border-width: 0px;
+      --_input-border-color: transparent;
+      --_input-border-radius: 0px;
+      --_input-width: 100%;
+      --_input-padding: var(--_input-group-padding);
+      --_input-focus-outline-width: 0px;
+      --_input-focus-outline-color: transparent;
 
-    --_textarea-border-width: 0px;
-    --_textarea-border-color: transparent;
-    --_textarea-border-radius: 0px;
-    --_textarea-padding: var(--_input-group-padding);
-    --_textarea-focus-outline-width: 0px;
-    --_textarea-focus-outline-color: transparent;
-    --_textarea-resize: none;
+      --_textarea-border-width: 0px;
+      --_textarea-border-color: transparent;
+      --_textarea-border-radius: 0px;
+      --_textarea-padding: var(--_input-group-padding);
+      --_textarea-focus-outline-width: 0px;
+      --_textarea-focus-outline-color: transparent;
+      --_textarea-resize: none;
 
-    anchor-name: --input-group-input;
+      anchor-name: --input-group-input;
+    }
   }
 </style>
