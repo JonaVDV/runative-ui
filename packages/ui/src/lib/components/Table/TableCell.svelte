@@ -11,14 +11,16 @@
 </td>
 
 <style>
-  td {
-    padding: var(--_table-cell-padding);
-    text-align: var(--table-cell-text-align, start);
-    width: fit-content;
-    border: var(--_table-cell-border-width) solid var(--_table-border-color);
-  }
+  @layer runative.components {
+    td {
+      padding: var(--_table-cell-padding);
+      text-align: var(--table-cell-text-align, start);
+      width: fit-content;
+      border: var(--_table-cell-border-width) solid var(--_table-border-color);
+    }
 
-  td :global(svg) {
-    max-width: revert;
+    td :global(svg) {
+      max-width: revert;
+    }
   }
 </style>

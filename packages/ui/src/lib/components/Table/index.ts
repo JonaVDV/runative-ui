@@ -5,11 +5,12 @@ export { default as Cell } from "./TableCell.svelte";
 export { default as Header } from "./TableHeader.svelte";
 export { default as Head } from "./TableHead.svelte";
 
-export { DataTable as SvelteDataTable } from "./data-table.svelte.ts";
+export { DataTable as SvelteDataTable } from "./data-table.svelte.js";
 export type {
   ColumnDefinition,
   SortDirection,
   DataTableOptions,
   CellContext,
   HeaderContext,
-} from "./data-table.svelte.ts";
+  DataTableProps,
+} from "./data-table.svelte.js";

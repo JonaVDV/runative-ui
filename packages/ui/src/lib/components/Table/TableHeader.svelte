@@ -15,13 +15,15 @@
 </thead>
 
 <style>
-  thead {
-    background-color: var(--table-header-background, var(--table-background));
-    color: var(--table-header-color, var(--table-color));
-    position: sticky;
-    top: 0;
-    border-block: 1px solid var(--_table-border-color);
-    z-index: 1;
-    isolation: isolate;
+  @layer runative.components {
+    thead {
+      background-color: var(--table-header-background, var(--table-background));
+      color: var(--table-header-color, var(--table-color));
+      position: sticky;
+      top: 0;
+      border-block: 1px solid var(--_table-border-color);
+      z-index: 1;
+      isolation: isolate;
+    }
   }
 </style>

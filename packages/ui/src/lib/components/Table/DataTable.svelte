@@ -1,6 +1,6 @@
 <script lang="ts" generics="TData extends Record<string, unknown>">
-  import type { CellContext, ColumnDefinition, DataTableProps } from "./data-table.svelte.ts";
-  import { columnId } from "./data-table.svelte.ts";
+  import type { CellContext, ColumnDefinition, DataTableProps } from "./data-table.svelte.js";
+  import { columnId } from "./data-table.svelte.js";
   import Table from "./Table.svelte";
   import TableHeader from "./TableHeader.svelte";
   import TableRow from "./TableRow.svelte";
