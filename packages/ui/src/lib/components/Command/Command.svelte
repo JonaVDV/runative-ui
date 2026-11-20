@@ -13,7 +13,12 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<div class="command" role="application" onkeydown={(e) => commandState.onKeyDown(e)}>
+<div
+  class="command"
+  bind:this={commandState.root}
+  role="application"
+  onkeydown={(e) => commandState.onKeyDown(e)}
+>
   {@render children?.()}
   {#if loading}
     <div class="command-loading"><Spinner /></div>
@@ -29,45 +34,50 @@
 </div>
 
 <style>
-  .command {
-    --_command-background: var(--command-background, transparent);
-    --_command-color: var(--command-color, currentColor);
-    --_command-border-radius: var(--command-border-radius, 0.5rem);
-    --_command-border-width: var(--command-border-width, 1px);
-    --_command-border-color: var(--command-border-color, var(--color-border));
-    --_command-padding: var(--command-padding, 0.5em);
-    --_command-max-width: var(--command-max-width, 30em);
-    background-color: var(--_command-background);
+  @layer runative.components {
+    .command {
+      --_command-background: var(--command-background, transparent);
+      --_command-color: var(--command-color, currentColor);
+      --_command-border-radius: var(--command-border-radius, 0.5rem);
+      --_command-border-width: var(--command-border-width, 1px);
+      --_command-border-color: var(--command-border-color, var(--color-border));
+      --_command-padding: var(--command-padding, 0.5em);
+      --_command-max-width: var(--command-max-width, 30em);
+      background-color: var(--_command-background);
 
-    color: var(--_command-color);
-    border-radius: var(--_command-border-radius);
-    border-width: var(--_command-border-width);
-    border-color: var(--_command-border-color);
-    border-style: solid;
-    padding: var(--_command-padding);
-    max-width: var(--_command-max-width);
-  }
+      color: var(--_command-color);
+      border-radius: var(--_command-border-radius);
+      border-width: var(--_command-border-width);
+      border-color: var(--_command-border-color);
+      border-style: solid;
+      padding: var(--_command-padding);
+      max-width: var(--_command-max-width);
+    }
 
-  .command-loading {
-    --_command-loading-padding: var(
-      --command-loading-padding,
-      var(--command-item-padding, 1.5em 1em)
-    );
+    .command-loading {
+      --_command-loading-padding: var(
+        --command-loading-padding,
+        var(--command-item-padding, 1.5em 1em)
+      );
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: var(--_command-loading-padding);
-  }
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: var(--_command-loading-padding);
+    }
 
-  .command-empty {
-    --_command-empty-padding: var(--command-empty-padding, var(--command-item-padding, 1.5em 1em));
-    --_command-empty-font-size: var(--command-empty-font-size, var(--fs-300, 0.875em));
-    --_command-empty-color: var(--command-empty-color, var(--color-text-muted));
+    .command-empty {
+      --_command-empty-padding: var(
+        --command-empty-padding,
+        var(--command-item-padding, 1.5em 1em)
+      );
+      --_command-empty-font-size: var(--command-empty-font-size, var(--fs-300, 0.875em));
+      --_command-empty-color: var(--command-empty-color, var(--color-text-muted));
 
-    padding: var(--_command-empty-padding);
-    text-align: center;
-    font-size: var(--_command-empty-font-size);
-    color: var(--_command-empty-color);
+      padding: var(--_command-empty-padding);
+      text-align: center;
+      font-size: var(--_command-empty-font-size);
+      color: var(--_command-empty-color);
+    }
   }
 </style>

@@ -54,45 +54,47 @@
 </li>
 
 <style>
-  .command-item {
-    --_command-item-padding: var(--command-item-padding, 0.5em 0.75em);
-    --_command-item-border-radius: var(--command-item-border-radius, 0.375rem);
-    --_command-item-gap: var(--command-item-gap, 0.5em);
+  @layer runative.components {
+    .command-item {
+      --_command-item-padding: var(--command-item-padding, 0.5em 0.75em);
+      --_command-item-border-radius: var(--command-item-border-radius, 0.375rem);
+      --_command-item-gap: var(--command-item-gap, 0.5em);
 
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: var(--_command-item-gap);
-    padding: var(--_command-item-padding);
-    border-radius: var(--_command-item-border-radius);
-    cursor: pointer;
-    content-visibility: auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: var(--_command-item-gap);
+      padding: var(--_command-item-padding);
+      border-radius: var(--_command-item-border-radius);
+      cursor: pointer;
+      content-visibility: auto;
 
-    list-style: none;
-    outline: none;
+      list-style: none;
+      outline: none;
 
-    &:has(.command-item-link) {
-      padding: 0;
+      &:has(.command-item-link) {
+        padding: 0;
+      }
+
+      &.hidden {
+        display: none;
+      }
+
+      &[data-selected] {
+        background-color: var(--command-item-selected-background, var(--color-surface-muted));
+      }
     }
 
-    &.hidden {
-      display: none;
+    .command-item-link {
+      display: flex;
+      align-items: center;
+      gap: var(--_command-item-gap);
+      padding: var(--_command-item-padding);
+      width: 100%;
+      height: 100%;
+      text-decoration: none;
+      color: inherit;
+      outline: none;
     }
-
-    &[data-selected] {
-      background-color: var(--command-item-selected-background, var(--color-surface-muted));
-    }
-  }
-
-  .command-item-link {
-    display: flex;
-    align-items: center;
-    gap: var(--_command-item-gap);
-    padding: var(--_command-item-padding);
-    width: 100%;
-    height: 100%;
-    text-decoration: none;
-    color: inherit;
-    outline: none;
   }
 </style>

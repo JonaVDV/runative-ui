@@ -25,30 +25,30 @@
     <Command>
       <CommandInput placeholder="Type a command or search..." />
       <CommandGroup label="Suggestions">
-        <CommandItem value="calendar">
+        <CommandItem onselect={() => console.log("clicked")} value="calendar">
           <CalendarIcon />
           <span> Calendar </span>
         </CommandItem>
-        <CommandItem value="search-emoji">
+        <CommandItem onselect={() => console.log("clicked")} value="search-emoji">
           <EmojiIcon />
           <span> Search Emoji </span>
         </CommandItem>
-        <CommandItem value="calculator">
+        <CommandItem onselect={() => console.log("clicked")} value="calculator">
           <CalculatorIcon />
           <span> Calculator </span>
         </CommandItem>
       </CommandGroup>
       <Separator />
       <CommandGroup label="Settings">
-        <CommandItem value="profile">
+        <CommandItem onselect={() => console.log("clicked")} value="profile">
           <ProfileIcon />
           <span> Profile </span>
         </CommandItem>
-        <CommandItem value="billing">
+        <CommandItem onselect={() => console.log("clicked")} value="billing">
           <CreditCardIcon />
           <span> Billing </span>
         </CommandItem>
-        <CommandItem value="settings" href="/settings">
+        <CommandItem onselect={() => console.log("clicked")} value="settings" href="/settings">
           <SettingsIcon />
           <span> Settings </span>
           <Kbd

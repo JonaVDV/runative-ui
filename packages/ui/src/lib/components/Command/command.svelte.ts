@@ -56,6 +56,7 @@ export class CommandState {
   // Element refs
   inputNode = $state<HTMLInputElement | null>(null);
   listNode = $state<HTMLElement | null>(null);
+  root = $state<HTMLDivElement | null>(null);
 
   // Pointer state to prevent selection reset during keyboard navigation
   private lastPointerX = -1;
@@ -295,8 +296,15 @@ export class CommandState {
         break;
       }
       case "Enter": {
-        const selectedEl = this.listNode?.querySelector('[data-selected="true"]') as HTMLElement;
-        selectedEl?.click();
+        let element;
+        if (this.listNode) {
+          element = this.listNode;
+        } else if (this.root) {
+          element = this.root;
+        } else {
+          return;
+        }
+        element?.click();
         break;
       }
     }

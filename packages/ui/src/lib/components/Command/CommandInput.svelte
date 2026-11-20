@@ -1,7 +1,7 @@
 <script lang="ts">
   import Button from "$lib/components/Button/Button.svelte";
   import type { HTMLInputAttributes } from "svelte/elements";
-  import { CommandState } from "./command.svelte";
+  import { CommandState } from "./command.svelte.js";
   import * as InputGroup from "$lib/components/Form/InputGroup";
   import { Input } from "$lib/components/Form/Input";
   interface Props extends Omit<HTMLInputAttributes, "type"> {
@@ -77,7 +77,9 @@
 </div>
 
 <style>
-  .command-input {
-    padding: 0.25em 0.5em;
+  @layer runative.components {
+    .command-input {
+      padding: 0.25em 0.5em;
+    }
   }
 </style>

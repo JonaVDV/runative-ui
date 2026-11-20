@@ -39,32 +39,34 @@
 </li>
 
 <style>
-  .command-group-items {
-    display: grid;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  li {
-    --_command-group-gap: var(--command-group-gap, 0.5em);
-    --_command-group-padding: var(--command-group-padding, 0.25em);
-    display: grid;
-    gap: var(--_command-group-gap);
-    list-style: none;
-    padding: var(--_command-group-padding);
-
-    &.hidden {
-      display: none;
+  @layer runative.components {
+    .command-group-items {
+      display: grid;
+      list-style: none;
+      padding: 0;
+      margin: 0;
     }
-  }
 
-  .command-group-label {
-    --_command-group-label-color: var(--command-group-label-color, currentColor);
-    --_command-group-label-font-size: var(--command-group-label-font-size, 0.75rem);
-    --_command-group-label-font-weight: var(--command-group-label-font-weight, 500);
-    color: var(--_command-group-label-color);
-    font-size: var(--_command-group-label-font-size);
-    font-weight: var(--_command-group-label-font-weight);
+    li {
+      --_command-group-gap: var(--command-group-gap, 0.5em);
+      --_command-group-padding: var(--command-group-padding, 0.25em);
+      display: grid;
+      gap: var(--_command-group-gap);
+      list-style: none;
+      padding: var(--_command-group-padding);
+
+      &.hidden {
+        display: none;
+      }
+    }
+
+    .command-group-label {
+      --_command-group-label-color: var(--command-group-label-color, currentColor);
+      --_command-group-label-font-size: var(--command-group-label-font-size, 0.75rem);
+      --_command-group-label-font-weight: var(--command-group-label-font-weight, 500);
+      color: var(--_command-group-label-color);
+      font-size: var(--_command-group-label-font-size);
+      font-weight: var(--_command-group-label-font-weight);
+    }
   }
 </style>
