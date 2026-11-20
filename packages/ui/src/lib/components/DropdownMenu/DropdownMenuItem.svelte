@@ -42,14 +42,14 @@
 	button because their native <input> is already the focusable control.
 -->
 {#if raw}
-  <li class={["dropdown-item | flex-group | nowrap", className]} {role} {...rest}>
+  <li class={["dropdown-item | flex-group | nowrap", className]} role={role ?? "none"} {...rest}>
     {@render children?.()}
     {#if keybind}
       {@render keybind()}
     {/if}
   </li>
 {:else if href}
-  <li class={["dropdown-item", className]} {...rest}>
+  <li class={["dropdown-item", className]} role="none" {...rest}>
     <!-- Don't need resolve -->
     <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
     <a {href} role="menuitem" class="dropdown-item-button | flex-group | nowrap">
@@ -60,7 +60,7 @@
     </a>
   </li>
 {:else}
-  <li class={["dropdown-item", className]} {...rest}>
+  <li class={["dropdown-item", className]} role="none" {...rest}>
     <button
       type="button"
       role="menuitem"

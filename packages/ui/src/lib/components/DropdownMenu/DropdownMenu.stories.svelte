@@ -23,7 +23,7 @@
     title: "Components/Dropdown Menu",
     component: DropdownMenu,
     parameters: {
-      class: "centered",
+      layout: "centered",
     },
     argTypes: {
       position: {
@@ -37,10 +37,9 @@
   });
 </script>
 
-<!-- ─── 1. Plain items (existing baseline) ─────────────────────────────────── -->
 <Story name="Items">
   {#snippet template()}
-    <DropdownMenu position="right span-bottom" --icon-size="1em">
+    <DropdownMenu closeOnSelect position="right span-bottom" --icon-size="1em">
       {#snippet trigger({ props })}
         <button {...props} type="button">Switch workspace</button>
       {/snippet}
@@ -73,15 +72,6 @@
   {/snippet}
 </Story>
 
-<!-- ─── 2. Checkbox items ───────────────────────────────────────────────────── -->
-<!--
-	Each DropdownCheckbox is a self-contained <li> with a visually-hidden native
-	<input type="checkbox">. CSS :has(input:checked) on the <li> drives the visual
-	indicator — no Svelte state wiring needed unless you want to read the value.
-
-	The separator stretches to the full popover width via `class="full-width"`,
-	while the items sit within the `content` column boundary automatically.
--->
 <Story name="Checkboxes">
   {#snippet template()}
     <DropdownMenu position="right span-bottom" --icon-size="1em">
@@ -100,12 +90,6 @@
   {/snippet}
 </Story>
 
-<!-- ─── 3. Radio items ──────────────────────────────────────────────────────── -->
-<!--
-	All three radios share name="class-view", so the browser enforces mutual
-	exclusivity natively. No $state needed — the <input> holds checked state in
-	the DOM. Listen to onchange on the <ul> if you need to react to changes.
--->
 <Story name="Radios">
   {#snippet template()}
     <DropdownMenu position="right span-bottom" --icon-size="1em">
@@ -130,12 +114,6 @@
   {/snippet}
 </Story>
 
-<!-- ─── 4. Submenu ─────────────────────────────────────────────────────────── -->
-<!--
-	DropdownSubmenu is a <li> containing a Popover. The anchor-scope is scoped
-	to the <li> so multiple submenus in the same menu don't interfere. Hover
-	opens it; popover="auto" closes it when focus leaves.
--->
 <Story name="Submenu">
   {#snippet template()}
     <DropdownMenu position="right span-bottom" --icon-size="1em">
@@ -165,13 +143,6 @@
   {/snippet}
 </Story>
 
-<!-- ─── 5. Kitchen sink — all item types together ──────────────────────────── -->
-<!--
-	Tests that separator full-width breakout, checkbox items, radio items, plain
-	items and a nested submenu all compose correctly inside one `.class` grid.
-	All interactive state (checkbox ticks, radio selection) is owned by the native
-	<input> elements — no Svelte state wiring needed.
--->
 <Story name="Kitchen sink">
   {#snippet template()}
     <DropdownMenu position="right span-bottom" --icon-size="1em">

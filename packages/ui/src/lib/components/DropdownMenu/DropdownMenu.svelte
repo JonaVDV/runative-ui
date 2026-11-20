@@ -1,18 +1,20 @@
 <script lang="ts">
   import Popover from "$lib/components/Popover/Popover.svelte";
   import { focusgroup } from "$lib/utils/focusgroup.svelte.js";
-  import type { ComponentProps, Snippet } from "svelte";
+  import type { ComponentProps } from "svelte";
+  import type { Attachment } from "svelte/attachments";
+  import { on } from "svelte/events";
 
   interface Props extends ComponentProps<typeof Popover> {
-    content?: string | Snippet;
     position?: string;
+    closeOnSelect?: boolean;
   }
 
   let {
     children: childrenProp,
     trigger: triggerProp,
-    content,
     position,
+    closeOnSelect: shouldCloseOnSelect,
     hasArrow = false,
     ref = $bindable(null),
     ...rest
@@ -23,6 +25,19 @@
   function focusFirstItem(event: ToggleEvent) {
     if (event.newState !== "open") return;
     ref?.querySelector<HTMLElement>("button, a[href], input:not([disabled]), [tabindex]")?.focus();
+  }
+
+  function closeOnSelect(): Attachment {
+    return (element) => {
+      const items = element.querySelectorAll("[role=menuitem]");
+
+      for (const item of items) {
+        on(item, "click", () => {
+          if (item.hasAttribute("commandFor")) return;
+          ref?.hidePopover();
+        });
+      }
+    };
   }
 </script>
 
@@ -40,6 +55,7 @@
   <div
     class="dropdown-menu-content | layout"
     role="menu"
+    {@attach shouldCloseOnSelect && closeOnSelect()}
     {@attach focusgroup({ behavior: "menu" })}
   >
     {@render childrenProp?.()}
@@ -47,18 +63,23 @@
 </Popover>
 
 <style>
-  .dropdown-menu-content :global(:where(svg)) {
-    --popover-background: var(--dropdown-menu-background, var(--color-surface));
-    --popover-color: var(--dropdown-menu-color, var(--color-text));
-    --popover-border: var(
-      --dropdown-menu-border,
-      1px solid
-        color-mix(in oklab, var(--dropdown-menu-color, var(--color-surface)) 18%, transparent)
-    );
-    --popover-border-radius: var(--dropdown-menu-border-radius, 1rem);
-    --popover-padding: var(--dropdown-menu-padding, 0px);
-    width: var(--icon-size);
-    flex-shrink: 0;
-    aspect-ratio: 1/1;
+  @layer runative.components {
+    .dropdown-menu-content {
+      --popover-background: var(--dropdown-menu-background, var(--color-surface));
+      --popover-color: var(--dropdown-menu-color, var(--color-text));
+      --popover-border: var(
+        --dropdown-menu-border,
+        1px solid
+          color-mix(in oklab, var(--dropdown-menu-color, var(--color-surface)) 18%, transparent)
+      );
+      --popover-border-radius: var(--dropdown-menu-border-radius, 1rem);
+      --popover-padding: var(--dropdown-menu-padding, 0px);
+    }
+
+    .dropdown-menu-content :global(:where(svg)) {
+      width: var(--icon-size);
+      flex-shrink: 0;
+      aspect-ratio: 1/1;
+    }
   }
 </style>

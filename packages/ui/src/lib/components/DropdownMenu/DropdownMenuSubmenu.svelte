@@ -25,14 +25,10 @@
 
   let triggerEl: HTMLButtonElement | null = $state(null);
 
-  // Keyboard bridge between the parent menu's focusgroup and this submenu's
-  // (the focusgroup explainer leaves parent<->child traversal to the app, since
-  // each nested scope is independent). The menu axis is block (up/down), so the
-  // inline arrows are free for APG submenu semantics.
-  // ponytail: physical Right/Left; swap for RTL if the library ever goes logical.
   function openSubmenu() {
     ref?.showPopover();
-    ref?.querySelector<HTMLElement>('[role^="menuitem"], button, a[href], [tabindex]')?.focus();
+    // not [tabindex]: that would match the role=menu container itself first
+    ref?.querySelector<HTMLElement>('[role^="menuitem"]:not(:disabled)')?.focus();
   }
   function closeSubmenu() {
     ref?.hidePopover();
@@ -40,19 +36,6 @@
   }
 </script>
 
-<!--
-	The <li> is the element that participates in the parent menu's grid and flow.
-	Placing the Popover component *inside* the <li> means <button[popovertarget]>
-	and <div[popover]> are siblings within the <li>.
-
-	Layout: as a <li> it sits in the `content` column automatically. The nested
-	popover content establishes its own `.layout` grid, so the same full-width vs
-	content-width pattern composes recursively.
-
-	Hover opening: one tiny event listener shows the popover on mouseenter so
-	mouse users don't have to click. The native `popover="auto"` handles
-	closing when focus or a click moves away.
--->
 <li
   class="flex-group | nowrap | dropdown-submenu-trigger"
   role="presentation"
@@ -64,18 +47,7 @@
     }
   }}
 >
-  <Popover
-    bind:ref
-    {position}
-    hasArrow={false}
-    {...rest}
-    --popover-offset="0px"
-    --popover-background="var(--dropdown-submenu-background, var(--dropdown-menu-background, var(--color-surface)))"
-    --popover-color="var(--dropdown-submenu-color, var(--dropdown-menu-color, var(--color-text)))"
-    --popover-border="var(--dropdown-submenu-border, var(--dropdown-menu-border, 1px solid color-mix(in oklab, var(--dropdown-menu-color, var(--color-surface)) 35%, transparent)))"
-    --popover-border-radius="var(--dropdown-submenu-border-radius, var(--dropdown-menu-border-radius, 1rem))"
-    --popover-padding="var(--dropdown-submenu-padding, var(--dropdown-menu-padding, 0.5em))"
-  >
+  <Popover bind:ref {position} hasArrow={false} {...rest}>
     {#snippet trigger({ props })}
       <button
         role="menuitem"
@@ -106,6 +78,7 @@
     <div
       class="dropdown-submenu-content | layout"
       role="menu"
+      tabindex="-1"
       onkeydown={(e) => {
         if (e.key === "ArrowLeft") {
           e.preventDefault();
@@ -136,6 +109,25 @@
       --_flex-container-width: 100%;
 
       --popover-custom-fallbacks: right span-bottom, left span-bottom;
+      --popover-offset: 0px;
+      --popover-background: var(
+        --dropdown-submenu-background,
+        var(--dropdown-menu-background, var(--color-surface))
+      );
+      --popover-color: var(--dropdown-submenu-color, var(--dropdown-menu-color, var(--color-text)));
+      --popover-border: var(
+        --dropdown-submenu-border,
+        var(
+          --dropdown-menu-border,
+          1px solid
+            color-mix(in oklab, var(--dropdown-menu-color, var(--color-surface)) 35%, transparent)
+        )
+      );
+      --popover-border-radius: var(
+        --dropdown-submenu-border-radius,
+        var(--dropdown-menu-border-radius, 1rem)
+      );
+      --popover-padding: var(--dropdown-submenu-padding, var(--dropdown-menu-padding, 0.5em));
 
       border-radius: var(--_dropdown-item-border-radius);
       background-color: var(--_dropdown-item-background);
