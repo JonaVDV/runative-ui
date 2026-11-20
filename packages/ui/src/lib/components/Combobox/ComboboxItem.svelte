@@ -66,37 +66,39 @@
 </li>
 
 <style>
-  .combobox-item {
-    --_combobox-item-padding: var(--combobox-item-padding, 0.5em 0.75em);
-    --_combobox-item-border-radius: var(--combobox-item-border-radius, 0.375rem);
-    --_combobox-item-gap: var(--combobox-item-gap, 0.5em);
+  @layer runative.components {
+    .combobox-item {
+      --_combobox-item-padding: var(--combobox-item-padding, 0.5em 0.75em);
+      --_combobox-item-border-radius: var(--combobox-item-border-radius, 0.375rem);
+      --_combobox-item-gap: var(--combobox-item-gap, 0.5em);
 
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--_combobox-item-gap);
-    padding: var(--_combobox-item-padding);
-    border-radius: var(--_combobox-item-border-radius);
-    list-style: none;
-    cursor: pointer;
-    scroll-margin-block: var(--combobox-item-scroll-margin, 0.25em);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--_combobox-item-gap);
+      padding: var(--_combobox-item-padding);
+      border-radius: var(--_combobox-item-border-radius);
+      list-style: none;
+      cursor: pointer;
+      scroll-margin-block: var(--combobox-item-scroll-margin, 0.25em);
 
-    /* our `display: flex` outranks the UA stylesheet's rule for [hidden] */
-    &[hidden] {
-      display: none;
-    }
+      /* our `display: flex` outranks the UA stylesheet's rule for [hidden] */
+      &[hidden] {
+        display: none;
+      }
 
-    &[data-highlighted] {
-      background-color: var(--combobox-item-highlighted-background, var(--color-surface-muted));
-      color: var(
-        --combobox-item-highlighted-color,
-        oklch(from var(--color-text) calc(l - 0.04) c h)
-      );
-    }
+      &[data-highlighted] {
+        background-color: var(--combobox-item-highlighted-background, var(--color-surface-muted));
+        color: var(
+          --combobox-item-highlighted-color,
+          oklch(from var(--color-text) calc(l - 0.04) c h)
+        );
+      }
 
-    &[aria-disabled] {
-      opacity: var(--combobox-item-disabled-opacity, 0.5);
-      cursor: not-allowed;
+      &[aria-disabled] {
+        opacity: var(--combobox-item-disabled-opacity, 0.5);
+        cursor: not-allowed;
+      }
     }
   }
 </style>

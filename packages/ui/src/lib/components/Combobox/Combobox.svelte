@@ -38,7 +38,7 @@
     label,
     trigger: triggerProp,
     children,
-    position,
+    position = "bottom",
     multiple,
     name,
     loading = false,
@@ -48,6 +48,8 @@
     itemToString,
     value = $bindable(),
   }: Props = $props();
+
+  const listboxId = $props.id();
 
   // seed the group context so items used outside a ComboboxGroup still resolve it
   setGroupContext(undefined);
@@ -78,58 +80,77 @@
   });
 </script>
 
-<Popover
-  bind:ref={combobox.listbox}
-  ontoggle={(e) => combobox.onToggle(e)}
-  {position}
-  hasArrow={false}
-  // --popover-width="anchor-size()"
-  --custom-anchor="--combobox-input"
->
-  {#snippet trigger({ props })}
-    {@render triggerProp?.({ props })}
-  {/snippet}
+<div class="combobox">
+  <Popover
+    bind:ref={combobox.popover}
+    ontoggle={(e) => combobox.onToggle(e)}
+    {position}
+    hasArrow={false}
+  >
+    {#snippet trigger({ props })}
+      {@render triggerProp?.({ props })}
+    {/snippet}
 
-  {#if loading}
-    <div class="combobox-status" role="status">
-      {#if pending}{@render pending()}{:else}Loading…{/if}
-    </div>
-  {:else}
+    <!-- always rendered so the input's aria-controls never dangles -->
     <ul
+      id={listboxId}
+      bind:this={combobox.listbox}
       class="combobox-content layout"
       role="listbox"
       aria-label={label}
       aria-multiselectable={multiple || undefined}
+      aria-busy={loading || undefined}
     >
-      {@render children?.(items)}
+      {#if !loading}{@render children?.(items)}{/if}
     </ul>
 
-    {#if combobox.isEmpty}
-      <div class="combobox-empty" role="status">
-        {#if empty}{@render empty()}{:else}No items found{/if}
+    {#if loading}
+      <div class="combobox-status" role="status">
+        {#if pending}{@render pending()}{:else}Loading…{/if}
       </div>
+    {:else}
+      {#if combobox.isEmpty}
+        <div class="combobox-empty" role="status">
+          {#if empty}{@render empty()}{:else}No items found{/if}
+        </div>
+      {/if}
     {/if}
-  {/if}
 
-  {#each combobox.values as selected (selected)}
-    <input type="hidden" {name} value={selected} />
-  {/each}
-</Popover>
+    <select {name} multiple hidden inert>
+      {#each combobox.values as selected (selected)}
+        <option selected value={selected}></option>
+      {/each}
+    </select>
+  </Popover>
+</div>
 
 <style>
-  .combobox-content {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    max-block-size: var(--combobox-max-height, 18rem);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
+  @layer runative.components {
+    .combobox {
+      anchor-scope: --combobox-input;
+      display: contents;
+    }
+    /* Only anchor to the input when it *is* the trigger (a sibling of the popover).
+       Inside the popover (menu style) it'd be the popover's own descendant, which
+       is an invalid anchor, so fall back to the Popover's trigger anchor. */
+    .combobox:has(> :global(.combobox-input)) {
+      --popover-width: anchor-size(width);
+      --custom-anchor: --combobox-input;
+    }
+    .combobox-content {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      max-block-size: var(--combobox-max-height, 18rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
 
-  .combobox-empty,
-  .combobox-status {
-    padding: var(--combobox-empty-padding, 0.75em);
-    color: var(--combobox-empty-color, color-mix(in oklch, currentColor 70%, transparent));
-    text-align: center;
+    .combobox-empty,
+    .combobox-status {
+      padding: var(--combobox-empty-padding, 0.75em);
+      color: var(--combobox-empty-color, color-mix(in oklch, currentColor 70%, transparent));
+      text-align: center;
+    }
   }
 </style>

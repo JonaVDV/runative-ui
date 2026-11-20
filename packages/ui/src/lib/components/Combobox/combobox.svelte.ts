@@ -45,6 +45,8 @@ interface ItemData {
 
 export class ComboboxState {
   /** The popover element holding the listbox. */
+  popover = $state<HTMLElement | null>(null);
+  /** The `<ul role="listbox">`, what the input's `aria-controls` points at. */
   listbox = $state<HTMLElement | null>(null);
   /** The text input, so `aria-activedescendant` has an owner. */
   input = $state<HTMLInputElement | null>(null);
@@ -83,8 +85,6 @@ export class ComboboxState {
   labelFor(value: Item) {
     return this.#options.itemToString?.(value) ?? String(value);
   }
-
-  // ---------------------------------------------------------------- filtering
 
   /**
    * Ids of the items matching the current query, in registration (visual) order.
@@ -127,8 +127,6 @@ export class ComboboxState {
     return this.#matches.size === 0;
   }
 
-  // ------------------------------------------------------------- registration
-
   registerItem(id: string, item: Omit<ItemData, "id" | "index">) {
     this.#items.set(id, { ...item, id, index: this.#nextIndex++ });
 
@@ -148,8 +146,6 @@ export class ComboboxState {
     if (!this.#groups.has(id)) this.#groups.set(id, new SvelteSet());
     return () => this.#groups.delete(id);
   }
-
-  // ---------------------------------------------------------------- highlight
 
   /** Falls back to the first navigable item so Enter always has a target. */
   get highlighted() {
@@ -173,8 +169,6 @@ export class ComboboxState {
     await tick();
     document.getElementById(this.#highlighted)?.scrollIntoView({ block: "nearest" });
   }
-
-  // ---------------------------------------------------------------- selection
 
   selectItem(id: string) {
     const item = this.#items.get(id);
@@ -237,12 +231,12 @@ export class ComboboxState {
    * flag up front — otherwise `aria-expanded` trails the popover by a task.
    */
   open() {
-    this.listbox?.showPopover();
+    this.popover?.showPopover();
     this.#open = true;
   }
 
   close() {
-    this.listbox?.hidePopover();
+    this.popover?.hidePopover();
     this.#open = false;
     this.#highlighted = "";
   }
@@ -260,15 +254,9 @@ export class ComboboxState {
         if (!this.isOpen) return this.open();
         this.#move(event.key === "ArrowDown" ? 1 : -1);
         break;
-      case "Home":
-        if (!this.isOpen) return;
-        event.preventDefault();
-        this.#highlighted = this.#navigable[0] ?? "";
-        break;
-      case "End":
-        if (!this.isOpen) return;
-        event.preventDefault();
-        this.#highlighted = this.#navigable.at(-1) ?? "";
+      // Home/End are left to the input's caret, per the APG editable combobox @see https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-both/#kbd_label_listbox
+      case "Tab":
+        this.close();
         break;
       case "Enter":
         if (!this.isOpen || !this.highlighted) return;

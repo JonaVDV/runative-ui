@@ -32,28 +32,30 @@
 </li>
 
 <style>
-  .combobox-group-wrapper {
-    display: grid;
-    gap: var(--combobox-group-gap, 0.25em);
-    padding: var(--combobox-group-padding, 0.25em 0);
-    list-style: none;
+  @layer runative.components {
+    .combobox-group-wrapper {
+      display: grid;
+      gap: var(--combobox-group-gap, 0.25em);
+      padding: var(--combobox-group-padding, 0.25em 0);
+      list-style: none;
 
-    &[hidden] {
-      display: none;
+      &[hidden] {
+        display: none;
+      }
     }
-  }
 
-  .combobox-group-label {
-    padding: var(--combobox-group-label-padding, 0 0.75em);
-    color: var(--combobox-group-label-color, color-mix(in oklch, currentColor 70%, transparent));
-    font-size: var(--combobox-group-label-font-size, var(--fs-300, 0.875em));
-    font-weight: var(--combobox-group-label-font-weight, var(--fw-medium, 500));
-  }
+    .combobox-group-label {
+      padding: var(--combobox-group-label-padding, 0 0.75em);
+      color: var(--combobox-group-label-color, color-mix(in oklch, currentColor 70%, transparent));
+      font-size: var(--combobox-group-label-font-size, var(--fs-300, 0.875em));
+      font-weight: var(--combobox-group-label-font-weight, var(--fw-medium, 500));
+    }
 
-  .combobox-group {
-    display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    .combobox-group {
+      display: grid;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
   }
 </style>

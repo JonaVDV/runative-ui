@@ -8,6 +8,7 @@
   import ComboboxGroup from "./ComboboxGroup.svelte";
   import Separator from "$lib/components/Separator/Separator.svelte";
   import type { Canvas } from "storybook/internal/csf";
+  import Button from "../Button/Button.svelte";
 
   const FRAMEWORKS = ["Next.js", "SvelteKit", "Astro", "Nuxt.js", "Remix"];
 
@@ -142,6 +143,7 @@
     onsubmit={(event) => {
       event.preventDefault();
       submitted = Array.from(new FormData(event.currentTarget).entries());
+      alert("submitted" + JSON.stringify(submitted));
     }}
   >
     <Combobox
@@ -284,19 +286,21 @@
     const active = input.getAttribute("aria-activedescendant");
     await expect(document.getElementById(active!)).toHaveAttribute("data-highlighted");
 
-    // End jumps to the last option, Home back to the first, and both wrap
-    await userEvent.keyboard("{End}");
+    // ArrowUp from the first option wraps to the last
+    await userEvent.keyboard("{ArrowUp}{ArrowUp}");
     await expect(
       document.getElementById(input.getAttribute("aria-activedescendant")!),
     ).toHaveTextContent("Remix");
-    await userEvent.keyboard("{Home}");
-    await expect(
-      document.getElementById(input.getAttribute("aria-activedescendant")!),
-    ).toHaveTextContent("Next.js");
-    await userEvent.keyboard("{ArrowUp}");
-    await expect(
-      document.getElementById(input.getAttribute("aria-activedescendant")!),
-    ).toHaveTextContent("Remix");
+
+    // the listbox is what aria-controls points at, not the popover around it
+    await expect(document.getElementById(input.getAttribute("aria-controls")!)).toHaveAttribute(
+      "role",
+      "listbox",
+    );
+
+    // Tab moves on and closes the list
+    await userEvent.keyboard("{Tab}");
+    await expect(input).toHaveAttribute("aria-expanded", "false");
   }}
 >
   {#snippet template()}
@@ -477,6 +481,25 @@
       {#snippet trigger({ props })}
         <ComboboxInput {...props} />
       {/snippet}
+      <ComboboxGroup label="React">
+        <ComboboxItem value="Next.js" keywords={["react"]}>Next.js</ComboboxItem>
+        <ComboboxItem value="Remix" keywords={["react"]}>Remix</ComboboxItem>
+      </ComboboxGroup>
+      <ComboboxGroup label="Other">
+        <ComboboxItem value="Astro">Astro</ComboboxItem>
+      </ComboboxGroup>
+    </Combobox>
+  {/snippet}
+</Story>
+
+<Story name="as part of a menu">
+  {#snippet template(args)}
+    <Combobox multiple label="framework" items={FRAMEWORKS} position="right span-bottom">
+      {#snippet trigger({ props })}
+        <Button {...props}>please select a label</Button>
+      {/snippet}
+      <ComboboxInput showTrigger={false}></ComboboxInput>
+
       <ComboboxGroup label="React">
         <ComboboxItem value="Next.js" keywords={["react"]}>Next.js</ComboboxItem>
         <ComboboxItem value="Remix" keywords={["react"]}>Remix</ComboboxItem>
