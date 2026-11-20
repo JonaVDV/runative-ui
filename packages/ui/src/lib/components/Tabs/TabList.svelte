@@ -7,13 +7,19 @@
     children?: Snippet;
   }
 
-  let { children }: Props = $props();
+  // rest carries aria-label/aria-labelledby: a tablist needs a name
+  let { children, class: className, ...rest }: Props = $props();
 </script>
 
 <!-- tabindex=-1: Firefox makes overflow-scroll containers keyboard-focusable, which
 would put the tablist itself in the tab order ahead of the roving buttons. Opt out;
 arrow keys already move focus between tabs and scroll the active one into view. -->
-<div class="tablist" tabindex="-1" {@attach focusgroup({ behavior: "tablist" })}>
+<div
+  {...rest}
+  class={["tablist", className]}
+  tabindex="-1"
+  {@attach focusgroup({ behavior: "tablist" })}
+>
   {@render children?.()}
 </div>
 
