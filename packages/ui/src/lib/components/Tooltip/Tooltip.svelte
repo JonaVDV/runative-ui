@@ -35,6 +35,8 @@
     {@render triggerProp({
       props: {
         ...props,
+        // popovertarget is the tooltip element's id
+        "aria-describedby": props.popovertarget,
         [createAttachmentKey()]: interestFor({
           id: id,
           group: "tooltip",
