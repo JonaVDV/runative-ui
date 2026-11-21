@@ -84,7 +84,7 @@
       --_dropdown-item-padding: var(--dropdown-item-padding, 0.5em);
       --_dropdown-item-border-radius: var(--dropdown-item-border-radius, 0.5rem);
       --_dropdown-item-background: var(--dropdown-item-background, transparent);
-      --_dropdown-item-color: var(--dropdown-item-color, inherit);
+      --_dropdown-item-color: var(--dropdown-item-color, var(--color-text));
       --_dropdown-item-font-size: var(--dropdown-item-font-size, 0.875rem);
       --_dropdown-item-gap: var(--dropdown-item-gap, 0.5em);
 
