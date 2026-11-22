@@ -15,6 +15,7 @@
             onpointerleave?: HTMLAttributes<HTMLElement>["onpointerleave"];
             onfocus?: HTMLAttributes<HTMLElement>["onfocus"];
             onblur?: HTMLAttributes<HTMLElement>["onblur"];
+            "aria-describedby"?: string;
             value?: string;
           };
         },
