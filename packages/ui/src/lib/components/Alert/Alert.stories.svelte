@@ -13,7 +13,7 @@
     argTypes: {
       variant: {
         control: { type: "select" },
-        options: ["default", "success", "warning", "error", "info"],
+        options: ["default", "success", "warning", "danger", "info"],
       },
     },
   });
@@ -45,10 +45,10 @@
           <p>This action may have unintended consequences. Proceed with caution.</p>
         </div>
       </Alert>
-      <Alert variant="error">
+      <Alert variant="danger">
         <CircleXIcon style="flex-shrink: 0; align-self: start;" />
         <div>
-          <strong>Error</strong>
+          <strong>danger</strong>
           <p>Something went wrong. Please try again or contact support.</p>
         </div>
       </Alert>
@@ -99,12 +99,12 @@
   {/snippet}
 </Story>
 
-<Story name="Error" args={{ variant: "error" }}>
+<Story name="danger" args={{ variant: "danger" }}>
   {#snippet template(args)}
     <Alert {...args}>
       <CircleXIcon style="flex-shrink: 0; align-self: start;" />
       <div>
-        <strong>Error</strong>
+        <strong>danger</strong>
         <p>Something went wrong. Please try again or contact support.</p>
       </div>
     </Alert>

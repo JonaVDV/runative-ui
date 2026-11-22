@@ -1,12 +1,13 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
+  import type { AlertVariant } from "../../types";
 
   interface Props extends HTMLAttributes<HTMLDivElement> {
     children?: Snippet;
     actions?: Snippet;
     ref?: HTMLElement | null;
-    variant?: "default" | "success" | "danger" | "warning" | "info";
+    variant?: AlertVariant;
   }
 
   let {
