@@ -1,11 +1,9 @@
 <script module lang="ts">
   export type HeadingLevel = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
-  // Built-in size variants match the levels; consumers can add their own
-  // (e.g. `display`, `eyebrow`) in styles/variants/heading.css — hence the open union.
-  export type HeadingVariant = HeadingLevel | "none" | (string & {});
 </script>
 
 <script lang="ts">
+  import type { HeadingVariant } from "../../types";
   import type { HTMLAttributes } from "svelte/elements";
 
   interface Props extends HTMLAttributes<HTMLHeadingElement> {
