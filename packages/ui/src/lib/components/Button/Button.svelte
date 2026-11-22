@@ -1,20 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import type { HTMLButtonAttributes, HTMLAnchorAttributes } from "svelte/elements";
-  import { type ConditionalProps } from "../../types";
-
-  /**
-   * Edit this type to add more variants
-   */
-  type ButtonVariant =
-    | "stripped"
-    | "primary"
-    | "secondary"
-    | "ghost"
-    | "outline"
-    | "danger"
-    | (string & {});
-  type ButtonSize = "icon" | "small" | "large" | (string & {});
+  import type { ButtonSize, ButtonVariant, ConditionalProps } from "../../types";
 
   interface BaseProps {
     children: Snippet;
@@ -57,6 +44,8 @@
       --_button-background: var(--button-background, var(--color-primary));
       --_button-color: var(--button-color, var(--color-surface));
       --_button-border-color: var(--button-border-color, transparent);
+      --_button-border-width: var(--button-border-width, 0px);
+      --_button-border-style: var(--button-border-style, solid);
       --_button-font-size: var(--button-font-size, 1rem);
       --_button-font-weight: var(--button-font-weight, 600);
       --_button-padding: var(--button-padding, 0.75em 1.5em);
@@ -72,7 +61,8 @@
       --_button-active-h: var(--button-active-h, 0);
 
       padding: var(--_button-padding);
-      border: var(--button-border, 0);
+      border-width: var(--_button-border-width);
+      border-style: var(--_button-border-style);
       border-color: var(--_button-border-color);
       border-radius: var(--_button-border-radius);
       font-size: var(--_button-font-size);

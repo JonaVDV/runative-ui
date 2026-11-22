@@ -13,7 +13,7 @@
       style: { control: "object" },
       variant: {
         control: { type: "select" },
-        options: ["stripped", "primary", "secondary", "ghost", "outline", "destructive"],
+        options: ["stripped", "primary", "secondary", "ghost", "outline", "danger"],
       },
       size: {
         control: { type: "select" },
@@ -48,7 +48,7 @@
 
 <Story name="Outline" args={{ variant: "outline" }}>Outline</Story>
 
-<Story name="Destructive" args={{ variant: "destructive" }}>Destructive</Story>
+<Story name="danger" args={{ variant: "danger" }}>danger</Story>
 
 <!-- ── Disabled ───────────────────────────────────────────────────────────── -->
 
@@ -59,7 +59,7 @@
       <Button variant="secondary" disabled>Secondary</Button>
       <Button variant="ghost" disabled>Ghost</Button>
       <Button variant="outline" disabled>Outline</Button>
-      <Button variant="destructive" disabled>Destructive</Button>
+      <Button variant="danger" disabled>danger</Button>
     </ButtonGroup>
   {/snippet}
 </Story>
@@ -80,11 +80,21 @@
 <Story name="Sizes / Icon">
   {#snippet template()}
     <ButtonGroup>
-      <Button variant="primary" size="icon"><PlusIcon width="16" height="16" /></Button>
-      <Button variant="secondary" size="icon"><PlusIcon width="16" height="16" /></Button>
-      <Button variant="ghost" size="icon"><PlusIcon width="16" height="16" /></Button>
-      <Button variant="outline" size="icon"><PlusIcon width="16" height="16" /></Button>
-      <Button variant="destructive" size="icon"><PlusIcon width="16" height="16" /></Button>
+      <Button aria-label="test" variant="primary" size="icon"
+        ><PlusIcon width="16" height="16" /></Button
+      >
+      <Button aria-label="test" variant="secondary" size="icon"
+        ><PlusIcon width="16" height="16" /></Button
+      >
+      <Button aria-label="test" variant="ghost" size="icon"
+        ><PlusIcon width="16" height="16" /></Button
+      >
+      <Button aria-label="test" variant="outline" size="icon"
+        ><PlusIcon width="16" height="16" /></Button
+      >
+      <Button aria-label="test" variant="danger" size="icon"
+        ><PlusIcon width="16" height="16" /></Button
+      >
     </ButtonGroup>
   {/snippet}
 </Story>
@@ -137,7 +147,7 @@
       <Button variant="secondary">Secondary</Button>
       <Button variant="ghost">Ghost</Button>
       <Button variant="outline">Outline</Button>
-      <Button variant="destructive">Destructive</Button>
+      <Button variant="danger">danger</Button>
     </ButtonGroup>
   {/snippet}
 </Story>
