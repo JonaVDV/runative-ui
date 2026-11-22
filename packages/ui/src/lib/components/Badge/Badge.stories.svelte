@@ -13,7 +13,7 @@
     argTypes: {
       variant: {
         control: { type: "select" },
-        options: ["default", "success", "warning", "error", "info"],
+        options: ["default", "success", "warning", "danger", "info"],
       },
     },
   });
@@ -27,7 +27,7 @@
       <Badge variant="default">Default</Badge>
       <Badge variant="success">Success</Badge>
       <Badge variant="warning">Warning</Badge>
-      <Badge variant="error">Error</Badge>
+      <Badge variant="danger">danger</Badge>
       <Badge variant="info">Info</Badge>
     </div>
   {/snippet}
@@ -51,9 +51,9 @@
   {/snippet}
 </Story>
 
-<Story name="Error" args={{ variant: "error" }}>
+<Story name="danger" args={{ variant: "danger" }}>
   {#snippet template(args)}
-    <Badge {...args}>Error</Badge>
+    <Badge {...args}>danger</Badge>
   {/snippet}
 </Story>
 
@@ -70,7 +70,7 @@
     <div class="flex-group">
       <Badge variant="success"><CircleCheckIcon />Success</Badge>
       <Badge variant="warning"><TriangleAlertIcon />Warning</Badge>
-      <Badge variant="error"><CircleXIcon />Error</Badge>
+      <Badge variant="danger"><CircleXIcon />danger</Badge>
       <Badge variant="info"><InfoIcon />Info</Badge>
     </div>
   {/snippet}
@@ -90,8 +90,8 @@
       <Badge variant="warning" style="--badge-border-width: 1.5px; --badge-background: transparent;"
         >Warning</Badge
       >
-      <Badge variant="error" style="--badge-border-width: 1.5px; --badge-background: transparent;"
-        >Error</Badge
+      <Badge variant="danger" style="--badge-border-width: 1.5px; --badge-background: transparent;"
+        >danger</Badge
       >
       <Badge variant="info" style="--badge-border-width: 1.5px; --badge-background: transparent;"
         >Info</Badge

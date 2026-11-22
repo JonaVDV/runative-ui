@@ -1,8 +1,5 @@
-<script module lang="ts">
-  export type BadgeVariant = "default" | "success" | "warning" | "danger" | "info";
-</script>
-
 <script lang="ts">
+  import type { BadgeVariant } from "../../types";
   import type { HTMLAttributes } from "svelte/elements";
 
   interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
