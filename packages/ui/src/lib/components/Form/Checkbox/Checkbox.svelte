@@ -71,11 +71,15 @@
       &:hover {
         --_checkbox-border-color: var(--checkbox-border-hover-color, var(--color-border));
       }
+      /* checkbox knob → shared --focus-outline-* → token (WCAG 2.4.7) */
       &:focus-visible {
-        --_checkbox-focus-outline: var(--checkbox-outline-width, 3px) solid
-          var(--checkbox-outline-color, oklch(from var(--_checkbox-border-color) h s l / 0.3));
         --_checkbox-border-color: var(--checkbox-border-focus-color, var(--color-border));
-        outline: var(--_checkbox-focus-outline);
+        outline: var(--checkbox-focus-outline-width, var(--focus-outline-width, 3px)) solid
+          var(
+            --checkbox-focus-outline-color,
+            color-mix(in oklch, var(--focus-outline-color, var(--color-outline)) 50%, transparent)
+          );
+        outline-offset: var(--checkbox-focus-outline-offset, 0px);
       }
       &:is(:checked, :indeterminate) {
         --_checkbox-border-color: var(--checkbox-border-checked-color, var(--color-border));
