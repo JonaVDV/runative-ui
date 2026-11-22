@@ -1,9 +1,5 @@
-<script module lang="ts">
-  export type ToggleVariant = "default" | (string & {});
-  export type ToggleSize = "sm" | "md" | "lg" | (string & {});
-</script>
-
 <script lang="ts">
+  import type { ToggleSize, ToggleVariant } from "../../types";
   import type { HTMLButtonAttributes } from "svelte/elements";
 
   interface Props extends Omit<HTMLButtonAttributes, "aria-pressed"> {
