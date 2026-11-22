@@ -15,6 +15,11 @@
  * --checkbox-border-focus-color: var(--color-border);
  * --checkbox-border-checked-color: var(--color-border);
  *
+ * -- Focus ring (falls back to the shared --focus-outline-width/-color)
+ * --checkbox-focus-outline-width: var(--focus-outline-width, 3px);
+ * --checkbox-focus-outline-color: --focus-outline-color (or --color-outline) at 50%;
+ * --checkbox-focus-outline-offset: 0px;
+ *
  * -- Box
  * --checkbox-size: 1.25rem;
  * --checkbox-border-radius: 0.25rem;

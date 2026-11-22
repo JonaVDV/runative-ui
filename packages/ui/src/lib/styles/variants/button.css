@@ -85,7 +85,7 @@
   [data-variant="outline"] {
     --button-background: transparent;
     --button-color: var(--color-primary);
-    --button-border: 1.5px solid;
+    --button-border-width: 1.5px;
     --button-border-color: var(--color-primary);
 
     --button-hover-background: color-mix(in oklch, var(--color-primary) 10%, transparent);

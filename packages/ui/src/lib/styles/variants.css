@@ -10,7 +10,7 @@
  *   @import url("@runative/ui/styles/variants/button.css");
  *   @import url("./my-badge-variants.css");
  *
- * Everything here sits in @layer components, so an unlayered rule in your own
+ * Everything here sits in @layer runative.components, so an unlayered rule in your own
  * CSS overrides it without !important regardless of specificity.
  */
 

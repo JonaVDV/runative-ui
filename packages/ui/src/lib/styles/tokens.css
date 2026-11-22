@@ -5,7 +5,7 @@
    not a palette you have to fight.
 
    @link https://utopia.fyi/type/calculator?c=375,16,1.414,1440,20,1.414,5,1,800&s=0.75|0.5|0.25,1.5|2|3|4|6,s-l&g=s,l,xl,12 */
-@layer tokens {
+@layer runative.tokens {
   html {
     interpolate-size: allow-keywords;
     accent-color: var(--color-primary);
@@ -72,7 +72,7 @@
     --radius-1: 0.25rem;
     --radius-2: 0.375rem;
     --radius-3: 0.5rem;
-    --radius-4: 0.6125rem;
+    --radius-4: 0.625rem;
     --radius-5: 0.75rem;
     --radius-6: 1rem;
     --radius-7: 1.25rem;
