@@ -26,7 +26,7 @@
 <Story name="Standard Content">
   {#snippet template(args)}
     <Dialog {...args}>
-      {#snippet trigger({ triggerProps })}
+      {#snippet trigger({ props: triggerProps })}
         <Button {...triggerProps}>Open Standard Dialog</Button>
       {/snippet}
 
@@ -62,7 +62,7 @@
 				--dialog-max-width: 35rem;
 			"
     >
-      {#snippet trigger({ triggerProps })}
+      {#snippet trigger({ props: triggerProps })}
         <Button {...triggerProps} variant="primary">
           Invite Member
           <UserPlus />
@@ -112,7 +112,7 @@
   {/snippet}
 </Story>
 
-<Story name="Production Example: Destructive Action" args={{ lightDismiss: false }}>
+<Story name="Production Example: danger Action" args={{ lightDismiss: false }}>
   {#snippet template(args)}
     <Dialog
       {...args}
@@ -123,7 +123,7 @@
 				--dialog-footer-gap: 1rem;
 			"
     >
-      {#snippet trigger({ triggerProps })}
+      {#snippet trigger({ props: triggerProps })}
         <Button {...triggerProps} variant="danger">
           Delete Project
           <Trash />
@@ -169,7 +169,7 @@
 				--dialog-padding: 2rem;
 			"
     >
-      {#snippet trigger({ triggerProps })}
+      {#snippet trigger({ props: triggerProps })}
         <Button {...triggerProps} variant="secondary">Centered Layout</Button>
       {/snippet}
 
@@ -201,7 +201,7 @@
 				--dialog-content-background: var(--color-surface-raised);
 			"
     >
-      {#snippet trigger({ triggerProps })}
+      {#snippet trigger({ props: triggerProps })}
         <Button {...triggerProps} variant="ghost">Gradient Header</Button>
       {/snippet}
 

@@ -29,15 +29,7 @@
     trigger?: Snippet<
       [
         {
-          /**
-           * The ID of the dialog.
-           */
-          dialogId: string;
-          /**
-           * Props to spread onto the trigger button.
-           * Includes commandfor, command, and onclick for progressive enhancement.
-           */
-          triggerProps: {
+          props: {
             commandfor: string;
             command: "show-modal";
             onclick: () => void;
@@ -123,19 +115,18 @@
   /**
    * Track dialog's actual open state and sync with bindable open prop
    */
-  $effect.pre(() => {
-    if (ref) {
-      const isOpen = ref.open;
-      if (open !== isOpen) {
-        open = isOpen;
-      }
+  $effect(() => {
+    if (!ref) return;
+    if (open) {
+      ref.showModal();
+    } else {
+      ref.requestClose();
     }
   });
 </script>
 
 {@render trigger?.({
-  dialogId,
-  triggerProps: {
+  props: {
     commandfor: dialogId,
     command: "show-modal",
     onclick: handleOpen,
@@ -200,183 +191,185 @@
 </dialog>
 
 <style>
-  dialog:modal {
-    /** --- Public Styling API --- */
-    /** These variables can be overridden by consumers */
-    --_dialog-background: var(--dialog-background, var(--color-surface));
-    --_dialog-color: var(--dialog-color, oklch(from var(--color-text) calc(l - 0.04) c h));
-    --_dialog-padding: var(--dialog-padding, 1.5em);
-    --_dialog-border-radius: var(--dialog-border-radius, 8px);
-    --_dialog-border-width: var(--dialog-border-width, 1px);
-    --_dialog-border-color: var(--dialog-border-color, var(--color-border));
-    --_dialog-max-width: var(--dialog-max-width, 30rem);
-    /* spacing is owned by section padding (same model as Card), so default to 0 */
-    --_dialog-spacing: var(--dialog-spacing, 0);
-    --_dialog-max-height: var(--dialog-max-height, 90vh);
-    --_dialog-box-shadow: var(--dialog-box-shadow, 0 10px 15px -3px rgb(0 0 0 / 0.1));
+  @layer runative.components {
+    dialog:modal {
+      /** --- Public Styling API --- */
+      /** These variables can be overridden by consumers */
+      --_dialog-background: var(--dialog-background, var(--color-surface));
+      --_dialog-color: var(--dialog-color, oklch(from var(--color-text) calc(l - 0.04) c h));
+      --_dialog-padding: var(--dialog-padding, 1.5em);
+      --_dialog-border-radius: var(--dialog-border-radius, 8px);
+      --_dialog-border-width: var(--dialog-border-width, 1px);
+      --_dialog-border-color: var(--dialog-border-color, var(--color-border));
+      --_dialog-max-width: var(--dialog-max-width, 30rem);
+      /* spacing is owned by section padding (same model as Card), so default to 0 */
+      --_dialog-spacing: var(--dialog-spacing, 0);
+      --_dialog-max-height: var(--dialog-max-height, 90vh);
+      --_dialog-box-shadow: var(--dialog-box-shadow, 0 10px 15px -3px rgb(0 0 0 / 0.1));
 
-    /* Responsive container: the min() keeps this much breathing room from the
-		   viewport edges so the panel never touches them. A Sheet sets it to 0 to
-		   go full-bleed on its stretched axis. */
-    --_dialog-viewport-margin: var(--dialog-viewport-margin, 2em);
+      /* Responsive container: the min() keeps this much breathing room from the
+  		   viewport edges so the panel never touches them. A Sheet sets it to 0 to
+  		   go full-bleed on its stretched axis. */
+      --_dialog-viewport-margin: var(--dialog-viewport-margin, 2em);
 
-    /* Placement/sizing hooks — a Sheet overrides these to pin to an edge.
-		   Defaults reproduce the centered dialog exactly. */
-    --_dialog-margin: var(--dialog-margin, auto);
-    --_dialog-width: var(
-      --dialog-width,
-      min(100% - var(--_dialog-viewport-margin), var(--_dialog-max-width))
-    );
-    --_dialog-height: var(--dialog-height, fit-content);
+      /* Placement/sizing hooks — a Sheet overrides these to pin to an edge.
+  		   Defaults reproduce the centered dialog exactly. */
+      --_dialog-margin: var(--dialog-margin, auto);
+      --_dialog-width: var(
+        --dialog-width,
+        min(100% - var(--_dialog-viewport-margin), var(--_dialog-max-width))
+      );
+      --_dialog-height: var(--dialog-height, fit-content);
 
-    /* Enter/exit animation. --dialog-enter-translate is the closed-state offset
-		   (0 0 = pure fade); a Sheet sets e.g. `100% 0` to slide in from the right. */
-    --_dialog-enter-translate: var(--dialog-enter-translate, 0 0);
-    --_dialog-transition: var(
-      --dialog-transition,
-      opacity 0.2s ease-in-out,
-      translate 0.2s ease-in-out,
-      display 0.2s,
-      overlay 0.2s
-    );
+      /* Enter/exit animation. --dialog-enter-translate is the closed-state offset
+  		   (0 0 = pure fade); a Sheet sets e.g. `100% 0` to slide in from the right. */
+      --_dialog-enter-translate: var(--dialog-enter-translate, 0 0);
+      --_dialog-transition: var(
+        --dialog-transition,
+        opacity 0.2s ease-in-out,
+        translate 0.2s ease-in-out,
+        display 0.2s,
+        overlay 0.2s
+      );
 
-    /** Header */
-    --_dialog-header-background: var(--dialog-header-background, inherit);
-    --_dialog-header-color: var(--dialog-header-color, inherit);
-    --_dialog-header-padding: var(--dialog-header-padding, var(--_dialog-padding));
-    --_dialog-header-border-bottom: var(--dialog-header-border-bottom, none);
-    --_dialog-header-gap: var(--dialog-header-gap, 0.5em);
-    --_dialog-header-align: var(--dialog-header-align, center);
+      /** Header */
+      --_dialog-header-background: var(--dialog-header-background, inherit);
+      --_dialog-header-color: var(--dialog-header-color, inherit);
+      --_dialog-header-padding: var(--dialog-header-padding, var(--_dialog-padding));
+      --_dialog-header-border-bottom: var(--dialog-header-border-bottom, none);
+      --_dialog-header-gap: var(--dialog-header-gap, 0.5em);
+      --_dialog-header-align: var(--dialog-header-align, center);
 
-    /** Content */
-    --_dialog-content-background: var(--dialog-content-background, inherit);
-    --_dialog-content-padding: var(--dialog-content-padding, var(--_dialog-padding));
+      /** Content */
+      --_dialog-content-background: var(--dialog-content-background, inherit);
+      --_dialog-content-padding: var(--dialog-content-padding, var(--_dialog-padding));
 
-    /** Footer */
-    --_dialog-footer-background: var(--dialog-footer-background, inherit);
-    --_dialog-footer-color: var(--dialog-footer-color, inherit);
-    --_dialog-footer-padding: var(--dialog-footer-padding, var(--_dialog-padding));
-    --_dialog-footer-border-top: var(--dialog-footer-border-top, none);
-    --_dialog-footer-gap: var(--dialog-footer-gap, 0.75em);
-    --_dialog-footer-justify: var(--dialog-footer-justify, flex-end);
+      /** Footer */
+      --_dialog-footer-background: var(--dialog-footer-background, inherit);
+      --_dialog-footer-color: var(--dialog-footer-color, inherit);
+      --_dialog-footer-padding: var(--dialog-footer-padding, var(--_dialog-padding));
+      --_dialog-footer-border-top: var(--dialog-footer-border-top, none);
+      --_dialog-footer-gap: var(--dialog-footer-gap, 0.75em);
+      --_dialog-footer-justify: var(--dialog-footer-justify, flex-end);
 
-    /** --- Layout ---*/
-    margin: var(--_dialog-margin);
-    width: var(--_dialog-width);
-    height: var(--_dialog-height);
-    max-width: min(100% - var(--_dialog-viewport-margin), var(--_dialog-max-width));
-    max-height: min(100% - var(--_dialog-viewport-margin), var(--_dialog-max-height));
-    padding: 0; /** Padding moved to sub-elements for edge-to-edge borders */
+      /** --- Layout ---*/
+      margin: var(--_dialog-margin);
+      width: var(--_dialog-width);
+      height: var(--_dialog-height);
+      max-width: min(100% - var(--_dialog-viewport-margin), var(--_dialog-max-width));
+      max-height: min(100% - var(--_dialog-viewport-margin), var(--_dialog-max-height));
+      padding: 0; /** Padding moved to sub-elements for edge-to-edge borders */
 
-    /** --- Appearance ---*/
-    background: var(--_dialog-background);
-    color: var(--_dialog-color);
-    border: var(--_dialog-border-width) solid var(--_dialog-border-color);
-    border-radius: var(--_dialog-border-radius);
-    box-shadow: var(--_dialog-box-shadow);
+      /** --- Appearance ---*/
+      background: var(--_dialog-background);
+      color: var(--_dialog-color);
+      border: var(--_dialog-border-width) solid var(--_dialog-border-color);
+      border-radius: var(--_dialog-border-radius);
+      box-shadow: var(--_dialog-box-shadow);
 
-    /** --- Behavior ---*/
-    overflow: hidden;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    gap: var(--_dialog-spacing);
+      /** --- Behavior ---*/
+      overflow: hidden;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      gap: var(--_dialog-spacing);
 
-    /** --- Transitions ---*/
-    /** allow-discrete lets display animate (Chrome 117+, Firefox 129+, Safari 17.4+) */
-    transition-behavior: allow-discrete;
-    opacity: 0;
-    translate: var(--_dialog-enter-translate);
-    transition: var(--_dialog-transition);
-
-    &[open] {
-      opacity: 1;
-      translate: 0 0;
-    }
-  }
-
-  /* Header & footer carry full padding so any background/border fills edge-to-edge. */
-  .dialog-header {
-    background: var(--_dialog-header-background);
-    color: var(--_dialog-header-color);
-    padding: var(--_dialog-header-padding);
-    border-bottom: var(--_dialog-header-border-bottom);
-    gap: var(--_dialog-header-gap);
-    position: relative;
-  }
-
-  /* Content takes its vertical space from neighbours; pads its own edge only
-	   when it's the first/last section. */
-  .dialog-content {
-    background: var(--_dialog-content-background);
-    padding-inline: var(--_dialog-content-padding);
-    padding-block: var(--dialog-content-padding-block, 0);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-
-    &:first-child {
-      padding-block-start: var(--_dialog-content-padding);
-    }
-    &:last-child {
-      padding-block-end: var(--_dialog-content-padding);
-    }
-  }
-
-  .dialog-footer {
-    background: var(--_dialog-footer-background);
-    color: var(--_dialog-footer-color);
-    padding: var(--_dialog-footer-padding);
-    border-top: var(--_dialog-footer-border-top);
-    display: flex;
-    flex-wrap: wrap;
-    margin-block-start: auto;
-    justify-content: var(--_dialog-footer-justify);
-    gap: var(--_dialog-footer-gap);
-  }
-
-  /**
-	 * Backdrop - semi-transparent overlay behind the dialog
-	 * Smooth transition with the dialog itself for cohesive UX
-	 */
-  dialog::backdrop {
-    --_dialog-backdrop-background: var(--dialog-backdrop-background, hsl(0 0% 0% / 0.5));
-    --_dialog-backdrop-blur: var(--dialog-backdrop-blur, 4px);
-
-    background-color: var(--_dialog-backdrop-background);
-    backdrop-filter: blur(var(--_dialog-backdrop-blur));
-
-    transition-behavior: allow-discrete;
-    transition:
-      opacity 0.2s ease-in-out,
-      overlay 0.2s;
-  }
-
-  /**
-	 * Entry animation
-	 * Defines the starting state before the dialog opens
-	 * Used by @starting-style in modern browsers
-	 */
-  @starting-style {
-    dialog[open] {
+      /** --- Transitions ---*/
+      /** allow-discrete lets display animate (Chrome 117+, Firefox 129+, Safari 17.4+) */
+      transition-behavior: allow-discrete;
       opacity: 0;
       translate: var(--_dialog-enter-translate);
+      transition: var(--_dialog-transition);
+
+      &[open] {
+        opacity: 1;
+        translate: 0 0;
+      }
     }
 
+    /* Header & footer carry full padding so any background/border fills edge-to-edge. */
+    .dialog-header {
+      background: var(--_dialog-header-background);
+      color: var(--_dialog-header-color);
+      padding: var(--_dialog-header-padding);
+      border-bottom: var(--_dialog-header-border-bottom);
+      gap: var(--_dialog-header-gap);
+      position: relative;
+    }
+
+    /* Content takes its vertical space from neighbours; pads its own edge only
+  	   when it's the first/last section. */
+    .dialog-content {
+      background: var(--_dialog-content-background);
+      padding-inline: var(--_dialog-content-padding);
+      padding-block: var(--dialog-content-padding-block, 0);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+
+      &:first-child {
+        padding-block-start: var(--_dialog-content-padding);
+      }
+      &:last-child {
+        padding-block-end: var(--_dialog-content-padding);
+      }
+    }
+
+    .dialog-footer {
+      background: var(--_dialog-footer-background);
+      color: var(--_dialog-footer-color);
+      padding: var(--_dialog-footer-padding);
+      border-top: var(--_dialog-footer-border-top);
+      display: flex;
+      flex-wrap: wrap;
+      margin-block-start: auto;
+      justify-content: var(--_dialog-footer-justify);
+      gap: var(--_dialog-footer-gap);
+    }
+
+    /**
+  	 * Backdrop - semi-transparent overlay behind the dialog
+  	 * Smooth transition with the dialog itself for cohesive UX
+  	 */
     dialog::backdrop {
-      opacity: 0;
+      --_dialog-backdrop-background: var(--dialog-backdrop-background, hsl(0 0% 0% / 0.5));
+      --_dialog-backdrop-blur: var(--dialog-backdrop-blur, 4px);
+
+      background-color: var(--_dialog-backdrop-background);
+      backdrop-filter: blur(var(--_dialog-backdrop-blur));
+
+      transition-behavior: allow-discrete;
+      transition:
+        opacity 0.2s ease-in-out,
+        overlay 0.2s;
     }
-  }
 
-  /**
-	 * Close Button
-	 * Positioned in the top-right corner of the dialog
-	 * Explicitly positioned to avoid header content collision
-	 */
-  dialog:modal :global([data-dialog-close]) {
-    --_dialog-close-margin: var(--dialog-close-margin, 0.5em);
+    /**
+  	 * Entry animation
+  	 * Defines the starting state before the dialog opens
+  	 * Used by @starting-style in modern browsers
+  	 */
+    @starting-style {
+      dialog[open] {
+        opacity: 0;
+        translate: var(--_dialog-enter-translate);
+      }
 
-    float: inline-end;
-    margin-inline-start: var(--_dialog-close-margin);
-    z-index: 2;
+      dialog::backdrop {
+        opacity: 0;
+      }
+    }
+
+    /**
+  	 * Close Button
+  	 * Positioned in the top-right corner of the dialog
+  	 * Explicitly positioned to avoid header content collision
+  	 */
+    dialog:modal :global([data-dialog-close]) {
+      --_dialog-close-margin: var(--dialog-close-margin, 0.5em);
+
+      float: inline-end;
+      margin-inline-start: var(--_dialog-close-margin);
+      z-index: 2;
+    }
   }
 </style>
