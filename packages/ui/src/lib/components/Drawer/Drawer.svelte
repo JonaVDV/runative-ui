@@ -96,23 +96,25 @@
 </Sheet>
 
 <style>
-  .drawer-handle-row {
-    display: grid;
-    justify-items: center;
-    gap: var(--drawer-handle-gap, 0.75em);
-  }
+  @layer runative.components {
+    .drawer-handle-row {
+      display: grid;
+      justify-items: center;
+      gap: var(--drawer-handle-gap, 0.75em);
+    }
 
-  .drawer-handle {
-    /* touch-action:none so the browser doesn't steal the gesture for scrolling. */
-    touch-action: none;
-    cursor: grab;
-    width: var(--drawer-handle-width, 2.5rem);
-    height: var(--drawer-handle-height, 0.375rem);
-    border-radius: 100vmax;
-    background: var(--drawer-handle-color, currentColor);
-    opacity: var(--drawer-handle-opacity, 0.25);
-  }
-  .drawer-handle:active {
-    cursor: grabbing;
+    .drawer-handle {
+      /* touch-action:none so the browser doesn't steal the gesture for scrolling. */
+      touch-action: none;
+      cursor: grab;
+      width: var(--drawer-handle-width, 2.5rem);
+      height: var(--drawer-handle-height, 0.375rem);
+      border-radius: 100vmax;
+      background: var(--drawer-handle-color, currentColor);
+      opacity: var(--drawer-handle-opacity, 0.25);
+    }
+    .drawer-handle:active {
+      cursor: grabbing;
+    }
   }
 </style>

@@ -15,7 +15,7 @@
 <Story name="Default">
   {#snippet template()}
     <Drawer side="bottom">
-      {#snippet trigger({ triggerProps })}
+      {#snippet trigger({ props: triggerProps })}
         <Button {...triggerProps} variant="primary">Open Drawer</Button>
       {/snippet}
 
