@@ -51,71 +51,73 @@
 </section>
 
 <style>
-  .sidebar-section {
-    --_sidebar-section-padding-inline: var(--sidebar-section-padding-inline, 0.5em);
-    display: grid;
-    gap: var(--sidebar-section-gap, 0.25em);
-    padding-block: var(--sidebar-section-padding-block, 0.75em);
-    /*
-		 * Same gate as SidebarItem: collapses inline padding to zero at
-		 * icon-rail width, preserving user-set value when expanded.
-		 */
-    padding-inline: var(--_sidebar-section-padding-inline);
-  }
+  @layer runative.components {
+    .sidebar-section {
+      --_sidebar-section-padding-inline: var(--sidebar-section-padding-inline, 0.5em);
+      display: grid;
+      gap: var(--sidebar-section-gap, 0.25em);
+      padding-block: var(--sidebar-section-padding-block, 0.75em);
+      /*
+  		 * Same gate as SidebarItem: collapses inline padding to zero at
+  		 * icon-rail width, preserving user-set value when expanded.
+  		 */
+      padding-inline: var(--_sidebar-section-padding-inline);
+    }
 
-  .sidebar-section-label {
-    font-size: var(--sidebar-section-label-size, 0.6875rem);
-    font-weight: var(--sidebar-section-label-weight, 600);
-    color: var(--sidebar-section-label-color, var(--color-text-muted));
-    letter-spacing: var(--sidebar-section-label-tracking, 0.05em);
-    text-transform: uppercase;
-    white-space: nowrap;
-    overflow: clip;
-    margin: 0;
-    text-overflow: ellipsis;
-    /*
-		 * Optional inset so the label aligns visually with item text
-		 * (items carry their own padding-inline, so this nudge is separate).
-		 */
-    padding-inline-start: min(
-      var(--sidebar-section-label-inset, 0.25rem),
-      max(0px, (100cqi - var(--sidebar-icons-only-width, 3rem)) * 9999)
-    );
-    visibility: visible;
-    transition-property: margin-block-start, opacity, visibility;
-    transition-duration: var(--sidebar-transition-duration);
-    /*
-		 * Enter: visibility snaps visible immediately so the fade-in is seen.
-		 * (Exit delay is set on the collapsed state below.)
-		 */
-    transition-delay: 0s;
-  }
+    .sidebar-section-label {
+      font-size: var(--sidebar-section-label-size, 0.6875rem);
+      font-weight: var(--sidebar-section-label-weight, 600);
+      color: var(--sidebar-section-label-color, var(--color-text-muted));
+      letter-spacing: var(--sidebar-section-label-tracking, 0.05em);
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: clip;
+      margin: 0;
+      text-overflow: ellipsis;
+      /*
+  		 * Optional inset so the label aligns visually with item text
+  		 * (items carry their own padding-inline, so this nudge is separate).
+  		 */
+      padding-inline-start: min(
+        var(--sidebar-section-label-inset, 0.25rem),
+        max(0px, (100cqi - var(--sidebar-icons-only-width, 3rem)) * 9999)
+      );
+      visibility: visible;
+      transition-property: margin-block-start, opacity, visibility;
+      transition-duration: var(--sidebar-transition-duration);
+      /*
+  		 * Enter: visibility snaps visible immediately so the fade-in is seen.
+  		 * (Exit delay is set on the collapsed state below.)
+  		 */
+      transition-delay: 0s;
+    }
 
-  [data-collapsed="true"] .sidebar-section-label {
-    margin-block-start: -1.5rem;
-    opacity: 0;
-    visibility: hidden;
-    /*
-		 * Exit: margin and opacity animate first; visibility only becomes hidden
-		 * after the transition completes so the element never obstructs pointers
-		 * or receives selection while the fade is playing.
-		 */
-    transition-delay: 0s, 0s, var(--sidebar-transition-duration);
-  }
+    [data-collapsed="true"] .sidebar-section-label {
+      margin-block-start: -1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      /*
+  		 * Exit: margin and opacity animate first; visibility only becomes hidden
+  		 * after the transition completes so the element never obstructs pointers
+  		 * or receives selection while the fade is playing.
+  		 */
+      transition-delay: 0s, 0s, var(--sidebar-transition-duration);
+    }
 
-  .sidebar-section-content {
-    width: min(100%, 100cqi - (var(--_sidebar-section-padding-inline, 0px) * 2));
-  }
+    .sidebar-section-content {
+      width: min(100%, 100cqi - (var(--_sidebar-section-padding-inline, 0px) * 2));
+    }
 
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-    border: 0;
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
   }
 </style>

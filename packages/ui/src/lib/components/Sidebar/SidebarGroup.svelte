@@ -74,7 +74,12 @@
   this={collapsible ? "details" : "div"}
   data-collapsible={collapsible}
   data-collapsed={sidebar.collapsed ? "true" : undefined}
+  {open}
   {...rest}
+  ontoggle={(e: ToggleEvent & { currentTarget: HTMLDetailsElement }) => {
+    open = e.currentTarget.open;
+    rest.ontoggle?.(e);
+  }}
   class={["sidebar-group", className]}
   style:--popover-custom-fallbacks="none"
 >
@@ -95,117 +100,119 @@
 </svelte:element>
 
 <style>
-  .sidebar-group {
-    /* --- User settings --- */
-    --_sidebar-group-title-gap: var(--sidebar-group-title-gap, 0.25em);
-    --_sidebar-group-inset: var(--sidebar-group-inset, -0.25rem);
-    --_sidebar-group-padding-block: var(--sidebar-group-padding-block, 0.5em);
-    --_sidebar-group-padding-inline: var(--sidebar-group-padding-inline, 0.5em);
-    --_sidebar-group-gap: var(--sidebar-group-gap, 0em);
-    --_sidebar-group-icon-size: var(--sidebar-group-icon-size, 1rem);
-    --_sidebar-group-font-size: var(--sidebar-group-font-size, 0.875rem);
-    --_sidebar-group-border: var(--sidebar-group-border, solid);
-    --_sidebar-group-border-radius: var(--sidebar-group-border-radius, 0.75rem);
-    --_sidebar-group-background: var(--sidebar-group-background, transparent);
-    --_sidebar-group-border-width: var(--sidebar-group-border-width, 1px);
+  @layer runative.components {
+    .sidebar-group {
+      /* --- User settings --- */
+      --_sidebar-group-title-gap: var(--sidebar-group-title-gap, 0.25em);
+      --_sidebar-group-inset: var(--sidebar-group-inset, -0.25rem);
+      --_sidebar-group-padding-block: var(--sidebar-group-padding-block, 0.5em);
+      --_sidebar-group-padding-inline: var(--sidebar-group-padding-inline, 0.5em);
+      --_sidebar-group-gap: var(--sidebar-group-gap, 0em);
+      --_sidebar-group-icon-size: var(--sidebar-group-icon-size, 1rem);
+      --_sidebar-group-font-size: var(--sidebar-group-font-size, 0.875rem);
+      --_sidebar-group-border: var(--sidebar-group-border, solid);
+      --_sidebar-group-border-radius: var(--sidebar-group-border-radius, 0.75rem);
+      --_sidebar-group-background: var(--sidebar-group-background, transparent);
+      --_sidebar-group-border-width: var(--sidebar-group-border-width, 1px);
 
-    /*
-		 * Gate: 0px at icon-rail width (collapsed), large when expanded.
-		 * Used to switch between the centering formula and the user-defined value.
-		 */
-    --_G: max(0px, (100cqi - var(--sidebar-icons-only-width, 3rem)) * 9999);
-    /*
-		 * Centering padding: the inline padding required to center the icon within
-		 * the icon rail, accounting for the section's own padding on each side.
-		 */
-    --_centered-inline: calc(
-      (
-          var(--sidebar-icons-only-width, 3rem) - 2 *
-            var(--_sidebar-section-padding-inline, 0.5em) - var(--_sidebar-group-icon-size)
-        ) /
-        2
-    );
-    --_sidebar-group-width: min(100%, 100cqi - (var(--_sidebar-section-padding-inline, 0px) * 2));
-    width: var(--_sidebar-group-width);
-  }
-
-  :global(.sidebar-group svg) {
-    width: var(--_sidebar-group-icon-size);
-    aspect-ratio: 1/1;
-    flex-shrink: 0;
-    transition: rotate 0.3s ease-in;
-  }
-
-  .sidebar-group[data-collapsible="true"] .sidebar-group-summary {
-    cursor: pointer;
-  }
-
-  details::details-content {
-    content-visibility: visible;
-  }
-
-  details:not([open]) .sidebar-group-details-content {
-    content-visibility: hidden;
-  }
-
-  details[open] .sidebar-group-details-content {
-    content-visibility: revert;
-  }
-
-  .sidebar-group-summary {
-    /*
-		 * Full width so the hover background spans the entire rail width, not
-		 * just the content width. Needed for <button> (inline by default) and
-		 * ensures <summary> also fills the group correctly.
-		 */
-    width: 100%;
-    font-size: var(--_sidebar-group-font-size);
-    line-height: 1;
-    /*
-		 * clip instead of hidden: avoids creating a new BFC (which would break
-		 * positioned children like the popover tooltip) while still clipping
-		 * the title text to the content box in icon-only mode.
-		 */
-    overflow: clip;
-    padding-block: var(--_sidebar-group-padding-block);
-    /*
-		 * Formula: user_padding + max(0, centered - user_padding - G)
-		 *
-		 * Collapsed (G = 0):  max(user_padding, centered)  → centers the icon
-		 * Expanded  (G → ∞):  user_padding                 → user-defined value
-		 * Sum equals width:   centered = user_padding       → no change
-		 *
-		 * --_G and --_centered-inline are defined on .sidebar-group and
-		 * inherited here, so the formula works without duplication.
-		 */
-    padding-inline: calc(
-      var(--_sidebar-group-padding-inline) +
-        max(0px, var(--_centered-inline) - var(--_sidebar-group-padding-inline) - var(--_G))
-    );
-    border-radius: var(--_sidebar-group-border-radius);
-    transition:
-      padding-inline 0.3s ease-in-out,
-      background-color 0.2s ease;
-
-    &:is(:hover, :focus-visible) {
-      background-color: var(--color-border);
+      /*
+  		 * Gate: 0px at icon-rail width (collapsed), large when expanded.
+  		 * Used to switch between the centering formula and the user-defined value.
+  		 */
+      --_G: max(0px, (100cqi - var(--sidebar-icons-only-width, 3rem)) * 9999);
+      /*
+  		 * Centering padding: the inline padding required to center the icon within
+  		 * the icon rail, accounting for the section's own padding on each side.
+  		 */
+      --_centered-inline: calc(
+        (
+            var(--sidebar-icons-only-width, 3rem) - 2 *
+              var(--_sidebar-section-padding-inline, 0.5em) - var(--_sidebar-group-icon-size)
+          ) /
+          2
+      );
+      --_sidebar-group-width: min(100%, 100cqi - (var(--_sidebar-section-padding-inline, 0px) * 2));
+      width: var(--_sidebar-group-width);
     }
-  }
 
-  .sidebar-group-content {
-    display: grid;
-    gap: var(--_sidebar-group-gap);
-    padding-inline-start: calc(
-      var(--_sidebar-group-inset) + var(--_sidebar-group-title-gap) +
-        var(--_sidebar-group-icon-size) / 2
-    );
-    margin-inline: calc(
-      (var(--_sidebar-group-padding-inline) + var(--_sidebar-group-icon-size) / 2) -
-        (var(--_sidebar-group-border-width) / 2)
-    );
-    border-left-style: var(--_sidebar-group-border);
-    border-left-width: var(--_sidebar-group-border-width);
-    border-color: var(--sidebar-border);
-    overflow-x: clip;
+    :global(.sidebar-group svg) {
+      width: var(--_sidebar-group-icon-size);
+      aspect-ratio: 1/1;
+      flex-shrink: 0;
+      transition: rotate 0.3s ease-in;
+    }
+
+    .sidebar-group[data-collapsible="true"] .sidebar-group-summary {
+      cursor: pointer;
+    }
+
+    details::details-content {
+      content-visibility: visible;
+    }
+
+    details:not([open]) .sidebar-group-details-content {
+      content-visibility: hidden;
+    }
+
+    details[open] .sidebar-group-details-content {
+      content-visibility: revert;
+    }
+
+    .sidebar-group-summary {
+      /*
+  		 * Full width so the hover background spans the entire rail width, not
+  		 * just the content width. Needed for <button> (inline by default) and
+  		 * ensures <summary> also fills the group correctly.
+  		 */
+      width: 100%;
+      font-size: var(--_sidebar-group-font-size);
+      line-height: 1;
+      /*
+  		 * clip instead of hidden: avoids creating a new BFC (which would break
+  		 * positioned children like the popover tooltip) while still clipping
+  		 * the title text to the content box in icon-only mode.
+  		 */
+      overflow: clip;
+      padding-block: var(--_sidebar-group-padding-block);
+      /*
+  		 * Formula: user_padding + max(0, centered - user_padding - G)
+  		 *
+  		 * Collapsed (G = 0):  max(user_padding, centered)  → centers the icon
+  		 * Expanded  (G → ∞):  user_padding                 → user-defined value
+  		 * Sum equals width:   centered = user_padding       → no change
+  		 *
+  		 * --_G and --_centered-inline are defined on .sidebar-group and
+  		 * inherited here, so the formula works without duplication.
+  		 */
+      padding-inline: calc(
+        var(--_sidebar-group-padding-inline) +
+          max(0px, var(--_centered-inline) - var(--_sidebar-group-padding-inline) - var(--_G))
+      );
+      border-radius: var(--_sidebar-group-border-radius);
+      transition:
+        padding-inline 0.3s ease-in-out,
+        background-color 0.2s ease;
+
+      &:is(:hover, :focus-visible) {
+        background-color: var(--color-border);
+      }
+    }
+
+    .sidebar-group-content {
+      display: grid;
+      gap: var(--_sidebar-group-gap);
+      padding-inline-start: calc(
+        var(--_sidebar-group-inset) + var(--_sidebar-group-title-gap) +
+          var(--_sidebar-group-icon-size) / 2
+      );
+      margin-inline: calc(
+        (var(--_sidebar-group-padding-inline) + var(--_sidebar-group-icon-size) / 2) -
+          (var(--_sidebar-group-border-width) / 2)
+      );
+      border-inline-start-style: var(--_sidebar-group-border);
+      border-inline-start-width: var(--_sidebar-group-border-width);
+      border-color: var(--sidebar-border);
+      overflow-x: clip;
+    }
   }
 </style>

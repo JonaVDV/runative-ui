@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import { setSidebarState, type SidebarState } from "./context";
+  import { isDrawer, setSidebarState, type SidebarState } from "./context";
 
   interface Props {
     children?: Snippet;
@@ -20,15 +20,8 @@
 
   let { children, collapsed = $bindable(false), oncollapsechange }: Props = $props();
 
-  /*
-   * The context object delegates reads/writes entirely to the bindable prop
-   * so that an external binding stays as the single source of truth.
-   *
-   * In Svelte 5's fine-grained reactivity, accessing `collapsed` (a rune)
-   * inside a getter registers it as a reactive dependency for every component
-   * that reads `sidebarState.collapsed` in a tracking context — so no
-   * separate $state wrapper or $effect sync is needed.
-   */
+  let open = $state(false);
+
   const sidebarState: SidebarState = {
     get collapsed() {
       return collapsed;
@@ -37,8 +30,16 @@
       collapsed = value;
       oncollapsechange?.(value);
     },
+    get open() {
+      return open;
+    },
+    set open(value: boolean) {
+      open = value;
+    },
+    aside: null,
     toggle() {
-      this.collapsed = !this.collapsed;
+      if (isDrawer(this.aside)) this.open = !this.open;
+      else this.collapsed = !this.collapsed;
     },
     setCollapsed(value: boolean) {
       this.collapsed = value;
@@ -46,6 +47,11 @@
   };
 
   setSidebarState(sidebarState);
+
+  /** For owners of the provider (the Shell) that can't read its context. */
+  export function toggle() {
+    sidebarState.toggle();
+  }
 </script>
 
 {@render children?.()}

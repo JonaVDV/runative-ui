@@ -14,19 +14,21 @@
 </section>
 
 <style>
-  .sidebar-header {
-    --_sidebar-header-padding-inline: var(--sidebar-header-padding-inline, 0.5em);
-    --_sidebar-header-padding-block: var(--sidebar-header-padding-block, 0.5em);
-    top: 0;
-    width: 100%;
-    /*
-		 * Declared as a custom property so nested SidebarItems can inherit it
-		 * and include it in their centering formula. Not gated — always 0.5rem,
-		 * matching SidebarSection and SidebarFooter behaviour.
-		 */
-    padding-inline: var(--_sidebar-header-padding-inline);
-    padding-block: var(--_sidebar-header-padding-block);
-    border-block-end: var(--sidebar-header-border-color) var(--sidebar-header-border-width, 1px)
-      solid;
+  @layer runative.components {
+    .sidebar-header {
+      --_sidebar-header-padding-inline: var(--sidebar-header-padding-inline, 0.5em);
+      --_sidebar-header-padding-block: var(--sidebar-header-padding-block, 0.5em);
+      top: 0;
+      width: 100%;
+      /*
+  		 * Declared as a custom property so nested SidebarItems can inherit it
+  		 * and include it in their centering formula. Not gated — always 0.5rem,
+  		 * matching SidebarSection and SidebarFooter behaviour.
+  		 */
+      padding-inline: var(--_sidebar-header-padding-inline);
+      padding-block: var(--_sidebar-header-padding-block);
+      border-block-end: var(--sidebar-header-border-color) var(--sidebar-header-border-width, 1px)
+        solid;
+    }
   }
 </style>
