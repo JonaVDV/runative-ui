@@ -16,7 +16,7 @@
 <Story name="Default">
   {#snippet template()}
     <Sheet side="right" open>
-      {#snippet trigger({ triggerProps })}
+      {#snippet trigger({ props: triggerProps })}
         <Button {...triggerProps} variant="primary">Open Sheet</Button>
       {/snippet}
 
@@ -45,7 +45,7 @@
 <Story name="Top Sheet">
   {#snippet template()}
     <Sheet side="top" open>
-      {#snippet trigger({ triggerProps })}
+      {#snippet trigger({ props: triggerProps })}
         <Button {...triggerProps} variant="primary">Open Sheet</Button>
       {/snippet}
 
@@ -74,7 +74,7 @@
 <Story name="Bottom Sheet">
   {#snippet template()}
     <Sheet side="bottom" open>
-      {#snippet trigger({ triggerProps })}
+      {#snippet trigger({ props: triggerProps })}
         <Button {...triggerProps} variant="primary">Open Sheet</Button>
       {/snippet}
 
@@ -103,7 +103,7 @@
 <Story name="Left Sheet">
   {#snippet template()}
     <Sheet side="left" open>
-      {#snippet trigger({ triggerProps })}
+      {#snippet trigger({ props: triggerProps })}
         <Button {...triggerProps} variant="primary">Open Sheet</Button>
       {/snippet}
 
@@ -137,7 +137,7 @@
 <Story name="Bottom Sheet (centered content)">
   {#snippet template()}
     <Sheet side="bottom" open>
-      {#snippet trigger({ triggerProps })}
+      {#snippet trigger({ props: triggerProps })}
         <Button {...triggerProps} variant="primary">Open Sheet</Button>
       {/snippet}
 
