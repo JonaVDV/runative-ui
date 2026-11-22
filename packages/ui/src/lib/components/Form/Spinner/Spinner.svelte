@@ -5,7 +5,7 @@
     size?: string | number;
   }
 
-  let { size = "1em" }: Props = $props();
+  let { size = "1em", class: className, ...rest }: Props = $props();
 </script>
 
 <svg
@@ -18,7 +18,10 @@
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
-  class="spinner lucide-icon lucide animate-spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg
+  class={["spinner lucide-icon lucide animate-spin", className]}
+  role="status"
+  aria-label="Loading"
+  {...rest}><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg
 >
 
 <style>
@@ -37,6 +40,11 @@
 
     .animate-spin {
       animation: spin 1s linear infinite;
+
+      /* slowed, not stopped: a frozen spinner reads as "stuck" */
+      @media (prefers-reduced-motion: reduce) {
+        animation-duration: 3s;
+      }
     }
   }
 </style>
