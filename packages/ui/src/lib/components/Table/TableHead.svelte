@@ -6,7 +6,7 @@
   let { children, ...rest }: TableHeadProps = $props();
 </script>
 
-<th {...rest}>
+<th scope="col" {...rest}>
   {@render children?.()}
 </th>
 
