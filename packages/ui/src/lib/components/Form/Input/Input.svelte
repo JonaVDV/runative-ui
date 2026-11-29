@@ -1,30 +1,13 @@
 <script lang="ts">
   import type { HTMLInputAttributes } from "svelte/elements";
-  import { type ConditionalProps } from "$lib/types";
 
-  interface BaseProps extends HTMLInputAttributes {
+  interface Props extends HTMLInputAttributes {
     ref?: HTMLElement | null;
   }
 
-  type Props = ConditionalProps<
-    BaseProps,
-    "type",
-    "number",
-    {
-      hasSpinner?: boolean;
-    },
-    {
-      hasSpinner?: never;
-    }
-  >;
+  let { type = "text", value = $bindable(""), ref = $bindable(null), ...rest }: Props = $props();
 
-  let {
-    type = "text",
-    hasSpinner = type === "number",
-    value = $bindable(""),
-    ref = $bindable(null),
-    ...rest
-  }: Props = $props();
+  let has_number_spinner = $derived(type === "number");
 </script>
 
 <!-- 
@@ -34,7 +17,7 @@ A text input field for forms. This component encapsulates the styling and behavi
 
 -->
 
-<input bind:value bind:this={ref} class:has-spinner={hasSpinner} {type} {...rest} />
+<input bind:value bind:this={ref} class:has-spinner={has_number_spinner} {type} {...rest} />
 
 <style>
   @layer runative.components {
