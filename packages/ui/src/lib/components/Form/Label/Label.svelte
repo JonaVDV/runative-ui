@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { HTMLLabelAttributes } from "svelte/elements";
-  import Text, { type TextVariant } from "../../Text/Text.svelte";
+  import Text from "../../Text/Text.svelte";
+  import type { TextVariant } from "../../../types";
 
   interface LabelProps extends HTMLLabelAttributes {
     /** Visual variant, resolved against styles/variants/text.css. */
