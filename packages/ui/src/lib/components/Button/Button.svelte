@@ -74,12 +74,6 @@
       width: var(--button-width, auto);
       position: relative;
 
-      /* Pick black or white against whatever background is set. The surface
-         fallback only covers browsers without contrast-color(). */
-      @supports (color: contrast-color(red)) {
-        --_button-color: var(--button-color, contrast-color(var(--_button-background)));
-      }
-
       &:is(:hover, :focus-visible) {
         background-color: var(
           --button-hover-background,
@@ -105,7 +99,6 @@
       }
     }
 
-    /* ── Disabled state ───────────────────────────────────────────────── */
     .button:disabled,
     .button[aria-disabled="true"] {
       --_button-disabled-opacity: var(--button-disabled-opacity, 0.45);
@@ -115,7 +108,6 @@
       pointer-events: none;
     }
 
-    /* ── Reset / stripped ─────────────────────────────────────────────── */
     .button,
     .button[data-variant="stripped"] {
       appearance: none;
