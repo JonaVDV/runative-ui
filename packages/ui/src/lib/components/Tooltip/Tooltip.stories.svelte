@@ -1,10 +1,17 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
   import Tooltip from "./Tooltip.svelte";
+  import { Button } from "../Button";
+  import HeadingIcon from "~icons/lucide/heading";
+  import ChevronDown from "~icons/lucide/chevron-down";
+  import { DropdownMenu } from "$lib";
 
   const { Story } = defineMeta({
     title: "Components/Tooltip",
     component: Tooltip,
+    parameters: {
+      layout: "centered",
+    },
   });
 </script>
 
@@ -99,6 +106,27 @@
         </Tooltip>
       </div>
     </div>
+  {/snippet}
+</Story>
+
+<Story name="With other popover on element">
+  {#snippet template(args)}
+    <Tooltip position="top">
+      {#snippet trigger({ props })}
+        <DropdownMenu.Root>
+          {#snippet trigger({ props: dropdown_props })}
+            <Button size="icon" variant="secondary" {...props}>
+              <HeadingIcon />
+              <ChevronDown />
+            </Button>
+          {/snippet}
+        </DropdownMenu.Root>
+      {/snippet}
+
+      {#snippet content()}
+        <p>Heading</p>
+      {/snippet}
+    </Tooltip>
   {/snippet}
 </Story>
 
