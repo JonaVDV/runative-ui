@@ -72,12 +72,7 @@
 
 <Story name="Segmented">
   {#snippet template()}
-    <ToggleGroup
-      --toggle-group-variant="segmented"
-      multiple={false}
-      value="week"
-      aria-label="Range"
-    >
+    <ToggleGroup variant="segmented" multiple={false} value="week" aria-label="Range">
       <Toggle value="day">Day</Toggle>
       <Toggle value="week">Week</Toggle>
       <Toggle value="month">Month</Toggle>

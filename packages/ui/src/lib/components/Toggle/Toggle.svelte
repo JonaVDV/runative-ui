@@ -64,12 +64,11 @@
       font-weight: var(--toggle-font-weight, var(--fw-medium));
       line-height: 1;
       cursor: pointer;
-      border: var(--toggle-border-width, 1px) solid var(--toggle-border-color, var(--color-border));
+      border: var(--toggle-border-width, 1px) solid;
       border-radius: var(--toggle-border-radius, var(--radius-2));
-      color: var(--toggle-color, inherit);
-      background-color: var(--_toggle-background, var(--toggle-background, transparent));
       transition:
         background-color 0.15s,
+        border-color 0.15s,
         color 0.15s;
     }
 
@@ -82,12 +81,82 @@
     }
 
     .toggle[data-variant] {
-      /* layer 1: pressed fill color; pressed-hover derived from it in oklch */
-      --_toggle-pressed-background: var(--toggle-pressed-background, var(--color-border));
-      --_toggle-active-l: var(--toggle-active-l, -0.06);
+      --_toggle-hover-l: var(--toggle-hover-l, -0.06);
+      --_toggle-hover-c: var(--toggle-hover-c, 0);
+      --_toggle-hover-h: var(--toggle-hover-h, 0);
+      --_toggle-active-l: var(--toggle-active-l, -0.12);
+      --_toggle-active-c: var(--toggle-active-c, 0);
+      --_toggle-active-h: var(--toggle-active-h, 0);
+
+      --_toggle-background: var(--toggle-background, transparent);
+      --_toggle-color: var(--toggle-color, currentColor);
+      --_toggle-border-color: var(--toggle-border-color, var(--color-border));
+      --_toggle-hover-background: var(
+        --toggle-hover-background,
+        oklch(
+          from var(--_toggle-background) calc(l + var(--_toggle-hover-l))
+            calc(c + var(--_toggle-hover-c)) calc(h + var(--_toggle-hover-h))
+        )
+      );
+      --_toggle-hover-color: var(--toggle-hover-color, var(--_toggle-color));
+      --_toggle-hover-border-color: var(--toggle-hover-border-color, var(--_toggle-border-color));
+      --_toggle-active-background: var(
+        --toggle-active-background,
+        oklch(
+          from var(--_toggle-background) calc(l + var(--_toggle-active-l))
+            calc(c + var(--_toggle-active-c)) calc(h + var(--_toggle-active-h))
+        )
+      );
+      --_toggle-active-color: var(--toggle-active-color, var(--_toggle-color));
+      --_toggle-active-border-color: var(--toggle-active-border-color, var(--_toggle-border-color));
+
+      background-color: var(--_toggle-background);
+      color: var(--_toggle-color);
+      border-color: var(--_toggle-border-color);
+
+      &[aria-pressed="true"] {
+        --_toggle-background: var(--toggle-pressed-background, var(--color-border));
+        --_toggle-color: var(--toggle-pressed-color, var(--toggle-color, currentColor));
+        --_toggle-border-color: var(
+          --toggle-pressed-border-color,
+          var(--toggle-border-color, var(--color-border))
+        );
+        --_toggle-hover-background: var(
+          --toggle-pressed-hover-background,
+          oklch(
+            from var(--_toggle-background) calc(l + var(--_toggle-hover-l))
+              calc(c + var(--_toggle-hover-c)) calc(h + var(--_toggle-hover-h))
+          )
+        );
+        --_toggle-hover-color: var(--toggle-pressed-hover-color, var(--_toggle-color));
+        --_toggle-hover-border-color: var(
+          --toggle-pressed-hover-border-color,
+          var(--_toggle-border-color)
+        );
+        --_toggle-active-background: var(
+          --toggle-pressed-active-background,
+          oklch(
+            from var(--_toggle-background) calc(l + var(--_toggle-active-l))
+              calc(c + var(--_toggle-active-c)) calc(h + var(--_toggle-active-h))
+          )
+        );
+        --_toggle-active-color: var(--toggle-pressed-active-color, var(--_toggle-color));
+        --_toggle-active-border-color: var(
+          --toggle-pressed-active-border-color,
+          var(--_toggle-border-color)
+        );
+      }
 
       &:not(:disabled):hover {
-        --_toggle-background: var(--toggle-hover-background, var(--color-surface-muted));
+        background-color: var(--_toggle-hover-background);
+        color: var(--_toggle-hover-color);
+        border-color: var(--_toggle-hover-border-color);
+      }
+
+      &:not(:disabled):active {
+        background-color: var(--_toggle-active-background);
+        color: var(--_toggle-active-color);
+        border-color: var(--_toggle-active-border-color);
       }
 
       &:focus-visible {
@@ -97,17 +166,6 @@
             color-mix(in oklch, var(--focus-outline-color, var(--color-outline)) 50%, transparent)
           );
         outline-offset: var(--toggle-focus-outline-offset, 0px);
-      }
-
-      &[aria-pressed="true"] {
-        --_toggle-background: var(--_toggle-pressed-background);
-        color: var(--toggle-pressed-color, inherit);
-
-        &:not(:disabled):hover {
-          --_toggle-background: oklch(
-            from var(--_toggle-pressed-background) calc(l + var(--_toggle-active-l)) c h
-          );
-        }
       }
 
       &:disabled {
