@@ -6,9 +6,6 @@ import { defineConfig, includeIgnoreFile } from "eslint/config";
 import svelte from "eslint-plugin-svelte";
 import ts from "typescript-eslint";
 
-// ponytail: eslint exists here ONLY for `.svelte` files — oxlint (via `vp check`)
-// can't parse them. Everything else is oxlint's. Delete this once oxlint ships
-// Svelte support.
 const gitignorePath = path.resolve(import.meta.dirname, ".gitignore");
 
 export default defineConfig(
@@ -20,7 +17,7 @@ export default defineConfig(
     ignores: ["**/*.{js,cjs,mjs,ts,cts,mts}", "!**/*.svelte.{js,ts}", "**/storybook-static/**"],
   },
   svelte.configs.recommended,
-  storybook,
+  storybook.configs["flat/recommended"],
   {
     files: ["**/*.svelte", "**/*.svelte.ts", "**/*.svelte.js"],
     languageOptions: {
