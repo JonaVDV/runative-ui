@@ -48,9 +48,9 @@
   @layer runative.components {
     .alert {
       --_alert-background: var(--alert-background, var(--color-surface-raised));
-      --_alert-border-radius: var(--alert-border-radius, 4px);
-      --_alert-padding: var(--alert-padding, 16px);
-      --_alert-gap: var(--alert-gap, 12px);
+      --_alert-border-radius: var(--alert-border-radius, 0.25rem);
+      --_alert-padding: var(--alert-padding, 1em);
+      --_alert-gap: var(--alert-gap, 0.75em);
 
       background: var(--_alert-background);
       color: var(--_alert-color, currentColor);
