@@ -1,16 +1,20 @@
 <script lang="ts">
   import type { ToggleSize, ToggleVariant } from "../../types";
   import type { HTMLButtonAttributes } from "svelte/elements";
+  import { ToggleGroupState } from "../ToggleGroup/togglegroup.svelte";
 
-  interface Props extends Omit<HTMLButtonAttributes, "aria-pressed"> {
-    /** Two-way bindable pressed state. */
+  interface Props extends Omit<HTMLButtonAttributes, "aria-pressed" | "value"> {
+    /** Two-way bindable pressed state. Inside a ToggleGroup the group owns it. */
     pressed?: boolean;
+    /** Identifies this toggle inside a ToggleGroup. */
+    value?: string;
     variant?: ToggleVariant;
     size?: ToggleSize;
   }
 
   let {
     pressed = $bindable(false),
+    value = $bindable(),
     variant = "default",
     size = "md",
     children,
@@ -18,11 +22,14 @@
     onclick,
     ...rest
   }: Props = $props();
+
+  const group = ToggleGroupState.get();
+  const isPressed = $derived(group && value !== undefined ? group.pressed(value) : pressed);
 </script>
 
 <!--
 	@component A two-state button (e.g. bold/italic). Native <button> with
-	aria-pressed for correct semantics — no JS beyond flipping the flag.
+	aria-pressed; inside a ToggleGroup the group owns the pressed state.
 
 	@example
 		<Toggle bind:pressed>B</Toggle>
@@ -30,15 +37,16 @@
 
 <button
   type="button"
+  {...rest}
   class={["toggle", className]}
   data-variant={variant}
   data-size={size}
-  aria-pressed={pressed}
+  aria-pressed={isPressed}
   onclick={(e) => {
-    pressed = !pressed;
+    if (group && value !== undefined) group.toggle(value);
+    else pressed = !pressed;
     onclick?.(e);
   }}
-  {...rest}
 >
   {@render children?.()}
 </button>
@@ -59,7 +67,7 @@
       border: var(--toggle-border-width, 1px) solid var(--toggle-border-color, var(--color-border));
       border-radius: var(--toggle-border-radius, var(--radius-2));
       color: var(--toggle-color, inherit);
-      background-color: var(--_toggle-bg, transparent);
+      background-color: var(--_toggle-background, var(--toggle-background, transparent));
       transition:
         background-color 0.15s,
         color 0.15s;
@@ -74,26 +82,31 @@
     }
 
     .toggle[data-variant] {
-      /* layer 1: pressed fill color; hover states derived from it in oklch */
-      --_toggle-pressed: var(--toggle-pressed-background, var(--color-border));
+      /* layer 1: pressed fill color; pressed-hover derived from it in oklch */
+      --_toggle-pressed-background: var(--toggle-pressed-background, var(--color-border));
       --_toggle-active-l: var(--toggle-active-l, -0.06);
 
       &:not(:disabled):hover {
-        --_toggle-bg: var(--toggle-hover-background, var(--color-surface-muted));
+        --_toggle-background: var(--toggle-hover-background, var(--color-surface-muted));
       }
 
       &:focus-visible {
-        outline: var(--toggle-focus-width, 2px) solid
-          var(--toggle-focus-color, var(--color-primary));
-        outline-offset: var(--toggle-focus-offset, 2px);
+        outline: var(--toggle-focus-outline-width, var(--focus-outline-width, 3px)) solid
+          var(
+            --toggle-focus-outline-color,
+            color-mix(in oklch, var(--focus-outline-color, var(--color-outline)) 50%, transparent)
+          );
+        outline-offset: var(--toggle-focus-outline-offset, 0px);
       }
 
       &[aria-pressed="true"] {
-        --_toggle-bg: var(--_toggle-pressed);
+        --_toggle-background: var(--_toggle-pressed-background);
         color: var(--toggle-pressed-color, inherit);
 
         &:not(:disabled):hover {
-          --_toggle-bg: oklch(from var(--_toggle-pressed) calc(l + var(--_toggle-active-l)) c h);
+          --_toggle-background: oklch(
+            from var(--_toggle-pressed-background) calc(l + var(--_toggle-active-l)) c h
+          );
         }
       }
 

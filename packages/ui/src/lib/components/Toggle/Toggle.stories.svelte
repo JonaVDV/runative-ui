@@ -6,6 +6,7 @@
     title: "Components/Toggle",
     component: Toggle,
     tags: ["autodocs"],
+    parameters: { layout: "centered" },
   });
 </script>
 
@@ -36,17 +37,6 @@
     <div class="flex-group" style="align-items: center;">
       <Toggle disabled>Off</Toggle>
       <Toggle disabled pressed>On</Toggle>
-    </div>
-  {/snippet}
-</Story>
-
-<!-- A simple group; bind each item's pressed state in your own component. -->
-<Story name="Group">
-  {#snippet template()}
-    <div class="flex-group" role="group" aria-label="Text formatting">
-      <Toggle>B</Toggle>
-      <Toggle pressed>I</Toggle>
-      <Toggle>U</Toggle>
     </div>
   {/snippet}
 </Story>
