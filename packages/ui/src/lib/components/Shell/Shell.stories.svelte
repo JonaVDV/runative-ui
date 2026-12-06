@@ -38,7 +38,7 @@
     --popover-custom-fallbacks="none"
   >
     {#snippet trigger({ props })}
-      <Button {...props}>
+      <Button variant="stripped" {...props}>
         <Kebab />
       </Button>
     {/snippet}
@@ -121,6 +121,27 @@
   {/snippet}
 </Story>
 
+<Story name="Off-canvas Sidebar">
+  {#snippet template()}
+    <Shell modules={["header", "content", "sidebar"]}>
+      {#snippet header({ toggleSidebar })}
+        <header class="header | full-width">
+          <Button variant="stripped" onclick={toggleSidebar}>Toggle sidebar</Button>
+        </header>
+      {/snippet}
+      {#snippet sidebar()}
+        <Sidebar.Root collapsible="off-canvas">
+          <Sidebar.Section label="Platform">
+            <Sidebar.Item href="https://example.com/home">Home</Sidebar.Item>
+            <Sidebar.Item href="https://example.com/about">About</Sidebar.Item>
+          </Sidebar.Section>
+        </Sidebar.Root>
+      {/snippet}
+      <p>Close the sidebar: the content should reclaim the full width, with no overlay.</p>
+    </Shell>
+  {/snippet}
+</Story>
+
 <Story name="With header and Sidebar">
   {#snippet template()}
     <Shell modules={["header", "content", "sidebar"]}>
@@ -137,7 +158,6 @@
           {#snippet header()}
             <Sidebar.Header>
               <DropdownMenu
-                content="This is the content of the dropdown menu. It can be a string or a Svelte component."
                 position="right top"
                 --popover-width="anchor-size()"
                 --popover-padding="8px"
