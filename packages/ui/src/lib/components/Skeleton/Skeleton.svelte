@@ -9,11 +9,11 @@
 <!--
 	@component A pure-CSS loading placeholder. Size it with --skeleton-width /
 	--skeleton-height (or any width/height), and use --skeleton-border-radius for
-	shape (e.g. var(--radius-circle) for an avatar). Respects prefers-reduced-motion.
+	shape (e.g. 50% for an avatar). Respects prefers-reduced-motion.
 
 	@example
 		<Skeleton style="--skeleton-width: 12rem;" />
-		<Skeleton style="--skeleton-height: 3rem; --skeleton-border-radius: var(--radius-circle);" />
+		<Skeleton style="--skeleton-height: 3rem; --skeleton-border-radius: 50%;" />
 -->
 
 <div class={["skeleton", className]} aria-hidden="true" {...rest}></div>
@@ -33,7 +33,7 @@
       display: block;
       width: var(--skeleton-width, 100%);
       height: var(--skeleton-height, 1em);
-      border-radius: var(--skeleton-border-radius, var(--radius-2));
+      border-radius: var(--skeleton-border-radius, var(--radius-2, 0.375rem));
       background-image: linear-gradient(
         var(--_skeleton-gradient-rotation),
         var(--_skeleton-base) var(--_skeleton-base-color-stop),

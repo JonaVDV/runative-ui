@@ -61,11 +61,11 @@
       padding: var(--toggle-padding, 0.5em 0.75em);
       font: inherit;
       font-size: var(--toggle-font-size, inherit);
-      font-weight: var(--toggle-font-weight, var(--fw-medium));
+      font-weight: var(--toggle-font-weight, var(--fw-medium, 500));
       line-height: 1;
       cursor: pointer;
       border: var(--toggle-border-width, 1px) solid;
-      border-radius: var(--toggle-border-radius, var(--radius-2));
+      border-radius: var(--toggle-border-radius, var(--radius-2, 0.375rem));
       transition:
         background-color 0.15s,
         border-color 0.15s,
@@ -172,6 +172,17 @@
         cursor: not-allowed;
         opacity: var(--toggle-disabled-opacity, 0.5);
       }
+    }
+
+    /* ── Variants ─────────────────────────────────────────────────────── */
+    .toggle[data-variant="default"] {
+      --toggle-hover-background: var(--color-surface-muted);
+      --toggle-active-background: color-mix(
+        in oklch,
+        var(--color-surface-muted),
+        var(--color-text) 6%
+      );
+      --toggle-pressed-background: var(--color-border);
     }
   }
 </style>

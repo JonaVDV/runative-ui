@@ -26,11 +26,14 @@
       --_switch-width: var(--switch-width, 2.5em);
       --_switch-height: var(--switch-height, 1.25em);
       --_switch-border-radius: var(--switch-border-radius, 100vw);
-      --_switch-border-color: var(--switch-border-color, var(--color-border));
-      --_switch-background-color: var(--switch-background-color, var(--color-text));
+      --_switch-border-color: var(
+        --switch-border-color,
+        color-mix(in oklch, var(--color-surface), var(--color-text) 26%)
+      );
+      --_switch-background-color: var(--switch-background-color, var(--color-border));
       --_switch-thumb-offset-sides: var(--switch-thumb-offset-sides, 0.125em);
       --_switch-thumb-color: var(--switch-thumb-color, var(--color-surface));
-      --_switch-thumb-border-color: var(--switch-thumb-border-color, var(--color-border));
+      --_switch-thumb-border-color: var(--switch-thumb-border-color, var(--color-surface-muted));
       --_switch-thumb-border-radius: var(--switch-thumb-border-radius, 50%);
       --_switch-thumb-size: calc(var(--_switch-height) - var(--_switch-thumb-offset-sides) * 2);
 

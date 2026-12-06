@@ -54,3 +54,17 @@
 >
   {@render children?.()}
 </ButtonGroup>
+
+<style>
+  @layer runative.components {
+    /* ── Variants ─────────────────────────────────────────────────────── */
+    /* The group element is ButtonGroup's, so these selectors are global. */
+
+    /* Separate toggles: a gap, every toggle keeps its own corners and border. */
+    :global(.toggle-group[data-variant="segmented"]) {
+      --button-group-inner-radius: var(--button-group-border-radius, 0.5rem);
+      --button-group-border-width: 0px;
+      gap: var(--toggle-group-gap, 0.25rem);
+    }
+  }
+</style>

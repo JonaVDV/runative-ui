@@ -10,10 +10,11 @@ and it named a Lexend stack whose `@font-face` is deliberately not shipped. Body
 typography is the consumer's. The `base` layer stays in the layer order as an
 empty slot for your own element defaults.
 
-**`--ff-body` and `--ff-headings` now default to `inherit`** instead of a Lexend
-stack, so components follow whatever font you set rather than reaching for one
-themselves. `styles/fonts.css` still ships the Lexend `@font-face` if you want
-the original look.
+**The library no longer ships scales or fonts.** `tokens.css` now holds only the
+colour contract the components read. The `--fw-*`, `--space-*`, `--radius-*`
+and `--ff-*` scales and the Lexend `fonts.css` were Storybook showcase material;
+every component read of them has a literal fallback, so define your own scales
+if you want them.
 
 **`styles/fluid-type.css` is now genuinely optional.** Ten sites read `--fs-*`
 with no fallback, so dropping the file used to collapse `Heading` to body size

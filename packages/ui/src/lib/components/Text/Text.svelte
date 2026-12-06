@@ -45,5 +45,30 @@
       text-wrap: var(--text-wrap, pretty);
       margin: 0;
     }
+
+    /* ── Variants ─────────────────────────────────────────────────────── */
+
+    .text[data-variant~="strong"] {
+      --text-font-weight: var(--fw-bold, 700);
+    }
+    .text[data-variant~="em"] {
+      --text-font-style: italic;
+    }
+    .text[data-variant~="small"] {
+      --text-font-size: var(--fs-300, 0.875em);
+      --text-color: var(--color-text-muted);
+    }
+    .text[data-variant~="lead"] {
+      --text-font-size: var(--fs-500, 1.5em);
+      --text-line-height: 1.4;
+      --text-color: var(--color-text-muted);
+    }
+    .text[data-variant~="label"] {
+      --text-font-size: var(--fs-300, 0.875em);
+      --text-font-weight: var(--fw-medium, 500);
+    }
+    .text[data-variant~="muted"] {
+      --text-color: var(--color-text-muted);
+    }
   }
 </style>

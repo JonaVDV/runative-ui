@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 import "../src/lib/styles/main.css";
+import "./scales.css";
 import type { Preview } from "@storybook/sveltekit";
 import polyfill from "@oddbird/css-anchor-positioning/fn";
 

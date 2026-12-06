@@ -15,12 +15,8 @@
     "url": "git+https://github.com/jonavdv/runative-ui.git",
     "directory": "packages/ui"
   },
-  "bin": {
-    "runative-ui": "./bin/eject.js"
-  },
   "files": [
     "dist",
-    "bin",
     "!dist/**/*.test.*",
     "!dist/**/*.spec.*",
     "!dist/**/*.stories.*"

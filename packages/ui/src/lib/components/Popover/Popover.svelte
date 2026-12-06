@@ -219,7 +219,7 @@
       [data-position*="block-start"],
       [data-position*="y-start"]
     ) {
-      --popover-margin-block-end: calc(var(--popover-arrow-size) + var(--popover-offset));
+      --popover-margin-block-end: calc(var(--popover-arrow-size) + var(--popover-offset, 0px));
     }
 
     /* Popover below trigger */
@@ -228,7 +228,7 @@
       [data-position*="block-end"],
       [data-position*="y-end"]
     ) {
-      --popover-margin-block-start: calc(var(--popover-arrow-size) + var(--popover-offset));
+      --popover-margin-block-start: calc(var(--popover-arrow-size) + var(--popover-offset, 0px));
     }
 
     .popover-content:is(
@@ -245,7 +245,7 @@
         )
       ) {
       /* Popover left of trigger */
-      --popover-margin-inline-end: calc(var(--popover-arrow-size) + var(--popover-offset));
+      --popover-margin-inline-end: calc(var(--popover-arrow-size) + var(--popover-offset, 0px));
     }
 
     .popover-content:is(
@@ -262,12 +262,12 @@
         )
       ) {
       /* Popover right of trigger */
-      --popover-margin-inline-start: calc(var(--popover-arrow-size) + var(--popover-offset));
+      --popover-margin-inline-start: calc(var(--popover-arrow-size) + var(--popover-offset, 0px));
     }
 
     @position-try --popover-top {
       position-area: top;
-      margin-block-end: calc(var(--popover-arrow-size) + var(--popover-offset));
+      margin-block-end: calc(var(--popover-arrow-size) + var(--popover-offset, 0px));
       margin-block-start: 0px;
       margin-inline-start: 0px;
       margin-inline-end: 0px;
@@ -275,7 +275,7 @@
 
     @position-try --popover-bottom {
       position-area: bottom left;
-      margin-block-start: calc(var(--popover-arrow-size) + var(--popover-offset));
+      margin-block-start: calc(var(--popover-arrow-size) + var(--popover-offset, 0px));
       margin-block-end: 0px;
       margin-inline-start: 0px;
       margin-inline-end: 0px;
@@ -283,7 +283,7 @@
 
     @position-try --popover-left {
       position-area: left;
-      margin-inline-end: calc(var(--popover-arrow-size) + var(--popover-offset));
+      margin-inline-end: calc(var(--popover-arrow-size) + var(--popover-offset, 0px));
       margin-block-start: 0px;
       margin-block-end: 0px;
       margin-inline-start: 0px;
@@ -291,7 +291,7 @@
 
     @position-try --popover-right {
       position-area: right;
-      margin-inline-start: calc(var(--popover-arrow-size) + var(--popover-offset));
+      margin-inline-start: calc(var(--popover-arrow-size) + var(--popover-offset, 0px));
       margin-block-start: 0px;
       margin-block-end: 0px;
       margin-inline-end: 0px;

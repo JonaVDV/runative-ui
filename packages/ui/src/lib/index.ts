@@ -13,7 +13,7 @@
 export { Accordion } from "./components/Accordion";
 export { Alert } from "./components/Alert";
 export { Avatar } from "./components/Avatar";
-export { Badge, type BadgeVariant } from "./components/Badge";
+export { Badge } from "./components/Badge";
 export { Button } from "./components/Button";
 export { ButtonGroup } from "./components/ButtonGroup";
 export { Card } from "./components/Card";
@@ -30,7 +30,8 @@ export { Sheet } from "./components/Sheet";
 export { Shell } from "./components/Shell";
 export { Skeleton } from "./components/Skeleton";
 export { Text } from "./components/Text";
-export { Toggle, type ToggleVariant } from "./components/Toggle";
+export { Toggle } from "./components/Toggle";
+export { ToggleGroup } from "./components/ToggleGroup";
 export { Tooltip } from "./components/Tooltip";
 
 // -- Multi-part components -------------------------------------------------

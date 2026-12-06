@@ -1,10 +1,3 @@
-/* Everything here lives in the `tokens` layer, which is declared FIRST in
-   main.css. That makes it the weakest layer in the cascade, so any consumer
-   declaration wins — including a plain unlayered `:root { --color-primary: red }`,
-   which beats every layered rule regardless of specificity. These are defaults,
-   not a palette you have to fight.
-
-   @link https://utopia.fyi/type/calculator?c=375,16,1.414,1440,20,1.414,5,1,800&s=0.75|0.5|0.25,1.5|2|3|4|6,s-l&g=s,l,xl,12 */
 @layer runative.tokens {
   html {
     interpolate-size: allow-keywords;
@@ -53,36 +46,4 @@
      For arbitrary (non light/dark) region themes, redeclare the derived block
      in the same selector. Component hover/active states derive at the use site
      and always follow regardless. */
-
-  :root {
-    --fw-normal: 400;
-    --fw-medium: 500;
-    --fw-bold: 700;
-    --fw-extra-bold: 800;
-    --fw-black: 900;
-    /* A 0.25rem grid. Component internals use em so they scale with their own
-       font-size; this scale is for layout between components, and for you. */
-    --space-1: 0.25rem;
-    --space-2: 0.5rem;
-    --space-3: 0.75rem;
-    --space-4: 1rem;
-    --space-5: 1.5rem;
-    --space-6: 2rem;
-    --space-7: 3rem;
-    --radius-1: 0.25rem;
-    --radius-2: 0.375rem;
-    --radius-3: 0.5rem;
-    --radius-4: 0.625rem;
-    --radius-5: 0.75rem;
-    --radius-6: 1rem;
-    --radius-7: 1.25rem;
-    --radius-8: 1.5rem;
-    --radius-circle: 50%;
-    --radius-pill: 100vw;
-    /* Typefaces are yours. These inherit by default, so the library never
-       picks a font — set either one and the components follow. fonts.css
-       ships a Lexend @font-face if you want the original stack. */
-    --ff-headings: inherit;
-    --ff-body: inherit;
-  }
 }

@@ -24,12 +24,12 @@ A text input field for forms. This component encapsulates the styling and behavi
     input {
       /* border */
       --_input-border-color: var(--input-border-color, var(--color-border));
-      --_input-border-radius: var(--input-border-radius, 4px);
+      --_input-border-radius: var(--input-border-radius, 6px);
       --_input-border-width: var(--input-border-width, 1px);
 
       /* focus */
       --_input-focus-outline-width: var(--input-focus-outline-width, 1px);
-      --_input-focus-outline-color: var(--input-focus-outline-color, var(--color-outline));
+      --_input-focus-outline-color: var(--input-focus-outline-color, var(--color-primary));
 
       /* padding */
       --_input-padding-block: var(--input-padding-block, 0.5em);
@@ -75,8 +75,11 @@ A text input field for forms. This component encapsulates the styling and behavi
       }
 
       &:disabled {
-        --_input-border-color: var(--input-border-disabled-color, var(--color-border));
-        --_input-text-color: var(--input-text-disabled-color, var(--color-text-muted));
+        --_input-border-color: var(--input-border-disabled-color, var(--color-surface-muted));
+        --_input-text-color: var(
+          --input-text-disabled-color,
+          color-mix(in oklch, var(--color-surface), var(--color-text) 26%)
+        );
         --_input-background: var(
           --input-background-disabled,
           oklch(from var(--_input-background) calc(l - 0.03) c h)

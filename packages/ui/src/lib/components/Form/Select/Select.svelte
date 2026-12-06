@@ -20,7 +20,7 @@
 A single-choice select. In browsers that support `appearance: base-select` the
 whole control — button, picker, options, checkmark — is styleable CSS; elsewhere
 it degrades to a native select with a painted-on chevron. Theme it with the
-`--select-*` custom properties (see `styles/variants/select.css`).
+`--select-*` custom properties.
 
 > **Avoid `multiple`.** The customisable select does not apply to multi-select,
 > so it falls back to the native list box: unstyled, inconsistent between
@@ -65,14 +65,14 @@ it degrades to a native select with a painted-on chevron. Theme it with the
 
     select {
       /* surface */
-      --_select-background: var(--select-background, var(--input-background, var(--color-surface)));
-      --_select-color: var(--select-color, var(--input-text-color, var(--color-text)));
+      --_select-background: var(--select-background, var(--color-surface));
+      --_select-color: var(--select-color, var(--color-text));
       --_select-border-color: var(
         --select-border-color,
         var(--input-border-color, var(--color-border))
       );
       --_select-border-width: var(--select-border-width, var(--input-border-width, 1px));
-      --_select-border-radius: var(--select-border-radius, var(--input-border-radius, 4px));
+      --_select-border-radius: var(--select-border-radius, 6px);
 
       /* padding — four sides, so the picker icon can claim its own strip on top
          of whatever inline-end padding the consumer asked for */
@@ -84,7 +84,7 @@ it degrades to a native select with a painted-on chevron. Theme it with the
       /* picker icon */
       --_select-picker-icon-size: var(--select-picker-icon-size, 1rem);
       --_select-picker-icon-gap: var(--select-picker-icon-gap, 0.25em);
-      --_select-picker-icon-color: var(--select-picker-icon-color, currentColor);
+      --_select-picker-icon-color: var(--select-picker-icon-color, var(--color-text-muted));
 
       /* focus */
       --_select-focus-outline-width: var(
@@ -130,11 +130,14 @@ it degrades to a native select with a painted-on chevron. Theme it with the
       &:disabled {
         --_select-border-color: var(
           --select-border-disabled-color,
-          var(--input-border-disabled-color, var(--color-border))
+          var(--input-border-disabled-color, var(--color-surface-muted))
         );
         --_select-color: var(
           --select-color-disabled,
-          var(--input-text-disabled-color, var(--color-text-muted))
+          var(
+            --input-text-disabled-color,
+            color-mix(in oklch, var(--color-surface), var(--color-text) 26%)
+          )
         );
         --_select-background: var(
           --select-background-disabled,
@@ -159,7 +162,7 @@ it degrades to a native select with a painted-on chevron. Theme it with the
         inset-inline-end: var(--select-padding-inline-end, 0.75em);
         width: var(--select-picker-icon-size, 1rem);
         height: var(--select-picker-icon-size, 1rem);
-        color: var(--select-picker-icon-color, currentColor);
+        color: var(--select-picker-icon-color, var(--color-text-muted));
         translate: 0 -50%;
         pointer-events: none;
       }
@@ -180,8 +183,8 @@ it degrades to a native select with a painted-on chevron. Theme it with the
 
       select {
         /* picker surface */
-        --_select-picker-background: var(--select-picker-background, var(--_select-background));
-        --_select-picker-color: var(--select-picker-color, var(--_select-color));
+        --_select-picker-background: var(--select-picker-background, var(--color-surface));
+        --_select-picker-color: var(--select-picker-color, var(--color-text));
         --_select-picker-border-color: var(
           --select-picker-border-color,
           var(--_select-border-color)
@@ -197,7 +200,10 @@ it degrades to a native select with a painted-on chevron. Theme it with the
            the button's width instead of letting it sprawl wider. */
         --_select-picker-min-width: var(--select-picker-min-width, anchor-size(width));
         --_select-picker-width: var(--select-picker-width, auto);
-        --_select-picker-shadow: var(--select-picker-shadow, 0 8px 24px oklch(0% 0 0 / 0.12));
+        --_select-picker-shadow: var(
+          --select-picker-shadow,
+          0 10px 30px oklch(from var(--color-text) l c h / 0.15)
+        );
 
         /* options */
         --_select-option-padding: var(--select-option-padding, 0.375em 0.5em);
@@ -211,12 +217,18 @@ it degrades to a native select with a painted-on chevron. Theme it with the
           var(--color-surface-muted)
         );
         --_select-option-hover-color: var(--select-option-hover-color, inherit);
-        --_select-option-checked-background: var(--select-option-checked-background, transparent);
+        --_select-option-checked-background: var(
+          --select-option-checked-background,
+          var(--color-surface-muted)
+        );
         --_select-option-checked-color: var(--select-option-checked-color, inherit);
         --_select-option-disabled-opacity: var(--select-option-disabled-opacity, 0.5);
-        --_select-checkmark-color: var(--select-checkmark-color, currentColor);
-        --_select-checkmark-size: var(--select-checkmark-size, 1rem);
-        --_select-checkmark-icon: var(--select-checkmark-icon, "✔");
+        --_select-checkmark-color: var(--select-checkmark-color, var(--color-primary));
+        --_select-checkmark-size: var(--select-checkmark-size, 1em);
+        --_select-checkmark-icon: var(
+          --select-checkmark-icon,
+          url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWNoZWNrIj48cGF0aCBkPSJNMjAgNiA5IDE3bC01LTUiLz48L3N2Zz4=")
+        );
 
         /* group labels */
         --_select-group-label-color: var(

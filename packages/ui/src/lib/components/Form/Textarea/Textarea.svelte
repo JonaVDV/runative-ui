@@ -23,10 +23,13 @@ A multiline text input for forms. Shares the same CSS custom property API as `In
         --textarea-border-color,
         var(--input-border-color, var(--color-border))
       );
-      --_textarea-border-radius: var(--textarea-border-radius, var(--input-border-radius, 4px));
+      --_textarea-border-radius: var(--textarea-border-radius, var(--input-border-radius, 6px));
       --_textarea-border-width: var(--textarea-border-width, var(--input-border-width, 1px));
       --_textarea-padding: var(--textarea-padding, var(--input-padding, 0.5em 0.75em));
-      --_textarea-text-color: var(--textarea-text-color, var(--input-text-color, currentColor));
+      --_textarea-text-color: var(
+        --textarea-text-color,
+        var(--input-text-color, var(--color-text))
+      );
       --_textarea-resize: var(--textarea-resize, vertical);
       --_textarea-min-block-size: var(--textarea-min-block-size, 4lh);
 

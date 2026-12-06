@@ -69,11 +69,14 @@
       border-radius: var(--checkbox-border-radius, 0.25rem);
 
       &:hover {
-        --_checkbox-border-color: var(--checkbox-border-hover-color, var(--color-border));
+        --_checkbox-border-color: var(
+          --checkbox-border-hover-color,
+          color-mix(in oklch, var(--color-surface), var(--color-text) 26%)
+        );
       }
       /* checkbox knob → shared --focus-outline-* → token (WCAG 2.4.7) */
       &:focus-visible {
-        --_checkbox-border-color: var(--checkbox-border-focus-color, var(--color-border));
+        --_checkbox-border-color: var(--checkbox-border-focus-color, var(--color-primary));
         outline: var(--checkbox-focus-outline-width, var(--focus-outline-width, 3px)) solid
           var(
             --checkbox-focus-outline-color,
@@ -82,8 +85,8 @@
         outline-offset: var(--checkbox-focus-outline-offset, 0px);
       }
       &:is(:checked, :indeterminate) {
-        --_checkbox-border-color: var(--checkbox-border-checked-color, var(--color-border));
-        background-color: var(--checkbox-checked-background, transparent);
+        --_checkbox-border-color: var(--checkbox-border-checked-color, var(--color-primary));
+        background-color: var(--checkbox-checked-background, var(--color-primary));
       }
     }
 
@@ -95,7 +98,7 @@
       display: grid;
       place-items: center;
       pointer-events: none;
-      color: var(--checkbox-checkmark-color, currentColor);
+      color: var(--checkbox-checkmark-color, var(--color-surface));
       opacity: var(--checkbox-checked);
       /* Snap by default (0s). Set --checkbox-transition to animate: the registered */
       /* --checkbox-checked number interpolates 0->1, so anything derived from it */
@@ -103,7 +106,7 @@
       transition: --checkbox-checked var(--checkbox-transition, 0s) linear;
 
       &.default {
-        background-color: var(--checkbox-checkmark-color, currentColor);
+        background-color: var(--checkbox-checkmark-color, var(--color-surface));
         mask: var(--_checkbox-checkmark) center / contain no-repeat;
       }
 
@@ -127,7 +130,7 @@
       aspect-ratio: 1 / 1;
       pointer-events: none;
       opacity: 0;
-      background-color: var(--checkbox-checkmark-color, currentColor);
+      background-color: var(--checkbox-checkmark-color, var(--color-surface));
       mask: var(--_checkbox-indeterminate) center / contain no-repeat;
     }
 

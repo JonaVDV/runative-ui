@@ -54,8 +54,11 @@
       place-items: center;
       inline-size: 100%;
       block-size: 100%;
-      background: var(--avatar-fallback-background, var(--color-surface-muted));
-      color: var(--avatar-fallback-color, var(--color-text-muted));
+      background: var(
+        --avatar-fallback-background,
+        color-mix(in oklch, var(--color-primary) 25%, var(--color-surface))
+      );
+      color: var(--avatar-fallback-color, oklch(from var(--color-primary) calc(l - 0.22) c h));
     }
 
     .avatar-image {

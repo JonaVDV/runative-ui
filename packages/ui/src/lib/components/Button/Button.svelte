@@ -121,5 +121,56 @@
       vertical-align: middle;
       justify-content: center;
     }
+
+    /* ── Variants ─────────────────────────────────────────────────────── */
+
+    .button[data-variant="primary"] {
+      --button-background: var(--color-primary);
+      --focus-outline-color: var(--color-outline);
+      --focus-outline-width: 3px;
+      --focus-outline-edge-size: 0.5rem;
+      --focus-outline-offset: 10px;
+    }
+    .button[data-variant="secondary"] {
+      --button-background: color-mix(in oklch, var(--color-surface), var(--color-text) 12%);
+      --button-color: currentColor;
+    }
+    /* Transparent base can't be derived from: explicit hover/active. */
+    .button[data-variant="ghost"] {
+      --button-background: transparent;
+      --button-color: var(--color-primary);
+      --button-hover-background: color-mix(in oklch, var(--color-primary) 10%, transparent);
+      --button-active-background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+    }
+    .button[data-variant="outline"] {
+      --button-background: transparent;
+      --button-color: var(--color-primary);
+      --button-border-width: 1.5px;
+      --button-border-color: var(--color-primary);
+      --button-hover-background: color-mix(in oklch, var(--color-primary) 10%, transparent);
+      --button-active-background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+    }
+    .button[data-variant="danger"] {
+      --button-background: var(--color-danger);
+      --focus-outline-color: var(--color-danger);
+      --focus-outline-width: 3px;
+      --focus-outline-edge-size: 0.5rem;
+      --focus-outline-offset: 10px;
+    }
+
+    /* em padding scales with font-size; use rem to pin it. */
+    .button[data-size="small"] {
+      --button-font-size: 0.8125rem;
+      --button-padding: 0.5em 1em;
+    }
+    .button[data-size="large"] {
+      --button-font-size: 1.125rem;
+      --button-padding: 0.875em 1.75em;
+    }
+    .button[data-size="icon"] {
+      --button-padding: 0;
+      --button-width: 2.5rem;
+      aspect-ratio: 1;
+    }
   }
 </style>

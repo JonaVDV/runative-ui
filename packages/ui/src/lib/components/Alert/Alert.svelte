@@ -94,5 +94,23 @@
       gap: var(--alert-actions-gap, 0.5em);
       align-items: center;
     }
+
+    /* ── Variants ─────────────────────────────────────────────────────── */
+
+    .alert[data-variant="default"] {
+      --alert-background: var(--color-surface-raised);
+    }
+    .alert[data-variant="success"] {
+      --alert-background: oklch(from var(--color-success) 95% 0.051 h);
+    }
+    .alert[data-variant="warning"] {
+      --alert-background: oklch(from var(--color-warning) 95% 0.051 h);
+    }
+    .alert[data-variant="danger"] {
+      --alert-background: oklch(from var(--color-danger) 95% 0.051 h);
+    }
+    .alert[data-variant="info"] {
+      --alert-background: oklch(from var(--color-info) 95% 0.051 h);
+    }
   }
 </style>

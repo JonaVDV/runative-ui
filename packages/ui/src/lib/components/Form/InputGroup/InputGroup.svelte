@@ -19,7 +19,7 @@
     .input-group {
       --_input-group-border-radius: var(
         --input-group-border-radius,
-        var(--input-border-radius, 0.8rem)
+        var(--input-border-radius, 6px)
       );
       --_input-group-padding: var(--input-group-padding, var(--input-padding, 0.25em 0.75em));
       --_input-group-border-width: var(--input-group-border-width, var(--input-border-width, 1px));

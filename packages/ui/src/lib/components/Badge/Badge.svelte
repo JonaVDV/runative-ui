@@ -21,7 +21,7 @@
       gap: var(--badge-gap, 0.5em);
       padding: var(--badge-padding, 0.25em 0.75em);
       font-size: var(--badge-font-size, var(--fs-300, 0.875em));
-      font-weight: var(--badge-font-weight, var(--fw-medium));
+      font-weight: var(--badge-font-weight, var(--fw-medium, 500));
       letter-spacing: var(--badge-letter-spacing, 0.05em);
       text-transform: var(--badge-text-transform, uppercase);
       border: var(--badge-border-width, 0) var(--badge-border-style, solid)
@@ -45,6 +45,25 @@
         --badge-background,
         oklch(from var(--badge-color) l c h / var(--_badge-background-alpha))
       );
+    }
+
+    /* ── Variants ─────────────────────────────────────────────────────── */
+
+    .badge[data-variant="default"] {
+      --badge-color: var(--color-text);
+      --badge-background: var(--color-border);
+    }
+    .badge[data-variant="success"] {
+      --badge-color: var(--color-success);
+    }
+    .badge[data-variant="warning"] {
+      --badge-color: var(--color-warning);
+    }
+    .badge[data-variant="danger"] {
+      --badge-color: var(--color-danger);
+    }
+    .badge[data-variant="info"] {
+      --badge-color: var(--color-info);
     }
   }
 </style>
