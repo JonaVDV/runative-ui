@@ -3,9 +3,9 @@
  * Toggle variant definitions — consumer-owned.
  * Copy this file into your project and edit freely.
  *
- * Set --toggle-pressed-background for the "on" fill; the pressed-hover state is
- * derived from it automatically in oklch. Reach for layer 3 overrides only when
- * the derivation isn't enough.
+ * Same model as Button, once for each state: set base colors, hover/active are
+ * derived in oklch. A transparent base can't be derived from, so set an
+ * explicit hover/active for those (like the default variant below).
  *
  * ════════════════════════════════════════════════════════════════════════════
  * FULL PUBLIC API
@@ -13,19 +13,35 @@
  *
  * [data-variant='your-variant'] {
  *
- *   -- Colors
- *   --toggle-color: inherit;                    (text, unpressed)
+ *   -- Layer 1: base colors
+ *   --toggle-background: transparent;
+ *   --toggle-color: currentColor;
  *   --toggle-border-color: var(--color-border);
- *   --toggle-pressed-background: <color>;       (layer 1: "on" fill; hover derived)
- *   --toggle-pressed-color: inherit;            (text when pressed)
- *   --toggle-active-l: -0.06;                    (layer 2: oklch lightness delta on pressed-hover)
- *   --toggle-hover-background: var(--color-surface-muted);  (layer 3: unpressed hover fill)
+ *   --toggle-pressed-background: var(--color-border);
+ *   --toggle-pressed-color: (falls back to --toggle-color);
+ *   --toggle-pressed-border-color: (falls back to --toggle-border-color);
+ *
+ *   -- Layer 2: oklch channel deltas (shared by both states)
+ *   --toggle-hover-l: -0.06;
+ *   --toggle-hover-c: 0;
+ *   --toggle-hover-h: 0;
+ *   --toggle-active-l: -0.12;
+ *   --toggle-active-c: 0;
+ *   --toggle-active-h: 0;
+ *
+ *   -- Layer 3: full per-state overrides (bypass derivation entirely)
+ *   --toggle-hover-background / -color / -border-color
+ *   --toggle-active-background / -color / -border-color
+ *   --toggle-pressed-hover-background / -color / -border-color
+ *   --toggle-pressed-active-background / -color / -border-color
+ *
+ *   -- Disabled
  *   --toggle-disabled-opacity: 0.5;
  *
- *   -- Focus ring
- *   --toggle-focus-color: var(--color-primary);
- *   --toggle-focus-width: 2px;
- *   --toggle-focus-offset: 2px;
+ *   -- Focus ring (falls back to the shared --focus-outline-width/-color)
+ *   --toggle-focus-outline-width: var(--focus-outline-width, 3px);
+ *   --toggle-focus-outline-color: --focus-outline-color (or --color-outline) at 50%;
+ *   --toggle-focus-outline-offset: 0px;
  *
  *   -- Shape & type
  *   --toggle-padding: 0.5em 0.75em;
@@ -45,13 +61,20 @@
  * VARIANTS
  * ════════════════════════════════════════════════════════════════════════════ */
 
+  /* Transparent base: explicit hover/active, the pressed state derives as usual. */
   [data-variant="default"] {
+    --toggle-hover-background: var(--color-surface-muted);
+    --toggle-active-background: color-mix(
+      in oklch,
+      var(--color-surface-muted),
+      var(--color-text) 6%
+    );
     --toggle-pressed-background: var(--color-border);
   }
 
   /* [data-variant='brand'] {
 	--toggle-pressed-background: var(--color-primary);
-	--toggle-pressed-color: color-mix(in oklch, var(--color-primary) 12%, var(--color-surface));
-	--toggle-border-color: var(--color-primary);
+	--toggle-pressed-color: var(--color-surface);
+	--toggle-pressed-border-color: var(--color-primary);
 } */
 }
