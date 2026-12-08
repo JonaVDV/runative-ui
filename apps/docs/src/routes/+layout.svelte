@@ -1,7 +1,5 @@
 <script lang="ts">
-  import favicon from "$lib/assets/favicon.svg";
-  // app.css pulls in @runative/ui/styles itself, so the cascade order is
-  // decided in CSS rather than by JS import order.
+  import favicon from "#lib/assets/favicon.svg";
   import "../app.css";
 
   let { children } = $props();
