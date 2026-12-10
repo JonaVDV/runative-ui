@@ -6,7 +6,8 @@
   "changelog": [
     "@changesets/changelog-github",
     {
-      "repo": "JonaVDV/runative-ui"
+      "repo": "JonaVDV/runative-ui",
+      "template": "\n- {summary} {ref}"
     }
   ],
   "commit": false,
