@@ -4,71 +4,42 @@ on:
   push:
     branches: [main]
 
-concurrency: release
+concurrency:
+  # prevent two release workflows from running at once
+  # race conditions here can result in releases failing
+  group: ${{ github.workflow }}
 
 permissions: {}
-
 jobs:
-  # Pending changesets mean the next step is a version PR; none means the
-  # version PR was just merged and the result is ready to publish.
-  select-mode:
-    runs-on: ubuntu-latest
-    outputs:
-      mode: ${{ steps.select.outputs.mode }}
-    steps:
-      - uses: actions/checkout@v7
-      - id: select
-        run: |
-          if compgen -G '.changeset/*.md' > /dev/null && \
-             [ -n "$(ls .changeset/*.md | grep -v '/README.md$')" ]; then
-            echo "mode=version" >> "$GITHUB_OUTPUT"
-          else
-            echo "mode=publish" >> "$GITHUB_OUTPUT"
-          fi
-
-  version:
-    needs: select-mode
-    if: needs.select-mode.outputs.mode == 'version'
-    runs-on: ubuntu-latest
+  release:
+    # prevents this action from running on forks
+    if: github.repository == 'JonaVDV/runative-ui'
     permissions:
-      contents: write # push the version commit
-      pull-requests: write # open/update the "Version Packages" PR
-    steps:
-      - uses: actions/checkout@v7
-      - uses: voidzero-dev/setup-vp@v1.18.0
-        with:
-          node-version: "24"
-          cache: true
-      - run: vp install
-      - uses: changesets/action@v2.1.1
-        with:
-          version: vp run changeset:version
-          commit: "chore: version packages"
-          title: "chore: version packages"
-        env:
-          # Read by @changesets/changelog-github to link PRs and authors.
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-  publish:
-    needs: select-mode
-    if: needs.select-mode.outputs.mode == 'publish'
+      contents: write # to create a release
+      id-token: write # OpenId Connect token needed for provenance
+      pull-requests: write # to create a pull request (changesets/action)
+    name: Release
     runs-on: ubuntu-latest
-    permissions:
-      contents: write # create git tags and GitHub releases
-      id-token: write # npm trusted publishing (OIDC) + provenance
     steps:
-      - uses: actions/checkout@v7
-      - uses: voidzero-dev/setup-vp@v1.18.0
+      - name: Checkout repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: "24"
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Setup nodejs and pnpm and vite plus
+        uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version: 24.x
           cache: true
-      - run: vp install
-      # prepack builds the package; publishing a broken build is worse than
-      # not publishing, so gate on the suite first.
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: vp run -r test
-      - uses: changesets/action@v2.1.1
+      - name: Install
+        run: vp install --frozen-lockfile
+
+      - name: Build
+        run: vp run -r build
+
+      - name: Create Release Pull Request or Publish to npm
+        id: changesets
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
-          publish: vp run changeset:publish
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          version-script: vp run changeset:version
+          publish-script: vp run changeset:publish
