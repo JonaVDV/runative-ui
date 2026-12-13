@@ -1,9 +1,6 @@
 import { expect, test } from "vite-plus/test";
 import * as ui from "../src/lib/index.js";
 
-// ponytail: barrel smoke test — catches a component dropped from the public API.
-// The list is deliberately spelled out: adding a component means adding a line
-// here, which is the only thing that makes the test worth having.
 const single = [
   "Accordion",
   "Alert",
