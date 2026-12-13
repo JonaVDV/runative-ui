@@ -1,5 +1,11 @@
 # @runative/ui
 
+## 0.1.1
+
+### Patch Changes
+
+- `Table` now passes its attributes (`class`, `id`, `data-*`, …) through to the `<table>`, and only sets `aria-describedby` on its scroll region when there is a caption to point at. ([`889612e`](https://github.com/JonaVDV/runative-ui/commit/889612e694894ba47f972cc8cdce7579ffc98a56))
+
 ## 0.1.0
 
 ### Minor Changes
