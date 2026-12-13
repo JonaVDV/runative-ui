@@ -153,9 +153,23 @@ or this:
 this solves the issue of global styling and it makes sure that your styles can be scoped to different levels from individual components to larger sections of your application.
 it also means you can take an individual component and style it independently of the rest of your application, giving you more granular control over your UI. you would be surprised at how much this actually comes up in real-world projects.
 
+### Using Tailwind
+
+Runative is built around custom properties, Which means that while adding classes to components works, it's not the intended route, however when using Tailwind you are required to do this. When using Tailwind with runative ui you should think of Tailwind as an escape hatch. if a component does not provide styling options for that specific property.
+
+To add Tailwind to your project make sure to use `@layer runative` at the top of the file like this:
+
+```css
+@layer theme, base, runative, components, utilities;
+
+@import "tailwindcss";
+```
+
+This puts runative above Tailwind's preflight, so it does not reset the components, and below Tailwind's utilities, so `class="bg-red-500"` still wins.
+
 ### Limitations
 
-The one thing i found while using this approach is that when applying things through the `.selector > *` pattern, the styles may not cascade as expected when using the custom property syntax for styling individual components. e.g:
+One thing you need to watch out for when using this approach is that when applying things through the `.selector > *` pattern, the styles may not cascade as expected when using the custom property syntax for styling individual components. e.g:
 
 ```svelte
 <div class="wrapper">
