@@ -6,14 +6,19 @@
     caption?: string | Snippet;
   }
 
-  let { children, caption }: TableProps = $props();
+  let { children, caption, class: className, ...rest }: TableProps = $props();
 
   const id = $props.id();
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-<div class="table-wrapper" role="region" tabindex="0" aria-describedby={id}>
-  <table class="table">
+<div
+  class="table-wrapper"
+  role="region"
+  tabindex="0"
+  aria-describedby={typeof caption === "string" ? id : undefined}
+>
+  <table class={["table", className]} {...rest}>
     {#if typeof caption === "string"}
       <caption {id}>{caption}</caption>
     {:else}
