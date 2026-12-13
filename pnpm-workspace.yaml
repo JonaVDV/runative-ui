@@ -42,6 +42,7 @@ catalog:
   "@changesets/changelog-github": ^1.0.0
   "@storybook/addon-mcp": 10.6.0
   valibot: ^1.5.0
+  "@twinkleplop/theme-github": ^0.2.7
 
 catalogs:
   # svelte2tsx (svelte-check, svelte-package) rejects TypeScript 7, so Svelte

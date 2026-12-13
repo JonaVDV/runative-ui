@@ -31,6 +31,7 @@
     "@sveltejs/kit": "^3.0.0",
     "@sveltejs/vite-devtools-svelte": "^0.11.0",
     "@sveltejs/vite-plugin-svelte": "catalog:",
+    "@twinkleplop/theme-github": "catalog:",
     "@vitejs/devtools": "^0.8.3",
     "@vitejs/devtools-rolldown": "^0.8.3",
     "@vitejs/devtools-vite": "^0.8.3",
