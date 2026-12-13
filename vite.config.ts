@@ -11,20 +11,24 @@ export default defineConfig({
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
     options: { typeAware: true, typeCheck: true },
-    // ponytail: oxlint can't resolve `.svelte` imports, so svelte-check owns
-    // Svelte source. Drop these once oxlint gains Svelte support.
     ignorePatterns: ["**/.svelte-kit/**", "**/dist/**", "**/*.svelte", "packages/ui/src/**"],
   },
-  // The root has no tests of its own. Without this, `vp test` here globs every
-  // package's tests and runs them through THIS config — which has no Svelte
-  // plugin, so `.svelte` fails to parse. `test.projects` can't delegate either,
-  // because packages/ui already nests its own projects. Use `vp run test`
-  // (-> `vp run -r test`), which runs each package under its own config.
   test: {
     include: [],
   },
   run: {
     cache: true,
+    // Uncached tasks get the full environment; cached ones only a short
+    // allowlist. Release needs GITHUB_TOKEN (changelog), the OIDC
+    // ACTIONS_ID_TOKEN_* vars (trusted publishing) and CHANGESETS_OUTPUT (the
+    // action's tags/releases), and a publish must never replay from cache.
+    tasks: {
+      "changeset:version": {
+        command: "changeset version && vp fmt && vp install --lockfile-only",
+        cache: false,
+      },
+      "changeset:publish": { command: "changeset publish", cache: false },
+    },
   },
   staged: {
     "*": "vp check --fix",
