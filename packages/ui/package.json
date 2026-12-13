@@ -45,7 +45,7 @@
     "build:watch": "svelte-kit sync && svelte-package -w && publint",
     "preview": "vp preview",
     "prepare": "svelte-kit sync || echo ''",
-    "prepack": "vp run build",
+    "prepack": "pnpm run build",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "test": "vp test",
     "storybook": "storybook dev -p 6006",
