@@ -24,7 +24,7 @@ jobs:
           node-version: "24"
           cache: true
       - run: vp install
-      - run: pnpm exec playwright install --with-deps chromium
+      - run: vp exec playwright install --with-deps chromium
 
       # Split out of `vp run ready` so a failure names itself, and `always()`
       # reports every problem in one run instead of only the first.
