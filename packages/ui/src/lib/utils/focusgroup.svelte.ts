@@ -20,6 +20,10 @@ type BehaviorTokens = "toolbar" | "menu" | "menubar" | "listbox" | "tablist" | "
 type AxisTokens = "block" | "inline";
 type Wrap = "wrap" | "nowrap";
 
+/**
+ * @todo this will likely be implemented into the browser as a real feature so we should probably have this as a fallback instead
+ */
+
 interface FocusGroupOptions {
   /**
    * Defines the roving focus behavior to apply. This is dependent on the type of group you are implementing, such as a toolbar or menu. The behavior will determine how focus moves between elements when using arrow keys, and how the first and last elements are handled.
