@@ -16,6 +16,7 @@
 <style>
   @layer runative.components {
     .badge {
+      --_badge-color: var(--badge-color, var(--_badge-default-color, var(--color-text)));
       display: inline-grid;
       align-items: center;
       gap: var(--badge-gap, 0.5em);
@@ -26,8 +27,11 @@
       text-transform: var(--badge-text-transform, uppercase);
       border: var(--badge-border-width, 0) var(--badge-border-style, solid)
         var(--_badge-border-color, currentColor);
-      color: var(--badge-color, var(--color-text));
-      background-color: var(--badge-background, var(--color-border));
+      color: var(--_badge-color);
+      background-color: var(
+        --badge-background,
+        var(--_badge-default-background, var(--color-border))
+      );
       border-radius: var(--badge-border-radius, 100vw);
       line-height: 1;
       grid-auto-flow: column;
@@ -39,31 +43,33 @@
       --_badge-border-alpha: var(--badge-border-alpha, 50%);
       --_badge-border-color: var(
         --badge-border-color,
-        oklch(from var(--badge-color) l c h / var(--_badge-border-alpha))
+        oklch(from var(--_badge-color) l c h / var(--_badge-border-alpha))
       );
       background-color: var(
         --badge-background,
-        oklch(from var(--badge-color) l c h / var(--_badge-background-alpha))
+        var(
+          --_badge-default-background,
+          oklch(from var(--_badge-color) l c h / var(--_badge-background-alpha))
+        )
       );
     }
 
     /* ── Variants ─────────────────────────────────────────────────────── */
 
     .badge[data-variant="default"] {
-      --badge-color: var(--color-text);
-      --badge-background: var(--color-border);
+      --_badge-default-background: var(--color-border);
     }
     .badge[data-variant="success"] {
-      --badge-color: var(--color-success);
+      --_badge-default-color: var(--color-success);
     }
     .badge[data-variant="warning"] {
-      --badge-color: var(--color-warning);
+      --_badge-default-color: var(--color-warning);
     }
     .badge[data-variant="danger"] {
-      --badge-color: var(--color-danger);
+      --_badge-default-color: var(--color-danger);
     }
     .badge[data-variant="info"] {
-      --badge-color: var(--color-info);
+      --_badge-default-color: var(--color-info);
     }
   }
 </style>

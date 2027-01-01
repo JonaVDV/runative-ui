@@ -62,8 +62,8 @@
 
     /* Separate toggles: a gap, every toggle keeps its own corners and border. */
     :global(.toggle-group[data-variant="segmented"]) {
-      --button-group-inner-radius: var(--button-group-border-radius, 0.5rem);
-      --button-group-border-width: 0px;
+      --_button-group-default-inner-radius: var(--_button-group-radius);
+      --_button-group-default-border-width: 0px;
       gap: var(--toggle-group-gap, 0.25rem);
     }
   }

@@ -19,7 +19,10 @@
   @layer runative.components {
     .button-group {
       --_button-group-radius: var(--button-group-border-radius, 0.5rem);
-      --_button-group-border-width: var(--button-group-border-width, 1px);
+      --_button-group-border-width: var(
+        --button-group-border-width,
+        var(--_button-group-default-border-width, 1px)
+      );
       display: flex;
       align-items: stretch;
       width: fit-content;
@@ -36,8 +39,14 @@
 
     .button-group > :global(:not([popover], hr, .button-group)) {
       /* Only the first item keeps its start corners, only the last its end corners. */
-      --_button-group-start-radius: var(--button-group-inner-radius, 0px);
-      --_button-group-end-radius: var(--button-group-inner-radius, 0px);
+      --_button-group-start-radius: var(
+        --button-group-inner-radius,
+        var(--_button-group-default-inner-radius, 0px)
+      );
+      --_button-group-end-radius: var(
+        --button-group-inner-radius,
+        var(--_button-group-default-inner-radius, 0px)
+      );
 
       /* top-left top-right bottom-right bottom-left */
       --_button-group-item-radius: var(--_button-group-start-radius) var(--_button-group-end-radius)

@@ -37,28 +37,97 @@
 
 <style>
   @layer runative.components {
+    .button {
+      appearance: none;
+      padding: var(--button-padding, 0);
+      border: 0;
+      background-color: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      min-width: fit-content;
+      align-items: center;
+      vertical-align: middle;
+      justify-content: center;
+    }
+
     /* ── Variant base ─────────────────────────────────────────────────── */
-    /* Defaults are the primary look; variants only override the public hooks.
-       Stripped opts out entirely, or it would pick up the derived hover fill. */
-    .button[data-variant]:not([data-variant="stripped"]) {
-      --_button-background: var(--button-background, var(--color-primary));
-      --_button-color: var(--button-color, var(--color-surface));
-      --_button-border-color: var(--button-border-color, transparent);
-      --_button-border-width: var(--button-border-width, 0px);
+    .button[data-variant]:not(:where([data-variant="stripped"])) {
+      /*
+        Fallback order:
+        public property -> the default set up internal variants -> a global fallback property
+      */
+      --_button-tint: var(--button-tint, var(--_button-default-tint, var(--_button-background)));
+      --_button-background: var(
+        --button-background,
+        var(--_button-default-background, var(--color-primary))
+      );
+      --_button-color: var(--button-color, var(--_button-default-color, var(--color-surface)));
+      --_button-border-color: var(
+        --button-border-color,
+        var(--_button-default-border-color, transparent)
+      );
+      --_button-border-width: var(--button-border-width, var(--_button-default-border-width, 0px));
       --_button-border-style: var(--button-border-style, solid);
-      --_button-font-size: var(--button-font-size, 1rem);
+      --_button-font-size: var(--button-font-size, var(--_button-default-font-size, 1rem));
       --_button-font-weight: var(--button-font-weight, 600);
-      --_button-padding: var(--button-padding, 0.75em 1.5em);
+      --_button-padding: var(--button-padding, var(--_button-default-padding, 0.75em 1.5em));
       --_button-border-radius: var(--button-border-radius, 0.375rem);
       --_button-letter-spacing: var(--button-letter-spacing, 0.1ch);
+      --_button-width: var(--button-width, var(--_button-default-width, auto));
 
-      /* oklch delta defaults — tunable per variant via --button-hover-l/-c/-h etc. */
-      --_button-hover-l: var(--button-hover-l, -0.08);
-      --_button-hover-c: var(--button-hover-c, 0);
-      --_button-hover-h: var(--button-hover-h, 0);
-      --_button-active-l: var(--button-active-l, -0.16);
-      --_button-active-c: var(--button-active-c, 0);
-      --_button-active-h: var(--button-active-h, 0);
+      /* oklch delta defaults — tunable via --button-hover-l/-c/-h etc. */
+      --_button-hover-l: var(
+        --button-hover-l,
+        var(--_button-default-hover-l, var(--state-hover-l, -0.08))
+      );
+      --_button-hover-c: var(--button-hover-c, var(--_button-default-hover-c, 0));
+      --_button-hover-h: var(--button-hover-h, var(--_button-default-hover-h, 0));
+      --_button-hover-alpha: var(--button-hover-alpha, var(--_button-default-hover-alpha, alpha));
+      --_button-active-l: var(
+        --button-active-l,
+        var(--_button-default-active-l, var(--state-active-l, -0.16))
+      );
+      --_button-active-c: var(--button-active-c, var(--_button-default-active-c, 0));
+      --_button-active-h: var(--button-active-h, var(--_button-default-active-h, 0));
+      --_button-active-alpha: var(
+        --button-active-alpha,
+        var(--_button-default-active-alpha, alpha)
+      );
+      /* prettier-ignore */
+      --_button-hover-background: var(
+        --button-hover-background,
+        oklch(
+          from var(--_button-tint)
+          calc(l + var(--_button-hover-l))
+          calc(c + var(--_button-hover-c))
+          calc(h + var(--_button-hover-h))
+          / var(--_button-hover-alpha)
+        )
+      );
+      /* prettier-ignore */
+      --_button-active-background: var(
+        --button-active-background,
+        oklch(
+          from var(--_button-tint)
+          calc(l + var(--_button-active-l))
+          calc(c + var(--_button-active-c))
+          calc(h + var(--_button-active-h))
+          / var(--_button-active-alpha)
+        )
+      );
+
+      --_button-focus-outline-width: var(
+        --button-focus-outline-width,
+        var(--focus-outline-width, 3px)
+      );
+      --_button-focus-outline-color: var(
+        --button-focus-outline-color,
+        var(--_button-default-focus-outline-color, var(--focus-outline-color, var(--color-outline)))
+      );
+      --_button-focus-outline-offset: var(
+        --button-focus-outline-offset,
+        var(--focus-outline-offset, 2px)
+      );
 
       padding: var(--_button-padding);
       border-width: var(--_button-border-width);
@@ -71,29 +140,22 @@
       background-color: var(--_button-background);
       color: var(--_button-color);
       line-height: var(--button-line-height, 1);
-      width: var(--button-width, auto);
+      width: var(--_button-width);
       position: relative;
 
       &:is(:hover, :focus-visible) {
-        background-color: var(
-          --button-hover-background,
-          oklch(
-            from var(--_button-background) calc(l + var(--_button-hover-l))
-              calc(c + var(--_button-hover-c)) calc(h + var(--_button-hover-h))
-          )
-        );
+        background-color: var(--_button-hover-background);
         color: var(--button-hover-color, var(--_button-color));
         border-color: var(--button-hover-border-color, var(--_button-border-color));
       }
 
+      &:focus-visible {
+        outline: var(--_button-focus-outline-width) solid var(--_button-focus-outline-color);
+        outline-offset: var(--_button-focus-outline-offset);
+      }
+
       &:active {
-        background-color: var(
-          --button-active-background,
-          oklch(
-            from var(--_button-background) calc(l + var(--_button-active-l))
-              calc(c + var(--_button-active-c)) calc(h + var(--_button-active-h))
-          )
-        );
+        background-color: var(--_button-active-background);
         color: var(--button-active-color, var(--_button-color));
         border-color: var(--button-active-border-color, var(--_button-border-color));
       }
@@ -108,68 +170,49 @@
       pointer-events: none;
     }
 
-    .button,
-    .button[data-variant="stripped"] {
-      appearance: none;
-      padding: var(--button-padding, 0);
-      border: 0;
-      background-color: transparent;
-      cursor: pointer;
-      display: inline-flex;
-      min-width: fit-content;
-      align-items: center;
-      vertical-align: middle;
-      justify-content: center;
-    }
-
     /* ── Variants ─────────────────────────────────────────────────────── */
+    /* Primary is the base look. */
 
-    .button[data-variant="primary"] {
-      --button-background: var(--color-primary);
-      --focus-outline-color: var(--color-outline);
-      --focus-outline-width: 3px;
-      --focus-outline-edge-size: 0.5rem;
-      --focus-outline-offset: 10px;
-    }
     .button[data-variant="secondary"] {
-      --button-background: color-mix(in oklch, var(--color-surface), var(--color-text) 12%);
-      --button-color: currentColor;
+      --_button-default-background: color-mix(
+        in oklch,
+        var(--color-surface),
+        var(--color-text) 12%
+      );
+      --_button-default-color: currentColor;
     }
-    /* Transparent base can't be derived from: explicit hover/active. */
-    .button[data-variant="ghost"] {
-      --button-background: transparent;
-      --button-color: var(--color-primary);
-      --button-hover-background: color-mix(in oklch, var(--color-primary) 10%, transparent);
-      --button-active-background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+    /* A transparent background has no colour to derive from: tint instead. */
+    .button[data-variant="ghost"],
+    .button[data-variant="outline"] {
+      --_button-default-background: transparent;
+      --_button-default-color: var(--color-primary);
+      --_button-default-tint: var(--color-primary);
+      --_button-default-hover-l: 0;
+      --_button-default-active-l: 0;
+      --_button-default-hover-alpha: 10%;
+      --_button-default-active-alpha: 18%;
     }
     .button[data-variant="outline"] {
-      --button-background: transparent;
-      --button-color: var(--color-primary);
-      --button-border-width: 1.5px;
-      --button-border-color: var(--color-primary);
-      --button-hover-background: color-mix(in oklch, var(--color-primary) 10%, transparent);
-      --button-active-background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+      --_button-default-border-width: 1.5px;
+      --_button-default-border-color: var(--color-primary);
     }
     .button[data-variant="danger"] {
-      --button-background: var(--color-danger);
-      --focus-outline-color: var(--color-danger);
-      --focus-outline-width: 3px;
-      --focus-outline-edge-size: 0.5rem;
-      --focus-outline-offset: 10px;
+      --_button-default-background: var(--color-danger);
+      --_button-default-focus-outline-color: var(--color-danger);
     }
 
     /* em padding scales with font-size; use rem to pin it. */
     .button[data-size="small"] {
-      --button-font-size: 0.8125rem;
-      --button-padding: 0.5em 1em;
+      --_button-default-font-size: 0.8125rem;
+      --_button-default-padding: 0.5em 1em;
     }
     .button[data-size="large"] {
-      --button-font-size: 1.125rem;
-      --button-padding: 0.875em 1.75em;
+      --_button-default-font-size: 1.125rem;
+      --_button-default-padding: 0.875em 1.75em;
     }
     .button[data-size="icon"] {
-      --button-padding: 0;
-      --button-width: 2.5rem;
+      --_button-default-padding: 0;
+      --_button-default-width: 2.5rem;
       aspect-ratio: 1;
     }
   }
