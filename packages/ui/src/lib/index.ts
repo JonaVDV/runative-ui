@@ -33,6 +33,19 @@ export { Text } from "./components/Text";
 export { Toggle } from "./components/Toggle";
 export { ToggleGroup } from "./components/ToggleGroup";
 export { Tooltip } from "./components/Tooltip";
+export {
+  Checkbox,
+  Input,
+  InputGroup,
+  Label,
+  Progress,
+  Radio,
+  Range,
+  Select,
+  Spinner,
+  Switch,
+  Textarea,
+} from "./components/Form/index.js";
 
 // -- Multi-part components -------------------------------------------------
 
@@ -40,7 +53,6 @@ export * as Breadcrumbs from "./components/Breadcrumbs";
 export * as Combobox from "./components/Combobox";
 export * as Command from "./components/Command";
 export * as DropdownMenu from "./components/DropdownMenu";
-export * as Form from "./components/Form";
 export * as Sidebar from "./components/Sidebar";
 export * as Table from "./components/Table";
 export * as Tabs from "./components/Tabs";
