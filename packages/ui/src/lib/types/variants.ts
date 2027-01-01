@@ -23,7 +23,11 @@ export interface ButtonVariants {
   ghost: true;
   outline: true;
   danger: true;
+  /**
+   * @deprecated use "none" instead
+   */
   stripped: true;
+  none: true;
 }
 export interface ButtonSizes {
   icon: true;
