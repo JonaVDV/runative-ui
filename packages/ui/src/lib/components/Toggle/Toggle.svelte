@@ -60,7 +60,7 @@
       gap: var(--toggle-gap, 0.5em);
       padding: var(--toggle-padding, 0.5em 0.75em);
       font: inherit;
-      font-size: var(--toggle-font-size, inherit);
+      font-size: var(--toggle-font-size, var(--_toggle-default-font-size, inherit));
       font-weight: var(--toggle-font-weight, var(--fw-medium, 500));
       line-height: 1;
       cursor: pointer;
@@ -74,17 +74,17 @@
 
     /* Padding/gap are em-based, so sizing the font scales the whole control. */
     .toggle[data-size="sm"] {
-      --toggle-font-size: var(--toggle-font-size-sm, var(--fs-300, 0.875em));
+      --_toggle-default-font-size: var(--toggle-font-size-sm, var(--fs-300, 0.875em));
     }
     .toggle[data-size="lg"] {
-      --toggle-font-size: var(--toggle-font-size-lg, var(--fs-500, 1.5em));
+      --_toggle-default-font-size: var(--toggle-font-size-lg, var(--fs-500, 1.5em));
     }
 
     .toggle[data-variant] {
-      --_toggle-hover-l: var(--toggle-hover-l, -0.06);
+      --_toggle-hover-l: var(--toggle-hover-l, var(--state-hover-l, -0.06));
       --_toggle-hover-c: var(--toggle-hover-c, 0);
       --_toggle-hover-h: var(--toggle-hover-h, 0);
-      --_toggle-active-l: var(--toggle-active-l, -0.12);
+      --_toggle-active-l: var(--toggle-active-l, var(--state-active-l, -0.12));
       --_toggle-active-c: var(--toggle-active-c, 0);
       --_toggle-active-h: var(--toggle-active-h, 0);
 
@@ -93,18 +93,24 @@
       --_toggle-border-color: var(--toggle-border-color, var(--color-border));
       --_toggle-hover-background: var(
         --toggle-hover-background,
-        oklch(
-          from var(--_toggle-background) calc(l + var(--_toggle-hover-l))
-            calc(c + var(--_toggle-hover-c)) calc(h + var(--_toggle-hover-h))
+        var(
+          --_toggle-default-hover-background,
+          oklch(
+            from var(--_toggle-background) calc(l + var(--_toggle-hover-l))
+              calc(c + var(--_toggle-hover-c)) calc(h + var(--_toggle-hover-h))
+          )
         )
       );
       --_toggle-hover-color: var(--toggle-hover-color, var(--_toggle-color));
       --_toggle-hover-border-color: var(--toggle-hover-border-color, var(--_toggle-border-color));
       --_toggle-active-background: var(
         --toggle-active-background,
-        oklch(
-          from var(--_toggle-background) calc(l + var(--_toggle-active-l))
-            calc(c + var(--_toggle-active-c)) calc(h + var(--_toggle-active-h))
+        var(
+          --_toggle-default-active-background,
+          oklch(
+            from var(--_toggle-background) calc(l + var(--_toggle-active-l))
+              calc(c + var(--_toggle-active-c)) calc(h + var(--_toggle-active-h))
+          )
         )
       );
       --_toggle-active-color: var(--toggle-active-color, var(--_toggle-color));
@@ -115,7 +121,10 @@
       border-color: var(--_toggle-border-color);
 
       &[aria-pressed="true"] {
-        --_toggle-background: var(--toggle-pressed-background, var(--color-border));
+        --_toggle-background: var(
+          --toggle-pressed-background,
+          var(--_toggle-default-pressed-background, var(--color-border))
+        );
         --_toggle-color: var(--toggle-pressed-color, var(--toggle-color, currentColor));
         --_toggle-border-color: var(
           --toggle-pressed-border-color,
@@ -165,7 +174,7 @@
             --toggle-focus-outline-color,
             color-mix(in oklch, var(--focus-outline-color, var(--color-outline)) 50%, transparent)
           );
-        outline-offset: var(--toggle-focus-outline-offset, 0px);
+        outline-offset: var(--toggle-focus-outline-offset, var(--focus-outline-offset, 0px));
       }
 
       &:disabled {
@@ -176,13 +185,13 @@
 
     /* ── Variants ─────────────────────────────────────────────────────── */
     .toggle[data-variant="default"] {
-      --toggle-hover-background: var(--color-surface-muted);
-      --toggle-active-background: color-mix(
+      --_toggle-default-hover-background: var(--color-surface-muted);
+      --_toggle-default-active-background: color-mix(
         in oklch,
         var(--color-surface-muted),
         var(--color-text) 6%
       );
-      --toggle-pressed-background: var(--color-border);
+      --_toggle-default-pressed-background: var(--color-border);
     }
   }
 </style>

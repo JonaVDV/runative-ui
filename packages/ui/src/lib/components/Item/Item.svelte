@@ -65,8 +65,8 @@
       --_item-media-size: var(--item-media-size, 4rem);
 
       /* oklch delta defaults — tunable per variant (layer 2). oklch lightness is 0–1. */
-      --_item-hover-l: var(--item-hover-l, -0.04);
-      --_item-active-l: var(--item-active-l, 0.04);
+      --_item-hover-l: var(--item-hover-l, var(--state-hover-l, -0.04));
+      --_item-active-l: var(--item-active-l, var(--state-active-l, 0.04));
 
       --_flex-container-width: 100%;
       --flow-spacer: var(--_item-gap, 0.5em);

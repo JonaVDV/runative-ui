@@ -36,12 +36,12 @@
       /* Normalise weight and style so `variant="none"` reads as true base on any
   		   element (including <strong>/<em>); variants re-add what they need. */
       font-family: var(--text-font-family, inherit);
-      font-size: var(--text-font-size, inherit);
-      font-weight: var(--text-font-weight, inherit);
-      font-style: var(--text-font-style, inherit);
-      line-height: var(--text-line-height, inherit);
+      font-size: var(--text-font-size, var(--_text-default-font-size, inherit));
+      font-weight: var(--text-font-weight, var(--_text-default-font-weight, inherit));
+      font-style: var(--text-font-style, var(--_text-default-font-style, inherit));
+      line-height: var(--text-line-height, var(--_text-default-line-height, inherit));
       letter-spacing: var(--text-letter-spacing, inherit);
-      color: var(--text-color, currentColor);
+      color: var(--text-color, var(--_text-default-color, currentColor));
       text-wrap: var(--text-wrap, pretty);
       margin: 0;
     }
@@ -49,26 +49,26 @@
     /* ── Variants ─────────────────────────────────────────────────────── */
 
     .text[data-variant~="strong"] {
-      --text-font-weight: var(--fw-bold, 700);
+      --_text-default-font-weight: var(--fw-bold, 700);
     }
     .text[data-variant~="em"] {
-      --text-font-style: italic;
+      --_text-default-font-style: italic;
     }
     .text[data-variant~="small"] {
-      --text-font-size: var(--fs-300, 0.875em);
-      --text-color: var(--color-text-muted);
+      --_text-default-font-size: var(--fs-300, 0.875em);
+      --_text-default-color: var(--color-text-muted);
     }
     .text[data-variant~="lead"] {
-      --text-font-size: var(--fs-500, 1.5em);
-      --text-line-height: 1.4;
-      --text-color: var(--color-text-muted);
+      --_text-default-font-size: var(--fs-500, 1.5em);
+      --_text-default-line-height: 1.4;
+      --_text-default-color: var(--color-text-muted);
     }
     .text[data-variant~="label"] {
-      --text-font-size: var(--fs-300, 0.875em);
-      --text-font-weight: var(--fw-medium, 500);
+      --_text-default-font-size: var(--fs-300, 0.875em);
+      --_text-default-font-weight: var(--fw-medium, 500);
     }
     .text[data-variant~="muted"] {
-      --text-color: var(--color-text-muted);
+      --_text-default-color: var(--color-text-muted);
     }
   }
 </style>
