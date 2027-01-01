@@ -98,10 +98,10 @@
 <Story name="Vertical">
   {#snippet template()}
     <ButtonGroup orientation="vertical">
-      <Button variant="outline" size="icon">
+      <Button variant="outline" size="icon" aria-label="Increase">
         <Plus />
       </Button>
-      <Button variant="outline" size="icon">
+      <Button variant="outline" size="icon" aria-label="Decrease">
         <Minus />
       </Button>
     </ButtonGroup>
