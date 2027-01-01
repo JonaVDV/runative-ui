@@ -32,6 +32,10 @@
       "types": "./dist/index.d.ts",
       "svelte": "./dist/index.js"
     },
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "default": "./dist/utils/index.js"
+    },
     "./styles": "./dist/styles/main.css",
     "./styles/*": "./dist/styles/*",
     "./package.json": "./package.json"

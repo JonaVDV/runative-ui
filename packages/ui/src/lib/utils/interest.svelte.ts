@@ -121,7 +121,11 @@ function lose(id: string) {
   if (!e.active) return;
   e.timer = setTimeout(() => setActive(e, false), e.options.delayEnd);
 }
-
+/**
+ * Attaches an interest invoker to the specified element
+ * @param options The options to pass to the interest invoker like for example the timer
+ * @returns A svelte attachment which you can attach to elements and components
+ */
 export function interestFor(options: InterestOptions): Attachment<HTMLElement> {
   const resolved: ResolvedOptions = { ...defaultOptions, ...options };
   return (invoker) => {
@@ -150,7 +154,11 @@ export function interestFor(options: InterestOptions): Attachment<HTMLElement> {
     };
   };
 }
-
+/**
+ * Attaches an interest target to the specified element
+ * @param id the id of the invoker
+ * @returns A svelte attachment which you can attach to elements and components
+ */
 export function interestTarget(id: string): Attachment<HTMLElement> {
   return (target) => {
     const e = entry(id);
