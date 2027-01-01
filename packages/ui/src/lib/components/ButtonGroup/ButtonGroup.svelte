@@ -72,9 +72,12 @@
       --_button-group-end-radius: var(--_button-group-radius);
     }
 
-    /* Collapse double borders by overlapping; hover/focus raises the item above. */
+    /* Collapse double borders by overlapping; hover/focus raises the item above.
+       Items after a separator are skipped, as they would cover it. */
     .button-group
-      > :global(:not([popover], hr, .button-group):not(:nth-child(1 of :not([popover], hr)))) {
+      > :global(
+        :not([popover], hr, .button-group):not(:nth-child(1 of :not([popover], hr)), hr + *)
+      ) {
       margin-inline-start: calc(-1 * var(--_button-group-border-width));
     }
 
@@ -84,7 +87,7 @@
         var(--_button-group-end-radius);
       margin-inline-start: 0;
 
-      &:not(:nth-child(1 of :not([popover], hr))) {
+      &:not(:nth-child(1 of :not([popover], hr)), hr + *) {
         margin-block-start: calc(-1 * var(--_button-group-border-width));
       }
     }
