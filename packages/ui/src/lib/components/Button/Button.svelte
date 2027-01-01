@@ -51,7 +51,7 @@
     }
 
     /* ── Variant base ─────────────────────────────────────────────────── */
-    .button[data-variant]:not(:where([data-variant="stripped"])) {
+    .button[data-variant]:not(:where([data-variant="stripped"], [data-variant="none"])) {
       /*
         Fallback order:
         public property -> the default set up internal variants -> a global fallback property
