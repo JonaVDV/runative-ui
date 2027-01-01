@@ -14,5 +14,31 @@
   });
 </script>
 
-<Story name="Default"></Story>
-<Story name="Vertical" args={{ orientation: "vertical" }} />
+<Story name="Default">
+  {#snippet template(args)}
+    <div>
+      <Separator {...args} />
+    </div>
+  {/snippet}
+</Story>
+<Story name="Vertical" args={{ orientation: "vertical" }}>
+  {#snippet template(args)}
+    <div class="seperator-vertical">
+      <Separator {...args} />
+    </div>
+  {/snippet}
+</Story>
+
+<style>
+  div {
+    display: grid;
+    height: 100svh;
+    align-items: center;
+    justify-content: stretch;
+  }
+
+  div.seperator-vertical {
+    justify-content: center;
+    align-items: stretch;
+  }
+</style>

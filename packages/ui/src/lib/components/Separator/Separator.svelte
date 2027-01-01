@@ -21,17 +21,20 @@
 <style>
   @layer runative.components {
     hr {
-      margin-block: var(--separator-margin);
-      border: 0;
-      border-block-width: 1px;
-      border-inline-start: var(--separator-thickness, 1px) solid
+      --_separator-border: var(--separator-thickness, 1px) solid
         var(--separator-color, var(--color-text-muted));
+      margin: 0;
+      border: 0;
+    }
+
+    hr[data-orientation="horizontal"] {
+      margin-block: var(--separator-margin);
+      border-block-start: var(--_separator-border);
     }
 
     hr[data-orientation="vertical"] {
-      writing-mode: vertical-rl;
-      border-inline: var(--separator-thickness, 1px) solid
-        var(--separator-color, var(--color-text-muted));
+      margin-inline: var(--separator-margin);
+      border-inline-start: var(--_separator-border);
       block-size: var(--separator-length, 100%);
     }
   }
