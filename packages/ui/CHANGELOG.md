@@ -1,5 +1,21 @@
 # @runative/ui
 
+## 0.2.0
+
+### Minor Changes
+
+- feat: add focus group utility and interest invoker utilities ([#2](https://github.com/JonaVDV/runative-ui/pull/2))
+
+### Patch Changes
+
+- fix: remove 1px margin on the first button of a vertical button group ([#9](https://github.com/JonaVDV/runative-ui/pull/9))
+
+- fix: make vertical seperators show up properly in grid/flex envoirements and in buttongroups ([#4](https://github.com/JonaVDV/runative-ui/pull/4))
+
+- feat: add a way to customize the hover tints, and make sure the cascade works properly ([#3](https://github.com/JonaVDV/runative-ui/pull/3))
+
+- breaking: deprecate stripped variant from button. use "none" instead ([#5](https://github.com/JonaVDV/runative-ui/pull/5))
+
 ## 0.1.1
 
 ### Patch Changes
