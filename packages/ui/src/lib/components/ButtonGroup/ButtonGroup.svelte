@@ -76,7 +76,7 @@
        Items after a separator are skipped, as they would cover it. */
     .button-group
       > :global(
-        :not([popover], hr, .button-group):not(:nth-child(1 of :not([popover], hr)), hr + *)
+        :not([popover], hr, .button-group):not(:where(:nth-child(1 of :not([popover], hr)), hr + *))
       ) {
       margin-inline-start: calc(-1 * var(--_button-group-border-width));
     }
